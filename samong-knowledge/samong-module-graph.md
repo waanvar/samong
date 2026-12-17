@@ -1,6 +1,10 @@
 # ตารางกราฟและ backlinks — graph module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- Graph::open เตรียม layout ก่อนเปิด graph.redb ใน .samong/index หรือ .brain ของ vault เดิม
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## Schema ของ redb ที่ตรวจพบ
 
@@ -20,7 +24,7 @@ Inline tests ตรวจ replace edges, removal ที่ยังเก็บ 
 
 ## ไฟล์ที่อ่าน
 
-- src/graph.rs — บรรทัด 1–576
+- src/graph.rs — บรรทัด 1–575
 
 ## ความเชื่อมโยง
 
@@ -32,6 +36,7 @@ Inline tests ตรวจ replace edges, removal ที่ยังเก็บ 
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -40,9 +45,9 @@ Inline tests ตรวจ replace edges, removal ที่ยังเก็บ 
   "sources": [
     {
       "path": "src/graph.rs",
-      "hash": "85db00aea1b376db1bfe877bbbd82350caa4cf54ed931db2026c456806ec44aa",
+      "hash": "0451fcf05220c52e4f039205f21f3cb8987aef9a51d7850cda7cd693cd7df505",
       "start_line": 1,
-      "end_line": 576
+      "end_line": 575
     }
   ]
 }

@@ -1,6 +1,10 @@
 # สี่ executable และ build pipeline — entry points
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- library เปิด exploration ให้เรียกได้โดยตรงและให้โมดูลภายในใช้ storage เพื่อเลือก layout
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## จุดเริ่มโปรแกรม
 
@@ -25,7 +29,7 @@ SAMONG_CONFIG_DIRแยกregistry/model/log, SAMONG_PORTเปลี่ยน�
 - src/bin/samong-mcp.rs — บรรทัด 1–23
 - src/bin/samong-server.rs — บรรทัด 1–91
 - src/bin/samong-app.rs — บรรทัด 1–120
-- src/lib.rs — บรรทัด 1–32
+- src/lib.rs — บรรทัด 1–33
 - build.rs — บรรทัด 1–66
 
 ## ความเชื่อมโยง
@@ -39,6 +43,7 @@ SAMONG_CONFIG_DIRแยกregistry/model/log, SAMONG_PORTเปลี่ยน�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -71,9 +76,9 @@ SAMONG_CONFIG_DIRแยกregistry/model/log, SAMONG_PORTเปลี่ยน�
     },
     {
       "path": "src/lib.rs",
-      "hash": "1b1a5852f8d31af8c8e49fed84f27431d7dc5dd7f960a114dd173d056d848216",
+      "hash": "bca365efcc552367591ac03598369b9290b420aa8e8dc9f3b6ab1adbe99138e5",
       "start_line": 1,
-      "end_line": 32
+      "end_line": 33
     },
     {
       "path": "build.rs",

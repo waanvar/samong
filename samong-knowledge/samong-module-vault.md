@@ -1,6 +1,10 @@
 # ตัวตนโน้ตและ wikilink — vault module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- BRAIN_DIR เป็นชื่อดัชนีเดิม การเลือกที่เก็บปัจจุบันอยู่ใน storage::index
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## หน้าที่และกฎ
 
@@ -30,6 +34,7 @@ Inline tests ครอบคลุมชื่อซ้ำ, slash ข้าม O
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -38,7 +43,7 @@ Inline tests ครอบคลุมชื่อซ้ำ, slash ข้าม O
   "sources": [
     {
       "path": "src/vault.rs",
-      "hash": "436c9699a39fcb661af7bf650a3b7112c9c033ac1ebf16ac113341ace42d34d2",
+      "hash": "931f327dcbf815debbf8bfda7fdade2510785a581a2115150e36c128af19b6ee",
       "start_line": 1,
       "end_line": 394
     }

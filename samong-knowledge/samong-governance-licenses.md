@@ -1,6 +1,10 @@
 # การรายงานปัญหาและขอบเขตสิทธิ์ไฟล์
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- รายการ dependency ระบุ tempfile ที่ใช้ในขั้นตอนเตรียมย้ายข้อมูล
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 CODE_OF_CONDUCT ครอบคลุมพื้นที่โครงการ เคารพคน/วิจารณ์งานและช่องทางmaintainer. SECURITY ขอprivate vulnerability report ระบุpathescape/reference write/localhostcrossorigin/installedvaulttrust/MCPscope/artifact; ไม่มีการส่งรายงานรอบนี้. LICENSE เป็น Apache2.0, NOTICEเครดิตSamong/PyThaiNLPและยกเว้นbrand. THIRD-PARTYแจกแจงdictionary/newmmและdirectRust/webdependenciesกับfontOFL. site/brand/LICENSE สงวนname/artwork อนุญาตnominative useตามproportions/clearspace/mono; ไม่ใช่Apacheครอบทุกasset. Fontlicenseทั้ง3คือSILOFL1.1พร้อมcopyright: bundlingต้องพกlicenseและmodifiedfontต้องตามreservednameเงื่อนไข. Cargo.lockปกติไม่มีlicense textครบทุกcrate แม้THIRD-PARTYมีประโยคเช่นนั้น; ต้องอ่านlicenseจริงในdependencyก่อนdistribution audit. บันทึกเป็นสรุปข้อความในrepo ไม่ใช่การตรวจใบอนุญาตtransitiveทุกแพ็กเกจ.
 
@@ -10,7 +14,7 @@ CODE_OF_CONDUCT ครอบคลุมพื้นที่โครงกา�
 - SECURITY.md — บรรทัด 1–60
 - LICENSE — บรรทัด 1–202
 - NOTICE — บรรทัด 1–19
-- THIRD-PARTY.md — บรรทัด 1–77
+- THIRD-PARTY.md — บรรทัด 1–78
 - site/brand/LICENSE — บรรทัด 1–59
 - site/fonts/LICENSE-Bai-Jamjuree.txt — บรรทัด 1–93
 - site/fonts/LICENSE-IBM-Plex-Mono.txt — บรรทัด 1–93
@@ -24,6 +28,7 @@ CODE_OF_CONDUCT ครอบคลุมพื้นที่โครงกา�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -56,9 +61,9 @@ CODE_OF_CONDUCT ครอบคลุมพื้นที่โครงกา�
     },
     {
       "path": "THIRD-PARTY.md",
-      "hash": "364c60c13b71707128fa53c0e1a77d0bf1c1f18497364d105f623c88f3e2c7d5",
+      "hash": "d4411065c52377e91cac44e5d7b2edcb59de846d40745d42c450304e1a2f5567",
       "start_line": 1,
-      "end_line": 77
+      "end_line": 78
     },
     {
       "path": "site/brand/LICENSE",

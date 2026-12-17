@@ -1,5 +1,13 @@
 # รายงานสำรวจครบและตรวจ checkpoint ข้าม session
 
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+ตรวจสำเนาโครงการด้วย MCP พบ 180 ไฟล์ อ่านได้ 158 ไฟล์ รวม 39881 บรรทัด อีก 22 ไฟล์อยู่นอกขอบเขตการอ่านข้อความ โดย pkg.txt ถูกตัดออกตาม .gitignore ดู [[samong-module-storage]] และ [[samong-coverage-files-2]] สำหรับงานย้ายข้อมูล
+
+ทดสอบกับสำเนาแยกที่มีโน้ตความรู้ 59 ไฟล์ ผ่าน MCP คนละ process ก่อนย้าย หลังย้าย และหลัง reindex --full ทั้งสามรอบได้ summarised 158, pending 0, unreadable 22 ไม่มี stale_notes หรือ missing_or_excluded_sources ตรวจเทียบเนื้อหาทั้ง 59 ไฟล์กับทั้ง backup และ memory ตรงกันทุกไบต์ การตรวจนี้ไม่ได้ย้าย vault ต้นฉบับ
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
+
 ## ผลสำรวจวันที่28พ.ย.2026
 
 | รายการ | ผล |
@@ -76,6 +84,7 @@ Vault root; UTF-8 text up to 1 MiB. Gitignore and .samongignore apply. Dependenc
 - [[samong-coverage-files-1]]
 - [[samong-coverage-files-2]]
 - [[samong-live-mcp-validation]]
+
 ## Source evidence
 
 ```json
@@ -84,27 +93,27 @@ Vault root; UTF-8 text up to 1 MiB. Gitignore and .samongignore apply. Dependenc
   "sources": [
     {
       "path": "src/exploration.rs",
-      "hash": "7245ca687e6574c66ee142795991d13e92a4935ad3ac6787c8e37b83f3fa8bd5",
+      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
       "start_line": 1,
-      "end_line": 492
+      "end_line": 581
     },
     {
       "path": "src/mcp.rs",
-      "hash": "3d4d0b74ff72ce29258ef9de0f9bb94d745c174bffd46c98b014b3d48b9fa4d7",
+      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
       "start_line": 1,
-      "end_line": 779
+      "end_line": 784
     },
     {
       "path": "tests/project_exploration.rs",
-      "hash": "1a59962b328d0d0da5980b5a40e8f2ef83d4700179be8ab1105a2654d92e2597",
+      "hash": "005a80331f208c1478f9648cf9ada5bc19888b52b540a8c9a792d92ea454602c",
       "start_line": 1,
-      "end_line": 387
+      "end_line": 435
     },
     {
       "path": "notes/START.md",
-      "hash": "647151c62b6d88dc4fd7b05fb5fab1bff597873f98e5e0e0da7788b31f91e8af",
+      "hash": "c4236c2b673b6f19f87e1983c57675f3c9ea40efb6ac307cb78c1d318317d48b",
       "start_line": 1,
-      "end_line": 65
+      "end_line": 67
     }
   ]
 }

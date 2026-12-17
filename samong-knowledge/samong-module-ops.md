@@ -1,6 +1,10 @@
 # ปฏิบัติการร่วมของ CLI เว็บ และ AI — ops module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- resolve_key จำกัดการเข้าถึงใต้ .samong เฉพาะ memory จึงไม่เปิด backup หรือ index เป็นโน้ต
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## ค้นและเชื่อมข้าม vault
 
@@ -20,7 +24,7 @@ Inline tests ตรวจ failedwriteไม่ทำลายของเดิ�
 
 ## ไฟล์ที่อ่าน
 
-- src/ops.rs — บรรทัด 1–638
+- src/ops.rs — บรรทัด 1–646
 
 ## ความเชื่อมโยง
 
@@ -34,6 +38,7 @@ Inline tests ตรวจ failedwriteไม่ทำลายของเดิ�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -42,9 +47,9 @@ Inline tests ตรวจ failedwriteไม่ทำลายของเดิ�
   "sources": [
     {
       "path": "src/ops.rs",
-      "hash": "48fd1324565e48e3d596393fac5f3ce45a9067cf15d82788a45a0272f93e5d2d",
+      "hash": "ddbb7ad2f38dac22b1783dc759de578f177a390e4ee352c789c79d272c4e2fc5",
       "start_line": 1,
-      "end_line": 638
+      "end_line": 646
     }
   ]
 }

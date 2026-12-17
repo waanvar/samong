@@ -1,6 +1,16 @@
 # เมนู โมดูล และเส้นทางอ่านเขียนข้อมูล
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- คำแนะนำตอน initialize ให้ค้นโน้ตแล้วเปิด source เพื่อตรวจคำตอบ อ้างบรรทัดสำหรับคำถามเทคนิค และแยกผลที่ทดสอบจริงออกจากข้อสันนิษฐาน
+- resolve_key จำกัดการเข้าถึงใต้ .samong เฉพาะ memory จึงไม่เปิด backup หรือ index เป็นโน้ต
+- Graph::open เตรียม layout ก่อนเปิด graph.redb ใน .samong/index หรือ .brain ของ vault เดิม
+- คำถามภาษาไทยที่เข้าเงื่อนไขใช้คำสำคัญและเพิ่มคะแนนคู่คำติดกัน คำค้นแบบระบุ operator หรือใส่อัญประกาศยังใช้ QueryParser ส่วน Tantivy ใช้ index ตาม layout
+- Registry::add ตรวจชื่อและ path แล้วเตรียมที่เก็บก่อนลงทะเบียน ไม่ย้าย vault เดิมอัตโนมัติ
+- Scope อ่าน .samong/config.toml หรือ samong.toml และเดิน .samong/memory แยกจาก notes_dir โดยให้ notes_root เป็นเป้าหมายแรกของ watcher
+- survey_project คืน knowledge_directory ตาม layout รองรับ UTF-8 และ TIS-620/Windows-874 ในไฟล์ข้อความบางนามสกุลที่ไม่เกิน 1 MiB ใช้ hash ของไบต์ต้นฉบับ ข้าม .samong และโฟลเดอร์พักระหว่างย้าย
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## เมนู → งาน → เส้นทางข้อมูล
 
@@ -55,14 +65,14 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
 - web/src/api.ts — บรรทัด 1–189
 - web/src/components/SearchPanel.tsx — บรรทัด 1–183
 - src/server.rs — บรรทัด 1–1149
-- src/mcp.rs — บรรทัด 1–779
-- src/ops.rs — บรรทัด 1–638
-- src/graph.rs — บรรทัด 1–576
+- src/mcp.rs — บรรทัด 1–784
+- src/ops.rs — บรรทัด 1–646
+- src/graph.rs — บรรทัด 1–575
 - src/indexer.rs — บรรทัด 1–339
-- src/search.rs — บรรทัด 1–827
-- src/registry.rs — บรรทัด 1–176
-- src/scope.rs — บรรทัด 1–1085
-- src/exploration.rs — บรรทัด 1–492
+- src/search.rs — บรรทัด 1–962
+- src/registry.rs — บรรทัด 1–177
+- src/scope.rs — บรรทัด 1–1113
+- src/exploration.rs — บรรทัด 1–581
 
 ## ความเชื่อมโยง
 
@@ -80,6 +90,7 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -112,21 +123,21 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
     },
     {
       "path": "src/mcp.rs",
-      "hash": "3d4d0b74ff72ce29258ef9de0f9bb94d745c174bffd46c98b014b3d48b9fa4d7",
+      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
       "start_line": 1,
-      "end_line": 779
+      "end_line": 784
     },
     {
       "path": "src/ops.rs",
-      "hash": "48fd1324565e48e3d596393fac5f3ce45a9067cf15d82788a45a0272f93e5d2d",
+      "hash": "ddbb7ad2f38dac22b1783dc759de578f177a390e4ee352c789c79d272c4e2fc5",
       "start_line": 1,
-      "end_line": 638
+      "end_line": 646
     },
     {
       "path": "src/graph.rs",
-      "hash": "85db00aea1b376db1bfe877bbbd82350caa4cf54ed931db2026c456806ec44aa",
+      "hash": "0451fcf05220c52e4f039205f21f3cb8987aef9a51d7850cda7cd693cd7df505",
       "start_line": 1,
-      "end_line": 576
+      "end_line": 575
     },
     {
       "path": "src/indexer.rs",
@@ -136,27 +147,27 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
     },
     {
       "path": "src/search.rs",
-      "hash": "8c0fbb5f41ef1bd7ec477bb2728060e93faeff24ea62d6258c84777e49657e21",
+      "hash": "2f9dd0b2d0e84539f26af792cd06bc1524f4c49c0268e2e424d936cbb9563da3",
       "start_line": 1,
-      "end_line": 827
+      "end_line": 962
     },
     {
       "path": "src/registry.rs",
-      "hash": "3746a87566d02f3ab7597aa458c94f54865265b0fd927bd56827d7bbd2ebe89f",
+      "hash": "e280bb51dcde7ee2df4decd097e34d9909f0666297b8d32b3cdd2d06815a8612",
       "start_line": 1,
-      "end_line": 176
+      "end_line": 177
     },
     {
       "path": "src/scope.rs",
-      "hash": "b924a349592ba1c6585aba442b1634bef506046c4617de142bd69376ab02ed03",
+      "hash": "44e4646c497d7394a50be94cae21729bd143a44ea048427ea24b6be34789ea47",
       "start_line": 1,
-      "end_line": 1085
+      "end_line": 1113
     },
     {
       "path": "src/exploration.rs",
-      "hash": "7245ca687e6574c66ee142795991d13e92a4935ad3ac6787c8e37b83f3fa8bd5",
+      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
       "start_line": 1,
-      "end_line": 492
+      "end_line": 581
     }
   ]
 }

@@ -1,6 +1,10 @@
 # สภาพแวดล้อมพัฒนาและสัญญาการทำงาน
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- กันรายการไฟล์ packaging ชั่วคราวออกจาก Git
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 AGENTS เป็นกฎกลางและ CLAUDE import กฎเดียวกัน. .mcp.json เรียก samong-mcp ผ่าน PATH. Devcontainer Ubuntu 24.04 ใช้ Node 22/Rust สร้าง web ก่อน debug binaries และ register vault ใน container; session hook ทำเฉพาะ CLAUDE_CODE_REMOTE=true. ห้ามนำขั้น setup ที่แตะ registry ไปใช้ทดสอบเครื่องจริงโดยไม่มี isolation. gitignore กัน target/.brain/dist/node_modules และ state ส่วนตัว; gitattributes กำหนด LF เฉพาะไฟล์ shell/AUR และ binary assets. แบบฟอร์ม bug ขอ version/install/OS/expected/actual/fresh vault และแยก security; proposal ขอปัญหา ผลกระทบ ข้อจำกัด; PR ขอ regression test และสี่ checks. permissions ใน .claude เป็น config ของเครื่องมือนั้น ไม่ใช่คำสั่งให้เรียก publish.
 
@@ -11,7 +15,7 @@ AGENTS เป็นกฎกลางและ CLAUDE import กฎเดีย�
 - .devcontainer/devcontainer.json — บรรทัด 1–23
 - .devcontainer/setup.sh — บรรทัด 1–62
 - .gitattributes — บรรทัด 1–19
-- .gitignore — บรรทัด 1–21
+- .gitignore — บรรทัด 1–23
 - .mcp.json — บรรทัด 1–7
 - AGENTS.md — บรรทัด 1–86
 - CLAUDE.md — บรรทัด 1–7
@@ -28,6 +32,7 @@ AGENTS เป็นกฎกลางและ CLAUDE import กฎเดีย�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -66,9 +71,9 @@ AGENTS เป็นกฎกลางและ CLAUDE import กฎเดีย�
     },
     {
       "path": ".gitignore",
-      "hash": "45afbe97c5225901eb1c4077776dbef0ca6ade7c6c5430710ee82d04ce65cf14",
+      "hash": "2ffbc7d275495f0c7eca19e54e1673fdf290fd6c9f91568dddbee31afac8173f",
       "start_line": 1,
-      "end_line": 21
+      "end_line": 23
     },
     {
       "path": ".mcp.json",

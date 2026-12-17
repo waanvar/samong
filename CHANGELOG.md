@@ -8,6 +8,10 @@ lineage rather than pretending this is the first shape the project took.
 
 ## Unreleased
 
+- The CLI checks for read-only reference notes before launching an editor.
+  Watch mode includes memory even on the first run after a fresh checkout.
+- Updated the embedded UI's DOMPurify to 3.5.1.
+
 - New vaults store config, searchable memory and indexes under `.samong/`.
   Existing layouts remain readable. Run `samong migrate --dry-run` in a vault
   to preview migration, then `samong migrate` to keep a local backup and reindex.

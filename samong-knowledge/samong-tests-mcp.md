@@ -1,6 +1,10 @@
 # เทสต์ REST MCP และ checkpoint ข้าม process
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- เทสต์เพิ่มกรณีรหัสภาษาไทยเก่า การเปลี่ยน encoding และการตรวจ hash ข้าม process รวมถึงการบันทึกตาม layout ใหม่
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## ขอบเขต
 
@@ -39,7 +43,7 @@ project_explorationเปิดMCPใหม่ต่อcall ตรวจmultilan
 
 - tests/phase4.rs — บรรทัด 1–314
 - tests/phase7.rs — บรรทัด 1–150
-- tests/project_exploration.rs — บรรทัด 1–387
+- tests/project_exploration.rs — บรรทัด 1–435
 - tests/save_note_preconditions.rs — บรรทัด 1–202
 
 ## ความเชื่อมโยง
@@ -52,6 +56,7 @@ project_explorationเปิดMCPใหม่ต่อcall ตรวจmultilan
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -72,9 +77,9 @@ project_explorationเปิดMCPใหม่ต่อcall ตรวจmultilan
     },
     {
       "path": "tests/project_exploration.rs",
-      "hash": "1a59962b328d0d0da5980b5a40e8f2ef83d4700179be8ab1105a2654d92e2597",
+      "hash": "005a80331f208c1478f9648cf9ada5bc19888b52b540a8c9a792d92ea454602c",
       "start_line": 1,
-      "end_line": 387
+      "end_line": 435
     },
     {
       "path": "tests/save_note_preconditions.rs",

@@ -1,5 +1,12 @@
 # การสำรวจโครงการและอ่านต่อข้าม session — project exploration
 
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- survey_project คืน knowledge_directory ตาม layout รองรับ UTF-8 และ TIS-620/Windows-874 ในไฟล์ข้อความบางนามสกุลที่ไม่เกิน 1 MiB ใช้ hash ของไบต์ต้นฉบับ ข้าม .samong และโฟลเดอร์พักระหว่างย้าย
+- คำแนะนำตอน initialize ให้ค้นโน้ตแล้วเปิด source เพื่อตรวจคำตอบ อ้างบรรทัดสำหรับคำถามเทคนิค และแยกผลที่ทดสอบจริงออกจากข้อสันนิษฐาน
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
+
 บันทึกนี้เป็นผลสำรวจหรือทดสอบช่วงแรก. สถานะครบโครงการล่าสุดวันที่28พ.ย.2026อยู่ [[samong-complete-project-map]] และ [[samong-coverage-report]]; เก็บเนื้อหาและหลักฐานเดิมด้านล่างไว้เป็นประวัติ.
 
 สถานะการอ่าน source: สรุป src/exploration.rs ครบ 492 บรรทัด โดย session A บันทึก 1–100 แล้ว session B อ่านต่อจาก 101 หลังปิด process เดิม ข้อเท็จจริงขณะรันนี้ตรวจผ่าน installed samong-mcp.exe วันที่ 28 พ.ย. 2026 ไม่ใช่เพียง unit test
@@ -33,6 +40,7 @@ prepare_note รับสรุปไม่ว่างกับหลักฐ�
 session A เห็น next_line 101 หลังบันทึกช่วง 1–100; session B คนละ PID เห็น partial/101 ตรงกันแล้วอ่านช่วงที่เหลือสำเร็จ ความคืบหน้าหมายถึงช่วงที่ AI บันทึกคำอธิบาย ไม่ได้พิสูจน์ว่าคำอธิบายถูกหรือเข้าใจ runtime ครบ ยังไม่ได้ลองแก้ source จริงในรอบนี้เพื่อกระตุ้น changed และยังไม่ได้สำรวจ source ทั้ง repository
 
 การค้นโน้ตที่บันทึกใช้เส้นทางใน [[samong-web-search-flow]]
+
 ## Source evidence
 
 ```json
@@ -41,33 +49,33 @@ session A เห็น next_line 101 หลังบันทึกช่วง 
   "sources": [
     {
       "path": "src/exploration.rs",
-      "hash": "7245ca687e6574c66ee142795991d13e92a4935ad3ac6787c8e37b83f3fa8bd5",
+      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
       "start_line": 1,
       "end_line": 100
     },
     {
       "path": "src/exploration.rs",
-      "hash": "7245ca687e6574c66ee142795991d13e92a4935ad3ac6787c8e37b83f3fa8bd5",
+      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
       "start_line": 101,
-      "end_line": 300
+      "end_line": 389
     },
     {
       "path": "src/exploration.rs",
-      "hash": "7245ca687e6574c66ee142795991d13e92a4935ad3ac6787c8e37b83f3fa8bd5",
-      "start_line": 301,
-      "end_line": 492
+      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
+      "start_line": 390,
+      "end_line": 581
     },
     {
       "path": "src/mcp.rs",
-      "hash": "3d4d0b74ff72ce29258ef9de0f9bb94d745c174bffd46c98b014b3d48b9fa4d7",
-      "start_line": 340,
-      "end_line": 449
+      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
+      "start_line": 345,
+      "end_line": 454
     },
     {
       "path": "src/mcp.rs",
-      "hash": "3d4d0b74ff72ce29258ef9de0f9bb94d745c174bffd46c98b014b3d48b9fa4d7",
-      "start_line": 530,
-      "end_line": 644
+      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
+      "start_line": 535,
+      "end_line": 649
     }
   ]
 }

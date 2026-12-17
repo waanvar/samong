@@ -1,6 +1,13 @@
 # สิ่งที่ยังไม่ทราบและพฤติกรรมที่ต้องยืนยัน
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- CLI มี migrate และ --dry-run ส่วน pack ใช้ manifest ตาม layout และคัดเฉพาะโน้ตตาม scope โดยปกติจะข้าม reference ส่วน edit ตรวจสิทธิ์ก่อนเปิด editor
+- resolve_key จำกัดการเข้าถึงใต้ .samong เฉพาะ memory จึงไม่เปิด backup หรือ index เป็นโน้ต
+- Store เปิด vectors.redb จาก index ตาม layout ฟีเจอร์ semantic ยังปิดโดยค่าเริ่มต้น หลังย้ายต้อง embed ใหม่สำหรับ key ที่เปลี่ยน
+- survey_project คืน knowledge_directory ตาม layout รองรับ UTF-8 และ TIS-620/Windows-874 ในไฟล์ข้อความบางนามสกุลที่ไม่เกิน 1 MiB ใช้ hash ของไบต์ต้นฉบับ ข้าม .samong และโฟลเดอร์พักระหว่างย้าย
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ขอบเขต: อ่าน source ทุกไฟล์ที่ survey อนุญาตครบ ไม่ได้พิสูจน์ความถูกต้องของทุก branch. ข้อด้านล่างเป็นผลวิเคราะห์ static หรือข้อมูลประวัติที่ยังต้องยืนยัน; ไม่ได้แก้โค้ดในรอบสำรวจนี้.
 
@@ -8,7 +15,7 @@
 |---|---|---|
 | autosave ล้มเหลวแล้วเปลี่ยนโน้ต | App.saveNow catch แล้วไม่ rethrow; openNote await แล้วอาจไปต่อ; switchVault/quit ไม่ได้ flush ตรงจุดนั้นชัดเจน | จำลอง PUT error/delay แล้ว navigate/quit ตรวจไฟล์จริง |
 | watcher หลังเพิ่ม vault และ config change | server จับรายการ vault ตอนเริ่ม; config ไม่ใช่ .md อาจไม่กระตุ้น refresh | เพิ่ม vault หลัง start แก้ไฟล์นอก UI และแก้ scope config |
-| read-only ผ่าน CLI edit | สัญญาห้ามแก้ reference ทุกช่องทาง แต่ CLI editor path ไม่เห็น guard ตรงก่อนเปิด editor | regression test ด้วย reference fixture/isolated registry ก่อนใช้แก้ reference จริง |
+| สิทธิ์ผ่าน CLI edit | เพิ่ม guard ก่อนเปิด editor แล้ว | ดู regression test หลัง migration ใน tests/storage.rs |
 | symlink และ filesystem race | ops resolve_key ตรวจ ancestor แต่ final target ต้องทบทวน; project reader ตรวจทุกcomponentแต่ไม่เป็นsnapshot | ทดสอบ fixture symlink/เปลี่ยนไฟล์แข่งกัน แยก OS |
 | incremental skip | mtime เท่ากันอาจไม่ hash; graph/Tantivy/file แยก writes | fixture เนื้อหาเปลี่ยนแต่ mtime เดิม และ failure injection ระหว่าง stores |
 | graph identity/สี/พิกัด | crossvault path/title ซ้ำ; legend ใช้รายชื่อ subset; เงื่อนไข !x ข้ามพิกัด0 | fixture หลายvaultชื่อ/pathซ้ำ ตรวจ canvas และ selected/matched state |
@@ -24,7 +31,7 @@
 
 ## ลำดับตรวจต่อที่แนะนำ
 
-1. autosave failure/navigation และ reference CLI edit เพราะเกี่ยวกับข้อมูลที่ผู้ใช้เขียน.
+1. autosave failure/navigation เพราะเกี่ยวกับข้อมูลที่ผู้ใช้เขียน.
 2. watcher/register-vault และ storage consistency ด้วย fixture isolation.
 3. graph identity/search tokenizer ตาม use case จริง.
 4. optional semantic และ artifact หลาย OS ตามขอบเขต deployment.
@@ -38,14 +45,14 @@
 - web/src/components/VaultHealth.tsx — บรรทัด 1–225
 - web/src/markdown.ts — บรรทัด 1–32
 - src/server.rs — บรรทัด 1–1149
-- src/cli.rs — บรรทัด 1–1593
-- src/ops.rs — บรรทัด 1–638
+- src/cli.rs — บรรทัด 1–1606
+- src/ops.rs — บรรทัด 1–646
 - src/indexer.rs — บรรทัด 1–339
 - src/update.rs — บรรทัด 1–262
 - src/thai.rs — บรรทัด 1–212
 - src/semantic.rs — บรรทัด 1–523
-- src/vectors.rs — บรรทัด 1–445
-- src/exploration.rs — บรรทัด 1–492
+- src/vectors.rs — บรรทัด 1–447
+- src/exploration.rs — บรรทัด 1–581
 
 ## ความเชื่อมโยง
 
@@ -60,6 +67,7 @@
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -110,15 +118,15 @@
     },
     {
       "path": "src/cli.rs",
-      "hash": "9feaaad94e26b675e5980443749d92b1c16791d17160167ece87787aac503a67",
+      "hash": "3d8ebea7cc54306b342eb27c98b638cc442898b4903f36d9c453e6bd788a761f",
       "start_line": 1,
-      "end_line": 1593
+      "end_line": 1606
     },
     {
       "path": "src/ops.rs",
-      "hash": "48fd1324565e48e3d596393fac5f3ce45a9067cf15d82788a45a0272f93e5d2d",
+      "hash": "ddbb7ad2f38dac22b1783dc759de578f177a390e4ee352c789c79d272c4e2fc5",
       "start_line": 1,
-      "end_line": 638
+      "end_line": 646
     },
     {
       "path": "src/indexer.rs",
@@ -146,15 +154,15 @@
     },
     {
       "path": "src/vectors.rs",
-      "hash": "ac83217cacb8d7d6e29a671604ff622271887d080b2508666e9261404e6c2af4",
+      "hash": "4238aea5536556e5ec39de07af818650e57830e05517427cc09a857f6ab54014",
       "start_line": 1,
-      "end_line": 445
+      "end_line": 447
     },
     {
       "path": "src/exploration.rs",
-      "hash": "7245ca687e6574c66ee142795991d13e92a4935ad3ac6787c8e37b83f3fa8bd5",
+      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
       "start_line": 1,
-      "end_line": 492
+      "end_line": 581
     }
   ]
 }

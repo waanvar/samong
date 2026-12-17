@@ -1,16 +1,22 @@
 # คู่มือ ประวัติ และสถานะความรู้
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- เอกสารอธิบายการย้ายด้วย migrate --dry-run ก่อน migrate และการเก็บต้นฉบับใน .samong/backup
+- งานสำรวจโครงการ การค้นไทย การเปิดโน้ต และการย้าย layout อยู่ใน Unreleased
+- ให้เลือกปลายทางจาก knowledge_directory และใช้ survey ตรวจความสดของหลักฐานก่อนใช้คำตอบ
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 README เป็นคู่มือ product/install/CLI/API/architecture และข้อจำกัด semantic/unsigned; ยังระบุ MCP 6 tools ขณะที่ source ปัจจุบันมี9 และ CHANGELOG Unreleased เพิ่ม project exploration กับ responsive note opening จึงต้องแยก installed local build จาก released0.7.0. PLAN เป็น engineering log Phase0–32 ไม่ใช่คำสั่งงานใหม่หรือหลักฐาน runtime วันนี้: Markdown source → redb graph/Tantivy, path identity, scope/reference, hybrid RRF, publication/verification, launcher. CHANGELOG เรียงรุ่นย้อนกลับและบันทึก release withdrawn0.3.3, updater faultถึง0.3.5, MCP metadata0.3.7/8 และ security fixes0.7.0; ไม่ได้ทำ remote version/advisory audit รอบนี้. RELEASE-LESSONS เชื่อม defect กับ checks และแผนอนาคต: CIเขียวอาจไม่มี artifact/publish ที่ต้องการ; validate-server-json ที่เอกสารเรียกว่า whole schema เป็น subset ในโค้ดจริง. CONTRIBUTING กำหนด plain Markdown, visible failure, regression tests และไม่ทำ MCP delete/reference write/custom sync. docs/AI-AGENT อธิบาย agent เป็นผู้อ่าน ไม่ auto-start AI ตอนเพิ่มvault; survey/read/save หลายภาษาและหลักฐานhash/range เป็นวงจรข้ามsession พร้อม templates START/decision/handoff. ตัวอย่าง config/client เป็นคู่มือในrepo ไม่ได้ตรวจการรองรับของ third-party client วันนี้.
 
 ## ไฟล์ที่อ่าน
 
 - CONTRIBUTING.md — บรรทัด 1–83
-- README.md — บรรทัด 1–686
-- CHANGELOG.md — บรรทัด 1–781
+- README.md — บรรทัด 1–711
+- CHANGELOG.md — บรรทัด 1–796
 - PLAN.md — บรรทัด 1–1339
-- docs/AI-AGENT.md — บรรทัด 1–355
+- docs/AI-AGENT.md — บรรทัด 1–366
 - docs/RELEASE-LESSONS.md — บรรทัด 1–243
 
 ## ความเชื่อมโยง
@@ -23,6 +29,7 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -37,15 +44,15 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
     },
     {
       "path": "README.md",
-      "hash": "f39cad4995833b75e6f3228581e54d0b17a30f01d3217d9d74db13c11634aa19",
+      "hash": "59acddbb39c6067758704bdba28b52696539bdd8019959504f0e51b01709fdf1",
       "start_line": 1,
-      "end_line": 686
+      "end_line": 711
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "a11213c49f463f4ed1edb88768bb95d1d91c0ebc746324a123a3094c31955251",
+      "hash": "a727209cbbe1c841721adeeb38a1856b2e24b313fe4bbe2609cf45ac2fb0f894",
       "start_line": 1,
-      "end_line": 781
+      "end_line": 796
     },
     {
       "path": "PLAN.md",
@@ -55,9 +62,9 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
     },
     {
       "path": "docs/AI-AGENT.md",
-      "hash": "43dd0269322a61a6a3bd15af7ca727b9d471224327993182cecdacb536ad1553",
+      "hash": "695fddf36b78c253d99f1644c7586b4d5a754a30f683a2ad38b699fbad9611e2",
       "start_line": 1,
-      "end_line": 355
+      "end_line": 366
     },
     {
       "path": "docs/RELEASE-LESSONS.md",

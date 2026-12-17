@@ -1,6 +1,10 @@
 # ที่เก็บเวกเตอร์และ cosine — vectors module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- Store เปิด vectors.redb จาก index ตาม layout ฟีเจอร์ semantic ยังปิดโดยค่าเริ่มต้น หลังย้ายต้อง embed ใหม่สำหรับ key ที่เปลี่ยน
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## Schema
 
@@ -16,7 +20,7 @@ Inline testsตรวจfloatbytes,roundtrip,modelmismatch,transactionupsertremo
 
 ## ไฟล์ที่อ่าน
 
-- src/vectors.rs — บรรทัด 1–445
+- src/vectors.rs — บรรทัด 1–447
 
 ## ความเชื่อมโยง
 
@@ -27,6 +31,7 @@ Inline testsตรวจfloatbytes,roundtrip,modelmismatch,transactionupsertremo
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -35,9 +40,9 @@ Inline testsตรวจfloatbytes,roundtrip,modelmismatch,transactionupsertremo
   "sources": [
     {
       "path": "src/vectors.rs",
-      "hash": "ac83217cacb8d7d6e29a671604ff622271887d080b2508666e9261404e6c2af4",
+      "hash": "4238aea5536556e5ec39de07af818650e57830e05517427cc09a857f6ab54014",
       "start_line": 1,
-      "end_line": 445
+      "end_line": 447
     }
   ]
 }

@@ -66,10 +66,17 @@ fn stage(root: &Path) -> Result<tempfile::TempDir> {
 }
 
 pub fn initialize(root: &Path) -> Result<()> {
-    if config_name(root)? == CONFIG
-        || [CONFIG_FILE, BRAIN_DIR, "samong-knowledge"]
-            .iter()
-            .any(|name| root.join(name).exists())
+    if let Some(path) = memory(root)? {
+        // Empty directories do not survive a git checkout. A recursive watcher
+        // needs its root even before the first knowledge note is saved.
+        if !path.is_dir() {
+            fs::create_dir_all(path)?;
+        }
+        return Ok(());
+    }
+    if [CONFIG_FILE, BRAIN_DIR, "samong-knowledge"]
+        .iter()
+        .any(|name| root.join(name).exists())
     {
         return Ok(());
     }
@@ -214,6 +221,16 @@ pub fn migrate(root: &Path, dry_run: bool) -> Result<()> {
 
     if !present(&backup)? || !present(&target)? || fs::read_to_string(&pending)? != "1\n" {
         bail!("incomplete migration state; check .samong/backup");
+    }
+    // A retry can start after the legacy directory has already been archived.
+    // Check the complete inventory before modifying any remaining originals.
+    let archived = backup.join("samong-knowledge");
+    if present(&archived)? && inventory(&archived)? != inventory(&target)? {
+        bail!("archived knowledge differs from the staged copy; both copies retained");
+    }
+    let archived_config = backup.join(CONFIG_FILE);
+    if present(&archived_config)? && fs::read(&archived_config)? != fs::read(root.join(CONFIG))? {
+        bail!("archived config differs from the staged copy; both copies retained");
     }
     if present(&knowledge)? && inventory(&knowledge)? != inventory(&target)? {
         bail!("knowledge changed during migration; both copies retained");

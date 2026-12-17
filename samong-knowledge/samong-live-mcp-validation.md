@@ -1,5 +1,11 @@
 # ผลทดสอบ Samong ผ่าน MCP และเว็บจริง — live validation
 
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- คำแนะนำตอน initialize ให้ค้นโน้ตแล้วเปิด source เพื่อตรวจคำตอบ อ้างบรรทัดสำหรับคำถามเทคนิค และแยกผลที่ทดสอบจริงออกจากข้อสันนิษฐาน
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
+
 บันทึกนี้เป็นผลสำรวจหรือทดสอบช่วงแรก. สถานะครบโครงการล่าสุดวันที่28พ.ย.2026อยู่ [[samong-complete-project-map]] และ [[samong-coverage-report]]; เก็บเนื้อหาและหลักฐานเดิมด้านล่างไว้เป็นประวัติ.
 
 วันที่ 28 พ.ย. 2026 บน Windows ใช้ release binary ที่ติดตั้งใน ~/.cargo/bin จาก working tree ของ Samong v0.7.0 มีงาน Unreleased; ไม่ใช่การยืนยันว่า feature ถูกปล่อย release แล้ว
@@ -51,6 +57,7 @@ MCP transcript, cargo-test.log และ server.log อยู่ในโฟล�
 เป็นการทดลองสำรวจจริงแบบเลือกส่วน ไม่ได้อ่านทั้ง repository: Cargo.toml, src/lib.rs, src/exploration.rs, web/src/api.ts และ SearchPanel.tsx ถูกสรุปครบไฟล์; mcp.rs, server.rs, App.tsx, styles.css และ DESIGN.md สรุปเฉพาะช่วงที่เกี่ยวข้อง ใช้ survey_project เพื่อรับงานต่อ ไม่มีการเปิด semantic feature หรือโหลด embedding model และไม่ได้แก้ source เพื่อกระตุ้น stale hash ในการทดสอบสดรอบนี้
 
 MCP session เก่าที่เปิดค้างยังมีชุด tools เดิม ต้องเปิด connection ใหม่จึงเห็น 9 tools การค้นทั่วไปยังไม่ติดป้าย freshness ต้องใช้ survey ตรวจ hash ก่อนนำความรู้ไปแก้โค้ด
+
 ## Source evidence
 
 ```json
@@ -89,15 +96,15 @@ MCP session เก่าที่เปิดค้างยังมีชุ�
     },
     {
       "path": "src/mcp.rs",
-      "hash": "3d4d0b74ff72ce29258ef9de0f9bb94d745c174bffd46c98b014b3d48b9fa4d7",
-      "start_line": 340,
-      "end_line": 449
+      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
+      "start_line": 345,
+      "end_line": 454
     },
     {
       "path": "src/mcp.rs",
-      "hash": "3d4d0b74ff72ce29258ef9de0f9bb94d745c174bffd46c98b014b3d48b9fa4d7",
-      "start_line": 530,
-      "end_line": 644
+      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
+      "start_line": 535,
+      "end_line": 649
     },
     {
       "path": "src/server.rs",

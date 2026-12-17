@@ -1,6 +1,10 @@
 # ทะเบียน vault — registry module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- Registry::add ตรวจชื่อและ path แล้วเตรียมที่เก็บก่อนลงทะเบียน ไม่ย้าย vault เดิมอัตโนมัติ
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## ที่เก็บและ transaction
 
@@ -16,7 +20,7 @@ CLI vault add/remove, server endpoints และ MCP resolve_vault ใช้ท�
 
 ## ไฟล์ที่อ่าน
 
-- src/registry.rs — บรรทัด 1–176
+- src/registry.rs — บรรทัด 1–177
 
 ## ความเชื่อมโยง
 
@@ -28,6 +32,7 @@ CLI vault add/remove, server endpoints และ MCP resolve_vault ใช้ท�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -36,9 +41,9 @@ CLI vault add/remove, server endpoints และ MCP resolve_vault ใช้ท�
   "sources": [
     {
       "path": "src/registry.rs",
-      "hash": "3746a87566d02f3ab7597aa458c94f54865265b0fd927bd56827d7bbd2ebe89f",
+      "hash": "e280bb51dcde7ee2df4decd097e34d9909f0666297b8d32b3cdd2d06815a8612",
       "start_line": 1,
-      "end_line": 176
+      "end_line": 177
     }
   ]
 }

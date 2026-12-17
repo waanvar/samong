@@ -1,5 +1,12 @@
 # ภาพรวมโครงการ Samong — project overview architecture
 
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- library เปิด exploration ให้เรียกได้โดยตรงและให้โมดูลภายในใช้ storage เพื่อเลือก layout
+- tempfile ย้ายจาก dev-dependencies เป็น dependency ปกติเพื่อพักไฟล์บน volume เดียวกับ vault
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
+
 บันทึกนี้เป็นผลสำรวจหรือทดสอบช่วงแรก. สถานะครบโครงการล่าสุดวันที่28พ.ย.2026อยู่ [[samong-complete-project-map]] และ [[samong-coverage-report]]; เก็บเนื้อหาและหลักฐานเดิมด้านล่างไว้เป็นประวัติ.
 
 ## วัตถุประสงค์
@@ -21,6 +28,7 @@ semantic เป็น optional feature และ default features ว่าง �
 ## แผนการอ่านต่อ
 
 รายละเอียดวงจรสำรวจอยู่ใน [[samong-project-discovery]] ยังไม่ได้อ่านทุกโมดูล ทุกเมนู หรือ schema ภายในของดัชนี จึงยังไม่สรุปตารางและ transaction ทั้งระบบ
+
 ## Source evidence
 
 ```json
@@ -29,13 +37,13 @@ semantic เป็น optional feature และ default features ว่าง �
   "sources": [
     {
       "path": "src/lib.rs",
-      "hash": "1b1a5852f8d31af8c8e49fed84f27431d7dc5dd7f960a114dd173d056d848216",
+      "hash": "bca365efcc552367591ac03598369b9290b420aa8e8dc9f3b6ab1adbe99138e5",
       "start_line": 1,
-      "end_line": 32
+      "end_line": 33
     },
     {
       "path": "Cargo.toml",
-      "hash": "3c9985b5b3ca6f0f5d06d4a65e033ad552200c5f99750729533ffe04341f39c9",
+      "hash": "b468696c09f679280d6099d8de52978531a0815ee0a24d4f46c7785f22c8f77a",
       "start_line": 1,
       "end_line": 133
     }

@@ -1,6 +1,10 @@
 # ดัชนีข้อความและอันดับคำค้น — search module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- คำถามภาษาไทยที่เข้าเงื่อนไขใช้คำสำคัญและเพิ่มคะแนนคู่คำติดกัน คำค้นแบบระบุ operator หรือใส่อัญประกาศยังใช้ QueryParser ส่วน Tantivy ใช้ index ตาม layout
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## Schema และการเขียน
 
@@ -20,7 +24,7 @@ hits_for_keys รองรับ semantic candidates ที่ไม่ติด
 
 ## ไฟล์ที่อ่าน
 
-- src/search.rs — บรรทัด 1–827
+- src/search.rs — บรรทัด 1–962
 
 ## ความเชื่อมโยง
 
@@ -32,6 +36,7 @@ hits_for_keys รองรับ semantic candidates ที่ไม่ติด
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -40,9 +45,9 @@ hits_for_keys รองรับ semantic candidates ที่ไม่ติด
   "sources": [
     {
       "path": "src/search.rs",
-      "hash": "8c0fbb5f41ef1bd7ec477bb2728060e93faeff24ea62d6258c84777e49657e21",
+      "hash": "2f9dd0b2d0e84539f26af792cd06bc1524f4c49c0268e2e424d936cbb9563da3",
       "start_line": 1,
-      "end_line": 827
+      "end_line": 962
     }
   ]
 }

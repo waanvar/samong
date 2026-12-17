@@ -121,3 +121,92 @@ fn conflicts_and_interrupted_migrations_keep_both_versions() {
     assert!(!root.join(".samong/migrating").exists());
     assert!(root.join(".samong/backup/samong-knowledge/a.md").is_file());
 }
+
+#[test]
+fn retry_after_archiving_checks_config_before_moving_the_old_index() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = &dir.path().join("vault");
+    fs::create_dir_all(root.join(".samong/backup")).unwrap();
+    fs::create_dir_all(root.join(".samong/memory/knowledge")).unwrap();
+    fs::create_dir_all(root.join(".brain")).unwrap();
+    fs::write(root.join(".samong/migrating"), "1\n").unwrap();
+    fs::write(root.join(".samong/backup/samong.toml"), "# original").unwrap();
+    let config = root.join(".samong/config.toml");
+    fs::write(&config, "# changed").unwrap();
+    run(root, &["migrate"], false);
+    assert!(root.join(".brain").exists());
+    fs::write(&config, "# original").unwrap();
+    run(root, &["migrate", "--dry-run"], true);
+    assert!(root.join(".brain").exists());
+    assert!(!root.join(".samong/index").exists());
+    run(root, &["migrate"], true);
+    assert!(root.join(".samong/backup/.brain").exists());
+    assert!(!root.join(".samong/migrating").exists());
+}
+
+#[test]
+fn migrated_references_cannot_be_edited_or_packed_by_default() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = &dir.path().join("vault");
+    fs::create_dir_all(root.join("vendor/tools")).unwrap();
+    fs::create_dir_all(root.join("samong-knowledge")).unwrap();
+    fs::write(
+        root.join("samong.toml"),
+        "[vault]\nlicense='MIT'\n[scope]\ninclude=['vendor/tools']",
+    )
+    .unwrap();
+    fs::write(root.join("vendor/tools/Manual.md"), "reference").unwrap();
+    fs::write(root.join("samong-knowledge/Own.md"), "local").unwrap();
+    run(root, &["migrate"], true);
+    let output = Command::new(env!("CARGO_BIN_EXE_samong"))
+        .current_dir(root)
+        .env("SAMONG_CONFIG_DIR", dir.path().join("registry"))
+        .env("EDITOR", "samong-missing-editor")
+        .args(["edit", "Manual"])
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    assert!(
+        String::from_utf8_lossy(&output.stderr).contains("read-only reference"),
+        "{output:?}"
+    );
+    let packed = dir.path().join("packed");
+    run(root, &["pack", packed.to_str().unwrap()], true);
+    assert!(packed.join(".samong/memory/knowledge/Own.md").is_file());
+    assert!(packed.join(".samong/config.toml").is_file());
+    for excluded in ["vendor", ".samong/backup", ".samong/index"] {
+        assert!(!packed.join(excluded).exists());
+    }
+}
+
+#[cfg(feature = "semantic")]
+#[test]
+fn migration_keeps_existing_vector_store_without_loading_a_model() {
+    use samong::vectors::Store;
+    let dir = tempfile::tempdir().unwrap();
+    let root = &dir.path().join("vault");
+    fs::create_dir_all(root.join(".brain")).unwrap();
+    fs::write(root.join("Ordinary.md"), "unchanged").unwrap();
+    {
+        let store = Store::open(root).unwrap();
+        store.claim("fixture", 2).unwrap();
+        store
+            .apply(
+                &[("Ordinary.md".into(), "hash".into(), vec![vec![0.5, 0.25]])],
+                &[],
+            )
+            .unwrap();
+    }
+    let original = fs::read(root.join(".brain/vectors.redb")).unwrap();
+    run(root, &["migrate"], true);
+    for path in [
+        ".samong/backup/.brain/vectors.redb",
+        ".samong/index/vectors.redb",
+    ] {
+        assert_eq!(fs::read(root.join(path)).unwrap(), original);
+    }
+    let entries = Store::open(root).unwrap().all().unwrap();
+    assert_eq!(entries.len(), 1);
+    assert_eq!(entries[0].key, "Ordinary.md");
+    assert_eq!(entries[0].chunks, vec![vec![0.5, 0.25]]);
+}

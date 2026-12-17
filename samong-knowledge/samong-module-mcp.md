@@ -1,6 +1,10 @@
 # เครื่องมือ AI ผ่าน stdio — MCP module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- คำแนะนำตอน initialize ให้ค้นโน้ตแล้วเปิด source เพื่อตรวจคำตอบ อ้างบรรทัดสำหรับคำถามเทคนิค และแยกผลที่ทดสอบจริงออกจากข้อสันนิษฐาน
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## Protocol และ tools
 
@@ -22,7 +26,7 @@ search_notes default8 limitclamp1–100 ค้นvaultเดียวหรื�
 
 ## ไฟล์ที่อ่าน
 
-- src/mcp.rs — บรรทัด 1–779
+- src/mcp.rs — บรรทัด 1–784
 
 ## ความเชื่อมโยง
 
@@ -35,6 +39,7 @@ search_notes default8 limitclamp1–100 ค้นvaultเดียวหรื�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -43,9 +48,9 @@ search_notes default8 limitclamp1–100 ค้นvaultเดียวหรื�
   "sources": [
     {
       "path": "src/mcp.rs",
-      "hash": "3d4d0b74ff72ce29258ef9de0f9bb94d745c174bffd46c98b014b3d48b9fa4d7",
+      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
       "start_line": 1,
-      "end_line": 779
+      "end_line": 784
     }
   ]
 }

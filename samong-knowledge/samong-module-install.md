@@ -1,6 +1,10 @@
 # ติดตั้งและอัปเดต reference vault — install module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- add_to_scope_include ใช้ manifest ตาม layout และหยุดเมื่ออ่านไฟล์เดิมไม่ได้ เพื่อป้องกันการเขียนทับ
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## การติดตั้ง
 
@@ -18,7 +22,7 @@ installed() เลือก present include roots ที่มี .git; update �
 
 ## ไฟล์ที่อ่าน
 
-- src/install.rs — บรรทัด 1–314
+- src/install.rs — บรรทัด 1–321
 
 ## ความเชื่อมโยง
 
@@ -31,6 +35,7 @@ installed() เลือก present include roots ที่มี .git; update �
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -39,9 +44,9 @@ installed() เลือก present include roots ที่มี .git; update �
   "sources": [
     {
       "path": "src/install.rs",
-      "hash": "93834dfa54e789f8675ecd259e6cc52798bda47445b7c38e4f1cb26e8de097ed",
+      "hash": "97edb37bfb4b51fe2a85ab89129eb688564e95c79a729d5d2c601762c6406c10",
       "start_line": 1,
-      "end_line": 314
+      "end_line": 321
     }
   ]
 }

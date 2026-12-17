@@ -1,6 +1,10 @@
 # คำสั่งผู้ใช้และเงื่อนไขงาน — CLI module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- CLI มี migrate และ --dry-run ส่วน pack ใช้ manifest ตาม layout และคัดเฉพาะโน้ตตาม scope โดยปกติจะข้าม reference ส่วน edit ตรวจสิทธิ์ก่อนเปิด editor
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## จุดเข้าและการเลือกvault
 
@@ -28,13 +32,13 @@ cli.run ใช้Clapและcurrent_dirเป็นvaultdefault คำสั�
 
 CLIหลายคำสั่งใช้titleและเลือกfirstpathเมื่อซ้ำ ต่างจากREST/MCPpath; renameหลายไฟล์ไม่ใช่transactionเดียวและrewriteใช้fs.write ไม่ใช่atomicwriterทั้งหมด EDITORแยกด้วยsplit_whitespaceจึงไม่ใช่shellquotingparser
 
-cmd_edit ที่อ่านรอบนี้ไม่ได้เรียกreject_reference_writeก่อนส่งให้externaleditor แม้กฎโครงการห้ามแก้reference ถือเป็นguardที่ควรตรวจ/แก้ต่อ ไม่ใช่ความสามารถที่อนุญาตให้ใช้ cmd_vault_updateพิมพ์errorรายinstallationแล้วจบOkได้;จึงอ่านstatusข้อความร่วมกับexitcode
+ข้อสงสัยเรื่อง cmd_edit ได้รับการแก้ไขเมื่อ 17 ธ.ค. ดู [[samong-module-storage]] ส่วน cmd_vault_updateพิมพ์errorรายinstallationแล้วจบOkได้;จึงอ่านstatusข้อความร่วมกับexitcode
 
 ไม่เรียกคำสั่งแก้/ลบ/ติดตั้งจากการสำรวจนี้ เพื่อคงsourceworkingtreeของผู้ใช้
 
 ## ไฟล์ที่อ่าน
 
-- src/cli.rs — บรรทัด 1–1593
+- src/cli.rs — บรรทัด 1–1606
 
 ## ความเชื่อมโยง
 
@@ -49,6 +53,7 @@ cmd_edit ที่อ่านรอบนี้ไม่ได้เรีย�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -57,9 +62,9 @@ cmd_edit ที่อ่านรอบนี้ไม่ได้เรีย�
   "sources": [
     {
       "path": "src/cli.rs",
-      "hash": "9feaaad94e26b675e5980443749d92b1c16791d17160167ece87787aac503a67",
+      "hash": "3d8ebea7cc54306b342eb27c98b638cc442898b4903f36d9c453e6bd788a761f",
       "start_line": 1,
-      "end_line": 1593
+      "end_line": 1606
     }
   ]
 }

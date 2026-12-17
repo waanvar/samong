@@ -65,9 +65,9 @@ enum Command {
     },
     /// Copy the shareable part of this vault into a directory, ready to publish
     ///
-    /// Copies the notes you wrote and `samong.toml`, and nothing else. It exists
+    /// Copies the notes you wrote and the vault manifest. It exists
     /// because handing someone your vault folder hands them more than you think:
-    /// `.brain/` holds a second copy of every note's text, and the titles of
+    /// The index holds a second copy of every note's text, and the titles of
     /// notes you deleted linger in the index file until their pages are reused.
     Pack {
         /// Directory to write the publishable copy into (must not already hold files)
@@ -250,6 +250,7 @@ fn require_note(vault: &Path, title: &str) -> Result<vault::Note> {
 
 fn cmd_edit(vault: &Path, title: &str) -> Result<()> {
     let note = require_note(vault, title)?;
+    crate::ops::reject_reference_write(&Scope::load(vault)?, &note.key, "edit")?;
     let (program, args) = editor_command();
     let status = process::Command::new(&program)
         .args(&args)
@@ -522,7 +523,7 @@ fn cmd_vault_install(url: &str, into: &str, name: Option<&str>) -> Result<()> {
                 ),
             }
         }
-        Err(error) => println!("  (no readable {}: {error})", crate::scope::CONFIG_FILE),
+        Err(error) => println!("  (unreadable vault manifest: {error:#})"),
     }
 
     // Who published this, at the moment the reader decides to trust it — and
@@ -772,7 +773,7 @@ fn cmd_pack(vault: &Path, dest: &Path, include_reference: bool) -> Result<()> {
     }
 
     println!(
-        "packed {copied} note(s) into {} — no index, no .brain/",
+        "packed {copied} note(s) into {} — no index or backups",
         display_path(dest)
     );
     if skipped_reference > 0 {

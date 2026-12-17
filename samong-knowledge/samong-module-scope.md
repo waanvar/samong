@@ -1,6 +1,10 @@
 # ขอบเขตโน้ตและ dependency reference — scope module
 
-สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
+
+- Scope อ่าน .samong/config.toml หรือ samong.toml และเดิน .samong/memory แยกจาก notes_dir โดยให้ notes_root เป็นเป้าหมายแรกของ watcher
+
+## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
 ## Config และเงื่อนไข
 
@@ -20,7 +24,7 @@ audit เดิน tree อีกชุดนับ Markdown ที่ถูก�
 
 ## ไฟล์ที่อ่าน
 
-- src/scope.rs — บรรทัด 1–1085
+- src/scope.rs — บรรทัด 1–1113
 
 ## ความเชื่อมโยง
 
@@ -33,6 +37,7 @@ audit เดิน tree อีกชุดนับ Markdown ที่ถูก�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -41,9 +46,9 @@ audit เดิน tree อีกชุดนับ Markdown ที่ถูก�
   "sources": [
     {
       "path": "src/scope.rs",
-      "hash": "b924a349592ba1c6585aba442b1634bef506046c4617de142bd69376ab02ed03",
+      "hash": "44e4646c497d7394a50be94cae21729bd143a44ea048427ea24b6be34789ea47",
       "start_line": 1,
-      "end_line": 1085
+      "end_line": 1113
     }
   ]
 }

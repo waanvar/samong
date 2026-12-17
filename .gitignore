@@ -1,4 +1,6 @@
 /target
+# Local output of cargo package --list
+/pkg.txt
 .brain/
 node_modules/
 web/dist/*
