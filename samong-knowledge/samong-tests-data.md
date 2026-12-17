@@ -1,0 +1,119 @@
+# เทสต์วงจรโน้ต ขอบเขต และลิงก์ข้าม vault
+
+สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+
+## ขอบเขต
+
+integrationสร้างโน้ต/reindex/search/links/graph/listและduplicate new phase1ตรวจrenamealiases/backlinks,deleteกับdangling,orphans,editor และincrementalที่assertงานที่ทำไม่assertwallclock
+
+phase10จำลองrepoมีdependenciesเพื่อไม่ท่วมsearch,notes_dir/ignore/configerror,pathidentityชื่อซ้ำและtouchbytesเดิม phase13ตรวจinclude readonly/missingwarning/reference-onlycollisions และrenameไม่rewriteเอกสารคนอื่น phase2ใช้registryแยกทดสอบcrossvaultlinks,graphqualifiednodes,searchscopeและvaultadd/remove
+
+ส่วนใหญ่สร้างtempvaultและSAMONG_CONFIG_DIRต่อfixture ไม่ใช้registryผู้ใช้จริง ชื่อและassertionที่มีไม่พิสูจน์ว่าguardของทุกwritepathเหมือนกัน เช่นต้องอ่านcmd_editประกอบ
+
+## กรณีทดสอบรายไฟล์
+
+### tests/integration.rs
+
+- full_lifecycle_new_links_search_graph_list
+- new_rejects_duplicate_title
+- search_with_no_notes_reports_no_results
+
+### tests/phase1.rs
+
+- rename_rewrites_links_in_every_referencing_note
+- rename_rejects_existing_target_and_missing_source
+- delete_removes_note_and_reports_dangling_backlinks
+- orphans_lists_only_unlinked_notes
+- broken_reports_nothing_for_healthy_vault
+- edit_runs_editor_and_reindexes
+- incremental_reindex_touches_only_the_changed_note
+
+### tests/phase10.rs
+
+- a_repo_root_vault_indexes_only_the_projects_own_notes
+- search_is_not_flooded_by_dependency_readmes
+- doctor_reports_scope_and_what_it_skipped
+- samongignore_can_re_include_notes_the_repo_gitignores
+- notes_dir_narrows_a_vault_to_one_subtree
+- a_config_typo_fails_loudly_instead_of_widening_the_scope
+- notes_sharing_a_title_stay_separate_and_are_reported
+- a_vault_with_duplicate_titles_settles_after_one_reindex
+- rewriting_identical_bytes_does_not_reindex
+- renaming_works_when_the_linking_note_lives_in_a_subdirectory
+
+### tests/phase13.rs
+
+- vendored_docs_join_the_same_vault_without_the_surrounding_noise
+- doctor_separates_project_notes_from_reference_notes
+- doctor_separates_collisions_that_matter_from_vendored_noise
+- reference_notes_are_read_only
+- renaming_a_project_note_leaves_reference_notes_alone
+- a_missing_include_root_warns_but_never_fails
+- broken_explains_that_missing_reference_sources_may_resolve_later
+- doctor_points_at_include_when_dependency_docs_were_skipped
+
+### tests/phase2.rs
+
+- cross_vault_backlinks_are_visible_from_the_target_vault
+- vault_list_and_remove_manage_the_registry
+- graph_all_vaults_qualifies_every_node
+- search_targets_a_specific_vault_or_all
+- broken_understands_cross_vault_links
+
+## ไฟล์ที่อ่าน
+
+- tests/integration.rs — บรรทัด 1–96
+- tests/phase1.rs — บรรทัด 1–212
+- tests/phase10.rs — บรรทัด 1–249
+- tests/phase13.rs — บรรทัด 1–302
+- tests/phase2.rs — บรรทัด 1–181
+
+## ความเชื่อมโยง
+
+- [[samong-module-vault]]
+- [[samong-module-scope]]
+- [[samong-module-indexer]]
+- [[samong-module-cli]]
+
+## ส่วนที่ยังไม่ทราบและข้อจำกัด
+
+เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+## Source evidence
+
+```json
+{
+  "version": 1,
+  "sources": [
+    {
+      "path": "tests/integration.rs",
+      "hash": "348e0c3d4739275fee234428aeaf08cc718fc3b782ac88447a9044dfc41301f7",
+      "start_line": 1,
+      "end_line": 96
+    },
+    {
+      "path": "tests/phase1.rs",
+      "hash": "801f95495da6d0cfed019f2ed2ab0fb411906957c7c0be067368b09697edfdad",
+      "start_line": 1,
+      "end_line": 212
+    },
+    {
+      "path": "tests/phase10.rs",
+      "hash": "0fbb9ee89d2d12b8103520747537fc5316ba11a56b9ef839dd9d7a11b53bc420",
+      "start_line": 1,
+      "end_line": 249
+    },
+    {
+      "path": "tests/phase13.rs",
+      "hash": "e70b22c4b777f816e67805bac558c1fc699c547b20a774c2c751b78fd875d9fc",
+      "start_line": 1,
+      "end_line": 302
+    },
+    {
+      "path": "tests/phase2.rs",
+      "hash": "67a6e96475cdefd8e79814205072de84ee181a4eccbe277e74faa4a05ff92b3b",
+      "start_line": 1,
+      "end_line": 181
+    }
+  ]
+}
+```

@@ -1,0 +1,77 @@
+# การตัดสินใจ งานส่งต่อ และข้อมูลที่อาจล้าสมัย
+
+สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
+
+provider-neutral-memory active อธิบายAGENTSสำเนาเดียว+MCPinstructions+dateddecision/handoff และความขัดแย้งที่base_hashแก้ไม่ได้. tokenizer findingsวัดบนad7e98b: Thai newmmได้, CJKทั้งประโยค, combining marks/NFDแตก, accent/stemming/camelCaseไม่ทำ; NFC/combining marks/CJKbigram เป็นข้อเสนอ. unmerged-branches ณ5พ.ย. แนะนำbrew docs→user-dictionary→read-section; ยังไม่ได้ตรวจ git remoteสถานะวันนี้. read-section proposalต้องไม่คืนbase_hashเมื่ออ่านบางส่วน. open-prs statusdone รายงาน0.7.0 released6พ.ย. โดย START เดิมมีคำว่าไม่ปล่อยในลิงก์ (แก้ทางเข้าในรอบนี้แล้ว): ใช้โน้ตละเอียดเป็นประวัติ ไม่ถือSTARTเป็นrelease statusสด. Draft skillupdateอยู่นอกrepo ยังไม่ยืนยันเจ้าของนำไปใช้และมีคำว่าUnreleasedที่เก่ากว่า0.7.0. flaky-phase12 มีenvraceสมมติฐานและTantivy watcher raceที่แก้แล้ว แต่ยังไม่พิสูจน์สาเหตุเดียวกัน. next-features: superseded labels, stalepathdoctor, secretpattern rejection, dictionary ยังเสนอ; hookทำแล้วแต่startuporderไม่ทราบ. Project exploration28พ.ย.เป็นlocalunreleased. บันทึกนี้ไม่ merge branch ไม่ปิดงานค้างโดยอนุมาน.
+
+## ไฟล์ที่อ่าน
+
+- notes/decisions/provider-neutral-memory.md — บรรทัด 1–71
+- notes/drafts/samong-context-skill-update.md — บรรทัด 1–86
+- notes/findings/tokenizer-beyond-thai.md — บรรทัด 1–71
+- notes/handoff/flaky-phase12.md — บรรทัด 1–40
+- notes/handoff/next-features.md — บรรทัด 1–82
+- notes/handoff/open-prs.md — บรรทัด 1–65
+- notes/handoff/unmerged-branches.md — บรรทัด 1–61
+
+## ความเชื่อมโยง
+
+- [[samong-docs-history]]
+- [[samong-module-thai]]
+- [[samong-module-mcp]]
+- [[samong-tests-search]]
+
+## ส่วนที่ยังไม่ทราบและข้อจำกัด
+
+เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+## Source evidence
+
+```json
+{
+  "version": 1,
+  "sources": [
+    {
+      "path": "notes/decisions/provider-neutral-memory.md",
+      "hash": "6dde2dba2aad74b9c84890101d3284b137fd014df96a2d59c5e4cc6f48fdac59",
+      "start_line": 1,
+      "end_line": 71
+    },
+    {
+      "path": "notes/drafts/samong-context-skill-update.md",
+      "hash": "391acc139ebe0e246db7c9e4bd28eb5aa54ef902a739a5a5a85e9bd4b1d9f051",
+      "start_line": 1,
+      "end_line": 86
+    },
+    {
+      "path": "notes/findings/tokenizer-beyond-thai.md",
+      "hash": "1dc82465941ef38d643a35e566d8c3cbcd36ffecf1b83e9a1794cbb74830bfe1",
+      "start_line": 1,
+      "end_line": 71
+    },
+    {
+      "path": "notes/handoff/flaky-phase12.md",
+      "hash": "0a11625758b9cd6fc3fcbaccc6d7fc6940b66930749a67acead3d415b1112fd0",
+      "start_line": 1,
+      "end_line": 40
+    },
+    {
+      "path": "notes/handoff/next-features.md",
+      "hash": "d420045edb4fb6c3a627d79887498b189bf201b8c941a79b5449663cad08ccb2",
+      "start_line": 1,
+      "end_line": 82
+    },
+    {
+      "path": "notes/handoff/open-prs.md",
+      "hash": "b1cab1f9fb56ef06b658e3c381210c8c050e9b5972c8aea56efd241987ca39b4",
+      "start_line": 1,
+      "end_line": 65
+    },
+    {
+      "path": "notes/handoff/unmerged-branches.md",
+      "hash": "257ef8672306e92f38359821c1451c495e988e381c2bd736d82ee04a6cc41a7d",
+      "start_line": 1,
+      "end_line": 61
+    }
+  ]
+}
+```

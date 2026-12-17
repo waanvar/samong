@@ -475,6 +475,14 @@ pub fn resolve_key(
     key: &str,
 ) -> std::result::Result<std::path::PathBuf, String> {
     validate_key(key)?;
+    let mut parts = key.split('/');
+    if parts
+        .next()
+        .is_some_and(|name| name.eq_ignore_ascii_case(".samong"))
+        && parts.next() != Some("memory")
+    {
+        return Err("only .samong/memory is note storage".into());
+    }
     let candidate = vault.join(key);
 
     // The file may not exist yet (creating a note), so canonicalize the deepest

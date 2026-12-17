@@ -82,7 +82,7 @@ pub fn install(vault: &Path, url: &str, into: &str, name: Option<&str>) -> Resul
 /// by hand and comment, and a round-trip through a plain deserialiser would hand
 /// it back stripped of both.
 pub fn add_to_scope_include(vault: &Path, relative: &str) -> Result<bool> {
-    let path = vault.join(CONFIG_FILE);
+    let path = vault.join(crate::storage::config_name(vault)?);
     let existing = std::fs::read_to_string(&path).unwrap_or_default();
     let mut doc: toml_edit::DocumentMut = existing
         .parse()

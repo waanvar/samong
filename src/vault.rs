@@ -6,7 +6,7 @@ use regex::Regex;
 
 use crate::scope::Scope;
 
-/// Directory (relative to a vault root) where all generated indexes live.
+/// Legacy index directory. New vaults resolve indexes through storage::index.
 /// Must always be reconstructible from the .md files alone.
 pub const BRAIN_DIR: &str = ".brain";
 

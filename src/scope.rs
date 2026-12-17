@@ -163,7 +163,7 @@ impl Config {
     /// widened the scope back to the whole repo is exactly the failure this
     /// module exists to prevent.
     pub fn load(vault: &Path) -> Result<Self> {
-        let path = vault.join(CONFIG_FILE);
+        let path = vault.join(crate::storage::config_name(vault)?);
         let raw = match fs::read_to_string(&path) {
             Ok(raw) => raw,
             Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Self::default()),
@@ -209,6 +209,7 @@ pub struct IncludeRoot {
 pub struct Scope {
     root: PathBuf,
     notes_root: PathBuf,
+    memory: Option<PathBuf>,
     config: Config,
     overrides: Override,
     include_roots: Vec<IncludeRoot>,
@@ -257,6 +258,7 @@ impl Scope {
         Ok(Self {
             root: vault.to_path_buf(),
             notes_root,
+            memory: crate::storage::memory(vault)?,
             config,
             overrides,
             include_roots,
@@ -277,6 +279,10 @@ impl Scope {
     /// `scope.notes_dir` narrows it.
     pub fn notes_root(&self) -> &Path {
         &self.notes_root
+    }
+
+    pub fn memory(&self) -> Option<&Path> {
+        self.memory.as_deref()
     }
 
     pub fn include_roots(&self) -> &[IncludeRoot] {
@@ -322,6 +328,9 @@ impl Scope {
     pub fn notes(&self) -> Result<Vec<PathBuf>> {
         let mut out = Vec::new();
         self.collect(self.walker().build(), &mut out)?;
+        if let Some(memory) = self.memory().filter(|path| path.is_dir()) {
+            self.collect(self.include_walker(memory).build(), &mut out)?;
+        }
         for root in self.include_roots.iter().filter(|root| root.present) {
             self.collect(self.include_walker(&root.path).build(), &mut out)?;
         }
@@ -366,8 +375,17 @@ impl Scope {
                 .filter(|root| root.present)
                 .map(|root| root.path.clone()),
         );
+        out.extend(
+            self.memory()
+                .filter(|path| path.is_dir())
+                .map(Path::to_owned),
+        );
         out.sort();
         out.dedup();
+        // The first target is watched non-recursively.
+        if let Some(position) = out.iter().position(|path| path == self.notes_root()) {
+            out.swap(0, position);
+        }
         Ok(out)
     }
 
@@ -382,6 +400,9 @@ impl Scope {
     pub fn may_include(&self, path: &Path) -> bool {
         if !is_markdown(path) {
             return false;
+        }
+        if self.memory().is_some_and(|memory| path.starts_with(memory)) {
+            return true;
         }
         // Reference notes live under directories the main rules prune, so they
         // have to be checked first or every rule below would reject them.
@@ -594,6 +615,13 @@ fn relative_inside_vault(raw: &str, field: &str) -> Result<PathBuf> {
             "{field} {raw:?} must be a relative path inside the vault \
              (no \"..\", no absolute paths)"
         );
+    }
+    if candidate
+        .iter()
+        .next()
+        .is_some_and(|part| part.eq_ignore_ascii_case(".samong"))
+    {
+        bail!("{field} cannot target .samong storage; memory is scanned separately");
     }
     Ok(candidate.to_path_buf())
 }

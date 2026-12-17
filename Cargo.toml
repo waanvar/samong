@@ -74,6 +74,7 @@ default = []
 semantic = ["dep:fastembed"]
 
 [dependencies]
+tempfile = "3.27.0"
 anyhow = "1.0.103"
 axum = { version = "0.8.9", features = ["ws"] }
 blake3 = "1.8.5"
@@ -126,7 +127,6 @@ assert_cmd = "2.2.2"
 futures-util = "0.3.32"
 predicates = "3.1.4"
 reqwest = { version = "0.13.4", default-features = false, features = ["json"] }
-tempfile = "3.27.0"
 tokio-tungstenite = "0.29.0"
 
 [target."cfg(windows)".build-dependencies]

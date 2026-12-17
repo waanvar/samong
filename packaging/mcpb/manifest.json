@@ -65,6 +65,18 @@
     {
       "name": "get_links",
       "description": "Forward links and backlinks for a note"
+    },
+    {
+      "name": "survey_project",
+      "description": "Discover project sources and resume evidence-backed exploration"
+    },
+    {
+      "name": "read_project_file",
+      "description": "Read bounded source lines with a content hash in any text language"
+    },
+    {
+      "name": "save_project_knowledge",
+      "description": "Save searchable Markdown knowledge and checkpoint analysed source ranges"
     }
   ],
   "compatibility": {

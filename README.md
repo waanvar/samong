@@ -49,7 +49,7 @@ already work with. Plain Markdown,
 - ⚡ **Fast, and yours.** Link graph in [redb](https://github.com/cberner/redb),
   search in [tantivy](https://github.com/quickwit-oss/tantivy), incremental
   reindexing that only touches changed files. Every index lives in
-  `<vault>/.brain/` and can be rebuilt from the `.md` files at any time — there
+  `<vault>/.samong/index/` and can be rebuilt from the `.md` files at any time — there
   is nothing to lock you in.
 
 ## Install
@@ -245,7 +245,7 @@ straight at a project root — no configuration needed. Samong will:
 - respect `.gitignore`, so `node_modules/`, `dist/` and `target/` never get indexed
 - always skip dependency directories even when they are not gitignored
   (`node_modules`, `vendor`, `site-packages`, `__pycache__`, `Pods`, `bower_components`)
-- skip every dot-directory (`.git`, `.obsidian`, `.brain`)
+- skip dot-directories outside the dedicated memory scan (`.git`, `.obsidian`, `.brain`)
 
 `samong doctor` shows what that adds up to:
 
@@ -257,7 +257,7 @@ samong doctor
 # skipped 90 .md file(s) not tracked as notes (web 90)
 ```
 
-To adjust it, add `samong.toml` at the vault root — **commit it**, so every
+To adjust it, edit `.samong/config.toml` (legacy vaults use `samong.toml`) — **commit it**, so every
 machine and any central server reads the same rules. Every field is optional:
 
 ```toml
@@ -302,7 +302,7 @@ from your own note resolves. One project, one brain; no second vault.
 
 **Two things to know:**
 
-1. **Reference notes are machine-local.** `samong.toml` travels with git;
+1. **Reference notes are machine-local.** the scope configuration travels with git;
    `node_modules` does not. A machine that has not installed dependencies — or a
    server holding only git history — will not find them. That is *not* an error:
    Samong skips them and prints one warning line, and `samong doctor` reports
@@ -475,7 +475,7 @@ places.
 
 Notes are chunked (~900 characters, split at paragraph breaks) so a long document
 is matched by its relevant section rather than its first page, and each note
-scores as its best chunk. Vectors live in `<vault>/.brain/vectors.redb`, stamped
+scores as its best chunk. Vectors live in `<vault>/.samong/index/vectors.redb`, stamped
 with the same content hash the reindexer uses, so re-embedding skips unchanged
 notes. Delete that file and the vault is exactly what it was.
 
@@ -600,16 +600,41 @@ agent reads, and note templates for decisions and handoffs:
 ```
 <vault>/
   *.md            ← source of truth (Obsidian-compatible)
-  .brain/
-    graph.redb    ← forward/backlinks + mtimes + index version (redb)
-    tantivy/      ← full-text index (tantivy), dictionary-segmented
+  .samong/
+    config.toml   ← vault manifest and scope
+    memory/       ← writable Markdown, scanned independently of scope.notes_dir
+      knowledge/  ← project summaries and source checkpoints
+    index/        ← graph.redb, tantivy/ and optional vectors.redb
+    backup/       ← local originals after migration
 ~/.config/samong/
   registry.redb   ← vault name -> path, for cross-vault links
 ```
 
-Delete `.brain/` any time — `samong reindex` rebuilds everything from the
-Markdown files. When the schema/tokenizer version changes, stale indexes are
-rebuilt automatically.
+Keep `.samong/memory/` and `.samong/config.toml` with your notes. Only the
+index is disposable. `samong reindex --full` rebuilds text search and links.
+Embeddings require a semantic build and a separate `samong embed`.
+
+### Migrating an existing vault (unreleased)
+
+New vaults use `.samong/`. Existing vaults with `.brain/`, `samong.toml` or
+`samong-knowledge/` keep their layout until migration. Stop writers and
+watchers, then run these commands in the vault root with the updated CLI.
+
+```sh
+samong migrate --dry-run
+samong migrate
+```
+
+The preview reads the source files without writing. Migration copies the
+manifest and the entire configured `<notes_dir>/samong-knowledge/` tree,
+checks the copies, archives originals including `.brain/` in `.samong/backup/`
+and rebuilds search and links. Retry the same command after interruption.
+Conflicts stop migration. Keep the backup until you have checked the result.
+Ordinary notes stay in place. Update explicit paths in external tools and
+Markdown links to moved files. Title-based wikilinks retain their targets.
+Run `samong embed` again for changed note keys if using semantic search.
+The generated `.samong/.gitignore` excludes local indexes, cache and backups.
+Review memory files before committing or packing a vault.
 
 ## Development
 

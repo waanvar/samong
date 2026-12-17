@@ -100,8 +100,8 @@ fn stale_index_version_triggers_automatic_full_reindex() {
     samong(vault.path()).arg("reindex").assert().success();
 
     // Simulate an index produced by an older samong: nuke the recorded
-    // version by wiping .brain's tantivy dir and the graph db entirely.
-    fs::remove_dir_all(vault.path().join(".brain")).unwrap();
+    // version by wiping the vault index's tantivy dir and the graph db entirely.
+    fs::remove_dir_all(vault.path().join(".samong/index")).unwrap();
 
     // Any index-syncing command must silently rebuild everything.
     samong(vault.path())

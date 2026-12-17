@@ -7,6 +7,7 @@ pub mod cli;
 /// Scoring a search against questions somebody actually asked, so a ranking
 /// change can be judged by a number rather than by an impression.
 pub mod eval;
+pub mod exploration;
 pub mod git;
 pub mod graph;
 pub mod indexer;
@@ -22,6 +23,7 @@ pub mod search;
 #[cfg(feature = "semantic")]
 pub mod semantic;
 pub mod server;
+mod storage;
 pub mod thai;
 pub mod update;
 pub mod vault;

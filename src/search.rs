@@ -3,17 +3,16 @@ use std::path::Path;
 
 use anyhow::{Context, Result};
 use tantivy::collector::TopDocs;
-use tantivy::query::QueryParser;
+use tantivy::query::{BooleanQuery, BoostQuery, Occur, PhraseQuery, Query, QueryParser, TermQuery};
 use tantivy::schema::{
-    IndexRecordOption, Schema, TantivyDocument, TextFieldIndexing, TextOptions, Value, STORED,
-    STRING,
+    Field, IndexRecordOption, Schema, TantivyDocument, TextFieldIndexing, TextOptions, Value,
+    STORED, STRING,
 };
 use tantivy::snippet::SnippetGenerator;
 use tantivy::tokenizer::{LowerCaser, RemoveLongFilter, TextAnalyzer};
 use tantivy::{doc, Index, IndexReader, IndexWriter, ReloadPolicy, Term};
 
 use crate::thai::ThaiTokenizer;
-use crate::vault::BRAIN_DIR;
 
 const INDEX_HEAP_BYTES: usize = 50_000_000;
 /// Mixed Thai/non-Thai tokenizer; must be registered on every opened index.
@@ -134,6 +133,110 @@ fn register_tokenizers(index: &Index) {
     );
 }
 
+/// The standard parser treats the tokens inside one unspaced Thai word of
+/// input as a phrase. In a question that "word" can be an entire sentence.
+/// Match its topic terms independently and reward adjacent topic words.
+fn thai_question_query(index: &Index, fields: [Field; 2], text: &str) -> Option<Box<dyn Query>> {
+    let question = text.trim().trim_end_matches(['?', '？']).trim_end();
+    let explicit_syntax = text.contains(['"', ':', '(', ')', '[', ']', '{', '}', '*', '^', '~'])
+        || text
+            .split_whitespace()
+            .any(|word| matches!(word, "AND" | "OR" | "NOT") || word.starts_with(['+', '-']));
+    let thai_words = question
+        .chars()
+        .any(|c| ('\u{0E01}'..='\u{0E5B}').contains(&c));
+    let interrogative = ["ไหน", "อะไร", "อย่างไร", "ยังไง", "เท่าไร", "เท่าไหร่", "หรือไม่"]
+        .iter()
+        .any(|word| question.ends_with(word) || question.ends_with(&format!("{word}บ้าง")));
+    if explicit_syntax || !thai_words || !(interrogative || question != text.trim()) {
+        return None;
+    }
+    let mut analyzer = index.tokenizers().get(THAI_TOKENIZER_NAME)?;
+    let mut stream = analyzer.token_stream(question);
+    let mut words = Vec::new();
+    while stream.advance() {
+        let token = stream.token();
+        if !matches!(
+            token.text.as_str(),
+            "ข้อมูล"
+                | "การ"
+                | "มี"
+                | "มา"
+                | "จาก"
+                | "ทำ"
+                | "ได้"
+                | "ใช้"
+                | "คือ"
+                | "ไหน"
+                | "อะไร"
+                | "อย่างไร"
+                | "ยังไง"
+                | "เท่าไร"
+                | "เท่าไหร่"
+                | "หรือ"
+                | "ไม่"
+                | "บ้าง"
+                | "โปรเซส"
+                | "ขั้นตอน"
+                | "ครับ"
+                | "คะ"
+                | "ค่ะ"
+        ) {
+            words.push((token.position, token.text.clone()));
+        }
+        if words.len() == 24 {
+            break;
+        }
+    }
+    if words.is_empty() {
+        return None;
+    }
+    let mut clauses: Vec<(Occur, Box<dyn Query>)> = Vec::new();
+    for (i, (_, word)) in words.iter().enumerate() {
+        if words[..i].iter().any(|(_, previous)| previous == word) {
+            continue;
+        }
+        // SQL terms often describe the question, while the Thai terms name the
+        // subject. Still retain the SQL term as a hint and as a searchable term.
+        let weight = if matches!(word.as_str(), "select" | "table" | "ตาราง") && words.len() > 1
+        {
+            0.2
+        } else {
+            1.0
+        };
+        for field in fields {
+            let term = Term::from_field_text(field, word);
+            clauses.push((
+                Occur::Should,
+                Box::new(BoostQuery::new(
+                    Box::new(TermQuery::new(term, IndexRecordOption::WithFreqs)),
+                    weight,
+                )),
+            ));
+        }
+    }
+    for pair in words.windows(2) {
+        let [(left, a), (right, b)] = pair else {
+            continue;
+        };
+        if right - left == 1 && a != b {
+            for field in fields {
+                clauses.push((
+                    Occur::Should,
+                    Box::new(BoostQuery::new(
+                        Box::new(PhraseQuery::new(vec![
+                            Term::from_field_text(field, a),
+                            Term::from_field_text(field, b),
+                        ])),
+                        1.5,
+                    )),
+                ));
+            }
+        }
+    }
+    Some(Box::new(BooleanQuery::new(clauses)))
+}
+
 /// A note as handed to the index: identity, display name, and content.
 pub struct IndexedNote {
     /// Vault-relative path — the document's identity in the index.
@@ -189,13 +292,13 @@ fn build_schema() -> Schema {
     builder.build()
 }
 
-fn index_dir(vault: &Path) -> std::path::PathBuf {
-    vault.join(BRAIN_DIR).join("tantivy")
+fn index_dir(vault: &Path) -> Result<std::path::PathBuf> {
+    Ok(crate::storage::index(vault)?.join("tantivy"))
 }
 
 /// Open the vault's persistent index, creating an empty one on first use.
 fn open_or_create(vault: &Path) -> Result<Index> {
-    let dir = index_dir(vault);
+    let dir = index_dir(vault)?;
     let index = if dir.exists() {
         Index::open_in_dir(&dir).context("opening tantivy index")?
     } else {
@@ -258,7 +361,7 @@ fn open_reader(index: &Index) -> Result<IndexReader> {
 
 /// Rebuild the full-text index from scratch for the given notes.
 pub fn rebuild(vault: &Path, notes: &[IndexedNote]) -> Result<()> {
-    let dir = index_dir(vault);
+    let dir = index_dir(vault)?;
     if dir.exists() {
         fs::remove_dir_all(&dir)
             .with_context(|| format!("clearing index dir {}", dir.display()))?;
@@ -304,7 +407,7 @@ pub fn hits_for_keys(
     if keys.is_empty() {
         return Ok(Vec::new());
     }
-    let dir = index_dir(vault);
+    let dir = index_dir(vault)?;
     if !dir.exists() {
         return Ok(Vec::new());
     }
@@ -385,7 +488,7 @@ pub fn query_ranked(
 
 /// Run a full-text query, returning matches with a highlighted snippet.
 pub fn query_with(vault: &Path, text: &str, options: &SearchOptions) -> Result<Vec<SearchHit>> {
-    let dir = index_dir(vault);
+    let dir = index_dir(vault)?;
     if !dir.exists() {
         return Ok(Vec::new());
     }
@@ -406,9 +509,12 @@ pub fn query_with(vault: &Path, text: &str, options: &SearchOptions) -> Result<V
     let searcher = reader.searcher();
 
     let query_parser = QueryParser::for_index(&index, vec![title_field, body_field]);
-    let parsed_query = query_parser
-        .parse_query(text)
-        .context("parsing search query")?;
+    let parsed_query = match thai_question_query(&index, [title_field, body_field], text) {
+        Some(question) => question,
+        None => query_parser
+            .parse_query(text)
+            .context("parsing search query")?,
+    };
 
     let mut snippet_generator = SnippetGenerator::create(&searcher, &*parsed_query, body_field)
         .context("creating snippet generator")?;
@@ -490,6 +596,35 @@ mod tests {
         assert_eq!(hits.len(), 1);
         assert_eq!(hits[0].title, "Rust");
         assert_eq!(hits[0].key, "Rust.md");
+    }
+
+    #[test]
+    fn thai_questions_rank_topic_notes_without_requiring_the_question_phrase() {
+        let dir = tempfile::tempdir().unwrap();
+        rebuild(
+            dir.path(),
+            &[
+                note("po-search", "ค้นหา PO จากหัวใบสั่งซื้อใน accpohdr"),
+                note("pricing", "รายการสินค้า แสดงราคาสินค้าและเสนอราคาใหม่เพื่ออนุมัติ"),
+                note("sql", "ข้อมูลและขั้นตอน SELECT จาก TABLE ใน SQL"),
+                note("catalog", "ข้อมูลสินค้าและภาพสินค้า"),
+            ],
+        )
+        .unwrap();
+
+        for (question, key) in [
+            ("ข้อมูลใบสั่งซื้อ select มาจาก table ไหน", "po-search.md"),
+            ("การกำหนดราคาสินค้ามีโปรเซสอย่างไรบ้าง", "pricing.md"),
+        ] {
+            let hits = query(dir.path(), question).unwrap();
+            assert_eq!(hits.first().map(|hit| hit.key.as_str()), Some(key));
+        }
+
+        let quoted = query(dir.path(), "\"การกำหนดราคาสินค้ามีโปรเซสอย่างไรบ้าง\"").unwrap();
+        assert!(
+            quoted.is_empty(),
+            "explicit phrases keep the parser's semantics"
+        );
     }
 
     #[test]

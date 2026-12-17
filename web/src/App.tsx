@@ -125,6 +125,10 @@ export function App() {
         setSource(note.source);
         setContent(note.content);
         setDirty(false);
+        // At this breakpoint the detail column is hidden. Every entry point
+        // (search, tree, graph, links) must open the existing reader instead of
+        // selecting a note whose contents the user cannot see.
+        if (window.matchMedia("(max-width: 900px)").matches) setReading(true);
         void refreshLinks(name, note.key);
       } catch (err) {
         flash(t("open.failed", { error: (err as Error).message }));

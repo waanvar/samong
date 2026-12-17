@@ -53,6 +53,7 @@ impl Registry {
         if self.get(name)?.is_some() {
             bail!("vault \"{name}\" is already registered (remove it first to re-register)");
         }
+        crate::storage::initialize(&canonical)?;
         let txn = self.db.begin_write()?;
         {
             let mut table = txn.open_table(VAULTS)?;

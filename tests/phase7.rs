@@ -114,8 +114,8 @@ fn mcp_session_covers_every_tool() {
     assert_eq!(by_id[&1]["result"]["serverInfo"]["name"], "samong-mcp");
     assert_eq!(by_id.len(), 9);
 
-    // tools/list: all six tools
-    assert_eq!(by_id[&2]["result"]["tools"].as_array().unwrap().len(), 6);
+    // tools/list: note tools and resumable project exploration.
+    assert_eq!(by_id[&2]["result"]["tools"].as_array().unwrap().len(), 9);
 
     // list_vaults
     let text = tool_text(&by_id[&3]);

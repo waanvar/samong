@@ -42,6 +42,7 @@ dependencies are:
 | Crate | Purpose | License |
 |---|---|---|
 | [nlpo3](https://github.com/PyThaiNLP/nlpo3) | Thai word segmentation (newmm) | Apache-2.0 |
+| [tempfile](https://github.com/Stebalien/tempfile) | Staging vault migrations | Apache-2.0 / MIT |
 | [tantivy](https://github.com/quickwit-oss/tantivy) | Full-text search index | MIT |
 | [redb](https://github.com/cberner/redb) | Embedded key-value store (link graph) | Apache-2.0 / MIT |
 | [axum](https://github.com/tokio-rs/axum) | HTTP + WebSocket server | MIT |

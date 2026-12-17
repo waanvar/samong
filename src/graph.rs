@@ -7,8 +7,6 @@ use redb::{
     Database, MultimapTableDefinition, ReadableMultimapTable, ReadableTable, TableDefinition,
 };
 
-use crate::vault::BRAIN_DIR;
-
 /// note key -> raw wikilink target. Keys are vault-relative paths (see
 /// [`crate::vault::relative_key`]); targets are the raw text inside `[[...]]`,
 /// which may or may not name an existing note.
@@ -64,7 +62,8 @@ pub struct Graph {
 
 impl Graph {
     pub fn open(vault: &Path) -> Result<Self> {
-        let brain_dir = vault.join(BRAIN_DIR);
+        crate::storage::initialize(vault)?;
+        let brain_dir = crate::storage::index(vault)?;
         fs::create_dir_all(&brain_dir)
             .with_context(|| format!("creating index dir {}", brain_dir.display()))?;
         let db_path = brain_dir.join("graph.redb");

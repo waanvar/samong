@@ -27,6 +27,12 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Move this vault's Samong data into .samong and keep a local backup
+    Migrate {
+        /// Check paths and show the plan without writing
+        #[arg(long)]
+        dry_run: bool,
+    },
     /// Create a new, empty note and index it
     New { title: String },
     /// Open a note in $EDITOR, then reindex it
@@ -721,7 +727,7 @@ fn cmd_pack(vault: &Path, dest: &Path, include_reference: bool) -> Result<()> {
              Say what people may do with these notes — for example:\n\
              \n    [vault]\n    license = \"CC-BY-4.0\"\n\
              \nUse \"All rights reserved\" if that is what you mean.",
-            crate::scope::CONFIG_FILE
+            crate::storage::config_name(vault)?
         );
     }
 
@@ -757,10 +763,12 @@ fn cmd_pack(vault: &Path, dest: &Path, include_reference: bool) -> Result<()> {
         copied += 1;
     }
 
-    let config = scope.root().join(crate::scope::CONFIG_FILE);
+    let manifest = crate::storage::config_name(scope.root())?;
+    let config = scope.root().join(manifest);
     if config.exists() {
-        fs::copy(&config, dest.join(crate::scope::CONFIG_FILE))
-            .context("copying the vault manifest")?;
+        let target = dest.join(manifest);
+        fs::create_dir_all(target.parent().unwrap())?;
+        fs::copy(&config, target).context("copying the vault manifest")?;
     }
 
     println!(
@@ -1150,14 +1158,14 @@ fn print_scope_summary(scope: &Scope) -> Result<()> {
                 "  of those, {} are inside dependency directories — add the ones you want \
                  to learn from to scope.include in {}",
                 audit.skipped_dependency,
-                crate::scope::CONFIG_FILE
+                crate::storage::config_name(scope.root())?
             );
         }
     }
     if audit.included == 0 {
         println!(
             "warning: no notes found — check scope.notes_dir in {}, or whether .gitignore excludes them",
-            crate::scope::CONFIG_FILE
+            crate::storage::config_name(scope.root())?
         );
     }
     Ok(())
@@ -1338,7 +1346,10 @@ fn cmd_doctor(vault: &Path) -> Result<()> {
     let scope = Scope::load(vault)?;
     println!("vault: {}", display_path(scope.root()));
     if let Some(name) = &scope.config().vault.name {
-        println!("name (from {}): {name}", crate::scope::CONFIG_FILE);
+        println!(
+            "name (from {}): {name}",
+            crate::storage::config_name(vault)?
+        );
     }
     print_manifest(&scope);
     if scope.notes_root() != scope.root() {
@@ -1514,6 +1525,7 @@ pub fn run() -> Result<()> {
     let vault = vault_root()?;
 
     match cli.command {
+        Command::Migrate { dry_run } => crate::storage::migrate(&vault, dry_run)?,
         Command::New { title } => {
             vault::create_note(&vault, &title)?;
             indexer::reindex(&vault, false)?;
