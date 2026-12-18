@@ -8,6 +8,8 @@ lineage rather than pretending this is the first shape the project took.
 
 ## Unreleased
 
+- MCP read_note accepts a section heading. Only full reads of editable notes include the base hash required to replace a note.
+
 - Vaults can add Thai terms in [search] words. Search also indexes parts of mixed-case identifiers and numbers. The next reindex rebuilds existing indexes once.
 
 - Document the trust step for the Homebrew tap.
