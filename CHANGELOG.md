@@ -8,6 +8,8 @@ lineage rather than pretending this is the first shape the project took.
 
 ## Unreleased
 
+- Vaults can add Thai terms in [search] words. Search also indexes parts of mixed-case identifiers and numbers. The next reindex rebuilds existing indexes once.
+
 - Document the trust step for the Homebrew tap.
 
 - The CLI checks for read-only reference notes before launching an editor.

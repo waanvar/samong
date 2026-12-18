@@ -123,10 +123,17 @@ impl SearchOptions {
     }
 }
 
-fn register_tokenizers(index: &Index) {
+/// Register the tokenizer this vault's index was built with.
+///
+/// `words` are the vault's own additions from `[search] words`. They have to be
+/// the same ones the index was written with: documents were segmented at index
+/// time and queries are segmented now, and if the two disagree the search
+/// quietly returns the wrong notes. [`crate::indexer`] is what keeps them in
+/// step, by rebuilding the index when the word list changes.
+fn register_tokenizers(index: &Index, words: &[String]) {
     index.tokenizers().register(
         THAI_TOKENIZER_NAME,
-        TextAnalyzer::builder(ThaiTokenizer)
+        TextAnalyzer::builder(ThaiTokenizer::with_words(words))
             .filter(RemoveLongFilter::limit(100))
             .filter(LowerCaser)
             .build(),
@@ -235,6 +242,7 @@ fn thai_question_query(index: &Index, fields: [Field; 2], text: &str) -> Option<
         }
     }
     Some(Box::new(BooleanQuery::new(clauses)))
+
 }
 
 /// A note as handed to the index: identity, display name, and content.
@@ -306,7 +314,7 @@ fn open_or_create(vault: &Path) -> Result<Index> {
             .with_context(|| format!("creating index dir {}", dir.display()))?;
         Index::create_in_dir(&dir, build_schema()).context("creating tantivy index")?
     };
-    register_tokenizers(&index);
+    register_tokenizers(&index, crate::scope::Scope::load(vault)?.search_words());
     Ok(index)
 }
 
@@ -412,7 +420,7 @@ pub fn hits_for_keys(
         return Ok(Vec::new());
     }
     let index = Index::open_in_dir(&dir).context("opening tantivy index")?;
-    register_tokenizers(&index);
+    register_tokenizers(&index, crate::scope::Scope::load(vault)?.search_words());
     let schema = index.schema();
     let path_field = schema.get_field("path")?;
     let title_field = schema.get_field("title")?;
@@ -493,7 +501,7 @@ pub fn query_with(vault: &Path, text: &str, options: &SearchOptions) -> Result<V
         return Ok(Vec::new());
     }
     let index = Index::open_in_dir(&dir).context("opening tantivy index")?;
-    register_tokenizers(&index);
+    register_tokenizers(&index, crate::scope::Scope::load(vault)?.search_words());
     let schema = index.schema();
     let path_field = schema
         .get_field("path")
