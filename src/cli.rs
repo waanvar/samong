@@ -462,10 +462,10 @@ fn cmd_links(vault: &Path, title: &str, all_vaults: bool) -> Result<()> {
     Ok(())
 }
 
-/// Edges are stored as `(note key, raw target)`; the target names a title, so
-/// the source is shown as a title too and the dump stays in one namespace.
+/// Keep parent directories to distinguish duplicate source titles while
+/// preserving the extensionless spelling of top-level notes.
 fn edge_source_title(key: String) -> String {
-    crate::graph::title_from_key(&key).unwrap_or(key)
+    key.strip_suffix(".md").unwrap_or(&key).to_owned()
 }
 
 fn cmd_graph(vault: &Path, all_vaults: bool) -> Result<()> {
@@ -902,6 +902,10 @@ fn print_hit(hit: &crate::search::SearchHit, prefix: Option<&str>) {
     match prefix {
         Some(name) => println!("{name}/{}: {}", hit.key, hit.snippet),
         None => println!("{}: {}", hit.key, hit.snippet),
+    }
+    let warning = hit.warning();
+    if !warning.is_empty() {
+        println!("  ↳ {}", warning.trim_end());
     }
     if let Some(source) = &hit.source {
         println!("  ↳ from {}", source.label());
@@ -1353,6 +1357,9 @@ fn cmd_doctor(vault: &Path) -> Result<()> {
         );
     }
     print_manifest(&scope);
+    for item in crate::guidance::missing_paths(&scope)? {
+        println!("missing source path: {} -> {}", item.note, item.path);
+    }
     if scope.notes_root() != scope.root() {
         println!("notes dir: {}", display_path(scope.notes_root()));
     }

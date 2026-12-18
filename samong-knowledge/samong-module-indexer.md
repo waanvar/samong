@@ -1,5 +1,11 @@
 # สร้างและอัปเดตดัชนี — indexer module
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+INDEX_VERSION เป็น 5 เพื่อสร้างดัชนีใหม่สำหรับการค้นหลายภาษา
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 ตรวจ hash แม้ mtime เท่าเดิม และสร้างดัชนีใหม่เมื่อรอบก่อนค้าง
@@ -22,7 +28,7 @@ mtime ที่เท่าเดิมทำให้ไม่ตรวจ hash
 
 ## ไฟล์ที่อ่าน
 
-- src/indexer.rs — บรรทัด 1–418
+- src/indexer.rs — บรรทัด 1–419
 
 ## ความเชื่อมโยง
 
@@ -44,9 +50,9 @@ mtime ที่เท่าเดิมทำให้ไม่ตรวจ hash
   "sources": [
     {
       "path": "src/indexer.rs",
-      "hash": "459193b6e8d005169a060466a7d3f9e146023e541dc6c4b018c997e8bece8932",
+      "hash": "96db2856bb17c25c3b7e7896273cabf6a643514ace998e2bad9adc5360e99f72",
       "start_line": 1,
-      "end_line": 418
+      "end_line": 419
     }
   ]
 }

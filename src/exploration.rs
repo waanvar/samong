@@ -287,6 +287,81 @@ pub(crate) fn validate_checkpoints(root: &Path) -> Result<()> {
     checkpoints(root).map(|_| ())
 }
 
+// Resolve evidence against one bounded project walk per result page, never
+// against an arbitrary path supplied by a Markdown file. Shared sources are
+// hashed once and failures remain visible even when the note is still useful.
+pub(crate) fn annotate(scope: &Scope, hits: &mut [crate::search::SearchHit]) -> Result<()> {
+    let root = scope.root();
+    let mut requested = BTreeMap::<String, Vec<(usize, String)>>::new();
+    for (i, hit) in hits.iter_mut().enumerate() {
+        let Some(body) = ops::resolve_key(root, &hit.key)
+            .ok()
+            .and_then(|p| fs::read_to_string(p).ok())
+        else {
+            hit.stale_sources.push(hit.key.clone());
+            continue;
+        };
+        hit.superseded_by = crate::guidance::superseded(&body);
+        if !body.contains("## Source evidence") {
+            continue;
+        }
+        let normalized = body.replace("\r\n", "\n");
+        let Some((_, metadata)) = normalized.split_once(EVIDENCE) else {
+            continue;
+        };
+        let parsed = metadata
+            .split_once("\n```\n")
+            .and_then(|(raw, _)| serde_json::from_str::<Checkpoint>(raw).ok());
+        match parsed {
+            Some(cp) if cp.version == 1 && !cp.sources.is_empty() => {
+                for source in cp.sources {
+                    requested
+                        .entry(source.path)
+                        .or_default()
+                        .push((i, source.hash));
+                }
+            }
+            _ => hit.stale_sources.push("invalid evidence".into()),
+        }
+    }
+    if requested.is_empty() {
+        return Ok(());
+    }
+    for entry in walker(root)?.build().take(MAX_ENTRIES).flatten() {
+        if !entry.file_type().is_some_and(|f| f.is_file()) {
+            continue;
+        }
+        let Ok(path) = key(root, entry.path()) else {
+            continue;
+        };
+        if scope.is_reference(&path) {
+            continue;
+        }
+        let Some(items) = requested.remove(&path) else {
+            continue;
+        };
+        let current = read_text(entry.path(), &path).ok();
+        for (i, hash) in items {
+            if current.as_ref().is_none_or(|s| s.hash != hash) {
+                hits[i].stale_sources.push(path.clone())
+            }
+        }
+        if requested.is_empty() {
+            break;
+        }
+    }
+    for (path, items) in requested {
+        for (i, _) in items {
+            hits[i].stale_sources.push(path.clone())
+        }
+    }
+    for hit in hits {
+        hit.stale_sources.sort();
+        hit.stale_sources.dedup();
+    }
+    Ok(())
+}
+
 fn checkpoints(root: &Path) -> Result<Vec<(String, Checkpoint)>> {
     let dir = knowledge_dir(root)?;
     if !dir.exists() {

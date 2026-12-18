@@ -1,5 +1,11 @@
 # START และทางเข้าองค์ความรู้ข้าม session
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+เพิ่มบันทึกตรวจสอบ P3
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 รวมสามสาขาใน codex/storage-handoff แล้ว ยังไม่ release หรือย้ายข้อมูลจริง
@@ -16,7 +22,7 @@ notes/START.md เป็นจุดเริ่มสำหรับagentทุ
 
 ## ไฟล์ที่อ่าน
 
-- notes/START.md — บรรทัด 1–68
+- notes/START.md — บรรทัด 1–69
 
 ## ความเชื่อมโยง
 
@@ -36,9 +42,9 @@ notes/START.md เป็นจุดเริ่มสำหรับagentทุ
   "sources": [
     {
       "path": "notes/START.md",
-      "hash": "a238570726b872c821773a72fef094aa7896b0799f85c6142c4e674847290ec7",
+      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
       "start_line": 1,
-      "end_line": 68
+      "end_line": 69
     }
   ]
 }

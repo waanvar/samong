@@ -23,7 +23,7 @@
 | .gitignore | 23 | 2ffbc7d275495f0c7eca19e54e1673fdf290fd6c9f91568dddbee31afac8173f | [[samong-dev-setup]] |
 | .mcp.json | 7 | d6798220886704dd29ee9fc403ab2dad7a7ad7cc9ba3e61ab6ed17607362e45b | [[samong-dev-setup]] |
 | AGENTS.md | 86 | a0a2e216aa520fd310eeef32d061599e80e99ca465ecf07804701ae405bb7ffd | [[samong-dev-setup]] |
-| CHANGELOG.md | 808 | 59f911f10843a6de7a199910b597c9733eed33ab87979e33fa49569e4a9482d1 | [[samong-docs-history]] |
+| CHANGELOG.md | 817 | c6585f70f5b5b1636fda2ce9ef4c19eb227efdd195c8fbadf5b6faf89ee5987a | [[samong-docs-history]] |
 | CLAUDE.md | 7 | 0f993f44f016458af94f0d0df23cf7aa08c287e0e0d677569746b4ba3f43d71e | [[samong-dev-setup]] |
 | CODE_OF_CONDUCT.md | 59 | 8ccaa8dafefb590110f1e5d53c30dc032fee3a5f98e1608789a6f11ee908b019 | [[samong-governance-licenses]] |
 | CONTRIBUTING.md | 83 | 3a5c8d4ff0b88a3cc4bc4a38281d727da9d58224b70618f59c914f0396fa9ee3 | [[samong-docs-history]] |
@@ -38,18 +38,18 @@
 | assets/icon/samong-icon-small.svg | 34 | bba4fb61c5ed66d33cf6c58bcefe7e037eb1dc144c8e08b407e00f210b9b679d | [[samong-site-brand]] |
 | assets/icon/samong-icon.svg | 70 | db32a07445a833f7a7fda15e598ce60bd20adf16d862a11c42ed7b9cc6688351 | [[samong-site-brand]] |
 | build.rs | 66 | 786fd621eb0d25d81e908630b7b8b1959a236657c90915b3bb054ffe444516a3 | [[samong-entrypoints]] |
-| docs/AI-AGENT.md | 366 | 695fddf36b78c253d99f1644c7586b4d5a754a30f683a2ad38b699fbad9611e2 | [[samong-docs-history]] |
+| docs/AI-AGENT.md | 383 | 3ac105eab6ccde0daf5717fdd7c13d8e925882b90262e9e81d53d0ab7b449e14 | [[samong-docs-history]] |
 | docs/DESIGN.md | 296 | ddf9598d805bbf89b434ebd5af578a2b458bde95ff91d90773c651d25f154926 | [[samong-docs-design-eval]], [[samong-live-mcp-validation]], [[samong-note-opening-responsive]] |
 | docs/EVAL.md | 227 | b7b7dde0ecb1c879e5784f9adb4482cb3c623aecb12a88f4326ad16aaf7c89ad | [[samong-docs-design-eval]] |
 | docs/RELEASE-LESSONS.md | 243 | 5a23a117beb9af0c9a24ae7e8744660cfb952884fa3ee07e2d76560b7e6d4ebf | [[samong-docs-history]] |
 | docs/demo-vault.sh | 139 | 799c362d1a77da0a8014e1cc6f01c00f91dcbbdd02098e2993cc348196032114 | [[samong-delivery-verification]] |
 | docs/screenshots.ps1 | 48 | a89c5fc030d9adb11b2b8f35607494fafcbb52983818f19a5eb84b2f28c44b32 | [[samong-delivery-verification]] |
-| notes/START.md | 68 | a238570726b872c821773a72fef094aa7896b0799f85c6142c4e674847290ec7 | [[samong-memory-entry]] |
+| notes/START.md | 69 | d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43 | [[samong-memory-entry]] |
 | notes/decisions/provider-neutral-memory.md | 71 | 6dde2dba2aad74b9c84890101d3284b137fd014df96a2d59c5e4cc6f48fdac59 | [[samong-memory-status]] |
 | notes/drafts/samong-context-skill-update.md | 86 | 391acc139ebe0e246db7c9e4bd28eb5aa54ef902a739a5a5a85e9bd4b1d9f051 | [[samong-memory-status]] |
 | notes/findings/tokenizer-beyond-thai.md | 71 | 1dc82465941ef38d643a35e566d8c3cbcd36ffecf1b83e9a1794cbb74830bfe1 | [[samong-memory-status]] |
 | notes/handoff/flaky-phase12.md | 44 | b6841111acca2f308357a098d43dcbd795d98e2abc2f776479ca684190949af7 | [[samong-memory-status]] |
-| notes/handoff/next-features.md | 82 | 6f4103ffeecffb95c87f2cad68885e954de6c8c1b3e04e8e90a28a3221acaa40 | [[samong-memory-status]] |
+| notes/handoff/next-features.md | 52 | 0286d4b025a791ff9ba2aafaf2cb014d98260b2c23f9ef93598d55cbe80f46e5 | [[samong-memory-status]] |
 | notes/handoff/open-prs.md | 65 | b1cab1f9fb56ef06b658e3c381210c8c050e9b5972c8aea56efd241987ca39b4 | [[samong-memory-status]] |
 | notes/handoff/unmerged-branches.md | 65 | 60870167c010a39bf27a786451983a737e6c545f35156deb7e7519297f150a6c | [[samong-memory-status]] |
 | packaging/README.md | 101 | 7b843bbfa238b97b8b943e603c5edcedadafcda43cd677e156de5c9239d297a7 | [[samong-delivery-platforms]] |
@@ -106,7 +106,7 @@
 - .gitignore — บรรทัด 1–23
 - .mcp.json — บรรทัด 1–7
 - AGENTS.md — บรรทัด 1–86
-- CHANGELOG.md — บรรทัด 1–808
+- CHANGELOG.md — บรรทัด 1–817
 - CLAUDE.md — บรรทัด 1–7
 - CODE_OF_CONDUCT.md — บรรทัด 1–59
 - CONTRIBUTING.md — บรรทัด 1–83
@@ -121,18 +121,18 @@
 - assets/icon/samong-icon-small.svg — บรรทัด 1–34
 - assets/icon/samong-icon.svg — บรรทัด 1–70
 - build.rs — บรรทัด 1–66
-- docs/AI-AGENT.md — บรรทัด 1–366
+- docs/AI-AGENT.md — บรรทัด 1–383
 - docs/DESIGN.md — บรรทัด 1–296
 - docs/EVAL.md — บรรทัด 1–227
 - docs/RELEASE-LESSONS.md — บรรทัด 1–243
 - docs/demo-vault.sh — บรรทัด 1–139
 - docs/screenshots.ps1 — บรรทัด 1–48
-- notes/START.md — บรรทัด 1–68
+- notes/START.md — บรรทัด 1–69
 - notes/decisions/provider-neutral-memory.md — บรรทัด 1–71
 - notes/drafts/samong-context-skill-update.md — บรรทัด 1–86
 - notes/findings/tokenizer-beyond-thai.md — บรรทัด 1–71
 - notes/handoff/flaky-phase12.md — บรรทัด 1–44
-- notes/handoff/next-features.md — บรรทัด 1–82
+- notes/handoff/next-features.md — บรรทัด 1–52
 - notes/handoff/open-prs.md — บรรทัด 1–65
 - notes/handoff/unmerged-branches.md — บรรทัด 1–65
 - packaging/README.md — บรรทัด 1–101
@@ -289,9 +289,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "59f911f10843a6de7a199910b597c9733eed33ab87979e33fa49569e4a9482d1",
+      "hash": "c6585f70f5b5b1636fda2ce9ef4c19eb227efdd195c8fbadf5b6faf89ee5987a",
       "start_line": 1,
-      "end_line": 808
+      "end_line": 817
     },
     {
       "path": "CLAUDE.md",
@@ -379,9 +379,9 @@
     },
     {
       "path": "docs/AI-AGENT.md",
-      "hash": "695fddf36b78c253d99f1644c7586b4d5a754a30f683a2ad38b699fbad9611e2",
+      "hash": "3ac105eab6ccde0daf5717fdd7c13d8e925882b90262e9e81d53d0ab7b449e14",
       "start_line": 1,
-      "end_line": 366
+      "end_line": 383
     },
     {
       "path": "docs/DESIGN.md",
@@ -415,9 +415,9 @@
     },
     {
       "path": "notes/START.md",
-      "hash": "a238570726b872c821773a72fef094aa7896b0799f85c6142c4e674847290ec7",
+      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
       "start_line": 1,
-      "end_line": 68
+      "end_line": 69
     },
     {
       "path": "notes/decisions/provider-neutral-memory.md",
@@ -445,9 +445,9 @@
     },
     {
       "path": "notes/handoff/next-features.md",
-      "hash": "6f4103ffeecffb95c87f2cad68885e954de6c8c1b3e04e8e90a28a3221acaa40",
+      "hash": "0286d4b025a791ff9ba2aafaf2cb014d98260b2c23f9ef93598d55cbe80f46e5",
       "start_line": 1,
-      "end_line": 82
+      "end_line": 52
     },
     {
       "path": "notes/handoff/open-prs.md",

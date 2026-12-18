@@ -1,5 +1,11 @@
 # คู่มือ ประวัติ และสถานะความรู้
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+P3 อยู่ใน Unreleased • เพิ่มขอบเขตการตรวจ secret และการตรวจแหล่งข้อมูล
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 เพิ่มขั้นตอน trust สำหรับ Homebrew • งาน P2 อยู่ใน Unreleased
@@ -20,9 +26,9 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
 
 - CONTRIBUTING.md — บรรทัด 1–83
 - README.md — บรรทัด 1–743
-- CHANGELOG.md — บรรทัด 1–808
+- CHANGELOG.md — บรรทัด 1–817
 - PLAN.md — บรรทัด 1–1339
-- docs/AI-AGENT.md — บรรทัด 1–366
+- docs/AI-AGENT.md — บรรทัด 1–383
 - docs/RELEASE-LESSONS.md — บรรทัด 1–243
 
 ## ความเชื่อมโยง
@@ -56,9 +62,9 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "59f911f10843a6de7a199910b597c9733eed33ab87979e33fa49569e4a9482d1",
+      "hash": "c6585f70f5b5b1636fda2ce9ef4c19eb227efdd195c8fbadf5b6faf89ee5987a",
       "start_line": 1,
-      "end_line": 808
+      "end_line": 817
     },
     {
       "path": "PLAN.md",
@@ -68,9 +74,9 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
     },
     {
       "path": "docs/AI-AGENT.md",
-      "hash": "695fddf36b78c253d99f1644c7586b4d5a754a30f683a2ad38b699fbad9611e2",
+      "hash": "3ac105eab6ccde0daf5717fdd7c13d8e925882b90262e9e81d53d0ab7b449e14",
       "start_line": 1,
-      "end_line": 366
+      "end_line": 383
     },
     {
       "path": "docs/RELEASE-LESSONS.md",

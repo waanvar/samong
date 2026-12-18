@@ -1,5 +1,11 @@
 # ตัดคำไทยและข้อจำกัดภาษาอื่น — thai tokenizer
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ใช้ตำแหน่งอักขระกับ Han, kana, ลาว เขมร พม่า และเก็บเครื่องหมายประกอบในคำ
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 ใช้คำเพิ่มราย vault และแยกส่วนชื่อผสมตัวเลข
@@ -22,7 +28,7 @@ Inline tests ตรวจคำไทยกลางประโยค mixedThai
 
 ## ไฟล์ที่อ่าน
 
-- src/thai.rs — บรรทัด 1–493
+- src/thai.rs — บรรทัด 1–526
 
 ## ความเชื่อมโยง
 
@@ -42,9 +48,9 @@ Inline tests ตรวจคำไทยกลางประโยค mixedThai
   "sources": [
     {
       "path": "src/thai.rs",
-      "hash": "7119e6451b19223809ce360cf7b7b1decdcf32735f5764873fd85268919ecde6",
+      "hash": "ee28e983a3ba65a696974d7eeff5ed3e9deac584520c4dd02e986963d5e39751",
       "start_line": 1,
-      "end_line": 493
+      "end_line": 526
     }
   ]
 }

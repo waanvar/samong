@@ -1,5 +1,11 @@
 # ภาษา ธีม token และการ build เว็บ — UI foundations
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+เพิ่มข้อความเตือนในสองภาษา
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 เพิ่ม npm test สำหรับ Draft
@@ -28,7 +34,7 @@ package.json ใช้tsc-b +vitebuildแล้วสร้างdist/.gitkeep t
 
 ## ไฟล์ที่อ่าน
 
-- web/src/i18n.ts — บรรทัด 1–414
+- web/src/i18n.ts — บรรทัด 1–420
 - web/src/styles.css — บรรทัด 1–1467
 - web/index.html — บรรทัด 1–32
 - web/package.json — บรรทัด 1–30
@@ -55,9 +61,9 @@ package.json ใช้tsc-b +vitebuildแล้วสร้างdist/.gitkeep t
   "sources": [
     {
       "path": "web/src/i18n.ts",
-      "hash": "ecac7e8146b1537d7898f290d52c78b565933952b347b00dae4908aa7456de7f",
+      "hash": "8889a6f1a3ecbdf7079e916b94268925860dcb9ea316262897f8972a32c68840",
       "start_line": 1,
-      "end_line": 414
+      "end_line": 420
     },
     {
       "path": "web/src/styles.css",

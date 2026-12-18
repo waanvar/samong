@@ -1,5 +1,11 @@
 # ดัชนีข้อความและอันดับคำค้น — search module
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+SearchHit เพิ่ม superseded_by กับ stale_sources
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 รอ merge และลองเปิดไฟล์ดัชนีเพื่อเขียนซ้ำแบบจำกัดเมื่อ Windows คืน error 5
@@ -30,7 +36,7 @@ hits_for_keys รองรับ semantic candidates ที่ไม่ติด
 
 ## ไฟล์ที่อ่าน
 
-- src/search.rs — บรรทัด 1–1038
+- src/search.rs — บรรทัด 1–1068
 
 ## ความเชื่อมโยง
 
@@ -51,9 +57,9 @@ hits_for_keys รองรับ semantic candidates ที่ไม่ติด
   "sources": [
     {
       "path": "src/search.rs",
-      "hash": "d599fd42d26d66d9e824f9f51edadec726a7358c45ec0db7b1ba1860b67b03a5",
+      "hash": "f09221e3fa2720c01a19541ff6ef37bb9dea5cb3b1586429a6cf99a7da7537a8",
       "start_line": 1,
-      "end_line": 1038
+      "end_line": 1068
     }
   ]
 }

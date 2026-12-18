@@ -1,5 +1,11 @@
 # ผลทดสอบ Samong ผ่าน MCP และเว็บจริง — live validation
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ใช้ชื่อ vault ร่วมกับ path ในกราฟรวม • เพิ่มชนิดข้อมูลสถานะ แหล่งข้อมูลและไฟล์ที่หาย • แสดงสถานะ แยก vault และทิ้งคำตอบจากการค้นก่อนหน้า • MCP เตือนสถานะและหลักฐานในผลค้น พร้อมปฏิเสธการบันทึก credential ที่ตรวจพบ • REST ส่งคำเตือนและ missing_paths พร้อมเชื่อมกราฟข้าม vault ไปที่ไฟล์
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault • ส่งเงื่อนไขการเขียนด้วย HTTP headers • read_note ตาม section ไม่ส่ง base_hash • รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API
@@ -72,7 +78,7 @@ MCP session เก่าที่เปิดค้างยังมีชุ�
   "sources": [
     {
       "path": "web/src/App.tsx",
-      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
+      "hash": "acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8",
       "start_line": 119,
       "end_line": 165
     },
@@ -90,33 +96,33 @@ MCP session เก่าที่เปิดค้างยังมีชุ�
     },
     {
       "path": "web/src/api.ts",
-      "hash": "f994afee95ea5c0ab700f29438538db0d79b749a20f731302cc11313d8c50107",
+      "hash": "0fb94d37c88a7a913ffdfaa49fedf70076efc69d0b3fbe9716425e14f9563d71",
       "start_line": 1,
-      "end_line": 192
+      "end_line": 195
     },
     {
       "path": "web/src/components/SearchPanel.tsx",
-      "hash": "fdf04dd725774b41618eff93384502b274462cd92c79644e92c9cec711805040",
+      "hash": "a2cda4da17bd4631570693fcb0dc8e7a72b9c1246175e05682575ec69e72da9f",
       "start_line": 1,
-      "end_line": 183
+      "end_line": 196
     },
     {
       "path": "src/mcp.rs",
-      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
-      "start_line": 354,
-      "end_line": 470
+      "hash": "bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea",
+      "start_line": 356,
+      "end_line": 472
     },
     {
       "path": "src/mcp.rs",
-      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
-      "start_line": 609,
-      "end_line": 725
+      "hash": "bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea",
+      "start_line": 612,
+      "end_line": 729
     },
     {
       "path": "src/server.rs",
-      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
-      "start_line": 695,
-      "end_line": 790
+      "hash": "a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761",
+      "start_line": 697,
+      "end_line": 798
     }
   ]
 }

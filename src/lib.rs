@@ -10,6 +10,7 @@ pub mod eval;
 pub mod exploration;
 pub mod git;
 pub mod graph;
+mod guidance;
 pub mod indexer;
 pub mod install;
 pub mod mcp;

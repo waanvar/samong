@@ -234,10 +234,20 @@ async fn knowledge_survives_sessions_and_reindex_and_is_searchable_from_mcp_and_
         hits.as_array().unwrap().iter().any(|h| h["path"] == note),
         "{hits}"
     );
+    assert_eq!(hits[0]["stale_sources"], json!([]));
     server.abort();
     let _ = server.await;
 
     write(&root, "app.py", "def save_order():\n    changed()\n");
+    let stale = call(
+        &config,
+        "search_notes",
+        json!({"vault":"project","query":"purchase_order"}),
+    );
+    assert!(
+        text(&stale).contains("stale or unverifiable source: app.py"),
+        "{stale}"
+    );
     let changed = data(call(&config, "survey_project", json!({"vault":"project"})));
     assert_eq!(row(&changed, "app.py")["status"], "changed");
     assert_eq!(row(&changed, "app.py")["next_line"], 1);

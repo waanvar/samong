@@ -1,5 +1,11 @@
 # สิ่งที่ยังไม่ทราบและพฤติกรรมที่ต้องยืนยัน
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ใช้ชื่อ vault ร่วมกับ path ในกราฟรวม • ใช้ node ID แยกการเลือก ไฮไลต์ และจัดกล้องในกราฟรวม • แสดงรายการ path ที่หาไม่พบ • REST ส่งคำเตือนและ missing_paths พร้อมเชื่อมกราฟข้าม vault ไปที่ไฟล์ • CLI แสดงสถานะโน้ตและไฟล์ที่หาไม่พบ กราฟคงโฟลเดอร์ต้นทาง • เพิ่มข้อมูลสถานะและหลักฐานหลังจัดอันดับ • INDEX_VERSION เป็น 5 เพื่อสร้างดัชนีใหม่สำหรับการค้นหลายภาษา • ใช้ตำแหน่งอักขระกับ Han, kana, ลาว เขมร พม่า และเก็บเครื่องหมายประกอบในคำ • ตรวจหลักฐานในผลค้นโดยสำรวจหนึ่งรอบและอ่านไฟล์ต้นทางที่อ้างถึง
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault • รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API • ถือ registry ระหว่างตรวจเงื่อนไขและเขียนโน้ต • ตรวจ hash แม้ mtime เท่าเดิม และสร้างดัชนีใหม่เมื่อรอบก่อนค้าง • ใช้คำเพิ่มราย vault และแยกส่วนชื่อผสมตัวเลข
@@ -48,17 +54,17 @@
 - web/src/components/GraphCanvas.tsx — บรรทัด 1–688
 - web/src/components/NoteTree.tsx — บรรทัด 1–187
 - web/src/components/DetailPanel.tsx — บรรทัด 1–157
-- web/src/components/VaultHealth.tsx — บรรทัด 1–225
+- web/src/components/VaultHealth.tsx — บรรทัด 1–232
 - web/src/markdown.ts — บรรทัด 1–32
-- src/server.rs — บรรทัด 1–1220
-- src/cli.rs — บรรทัด 1–1606
-- src/ops.rs — บรรทัด 1–703
-- src/indexer.rs — บรรทัด 1–418
+- src/server.rs — บรรทัด 1–1259
+- src/cli.rs — บรรทัด 1–1613
+- src/ops.rs — บรรทัด 1–704
+- src/indexer.rs — บรรทัด 1–419
 - src/update.rs — บรรทัด 1–262
-- src/thai.rs — บรรทัด 1–493
+- src/thai.rs — บรรทัด 1–526
 - src/semantic.rs — บรรทัด 1–523
 - src/vectors.rs — บรรทัด 1–447
-- src/exploration.rs — บรรทัด 1–581
+- src/exploration.rs — บรรทัด 1–656
 
 ## ความเชื่อมโยง
 
@@ -82,13 +88,13 @@
   "sources": [
     {
       "path": "web/src/App.tsx",
-      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
+      "hash": "acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8",
       "start_line": 1,
       "end_line": 526
     },
     {
       "path": "web/src/components/GraphCanvas.tsx",
-      "hash": "693014201bec845f34105b28be31852dfa0385e1600981e3acd504ae276100aa",
+      "hash": "6c40e6c7876a61e9b04feab004f85ac4b9030f803b9edc5308b36d25f7e4bf87",
       "start_line": 1,
       "end_line": 688
     },
@@ -106,9 +112,9 @@
     },
     {
       "path": "web/src/components/VaultHealth.tsx",
-      "hash": "aa99e70466158d24d7acb104607476764f2fd9fda443221fc9521475b9c115e5",
+      "hash": "1eee271cf42489e5e2b6fe894ca38473d4daa4edfbc7cde06e9064054380a6fb",
       "start_line": 1,
-      "end_line": 225
+      "end_line": 232
     },
     {
       "path": "web/src/markdown.ts",
@@ -118,27 +124,27 @@
     },
     {
       "path": "src/server.rs",
-      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
+      "hash": "a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761",
       "start_line": 1,
-      "end_line": 1220
+      "end_line": 1259
     },
     {
       "path": "src/cli.rs",
-      "hash": "3d8ebea7cc54306b342eb27c98b638cc442898b4903f36d9c453e6bd788a761f",
+      "hash": "bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d",
       "start_line": 1,
-      "end_line": 1606
+      "end_line": 1613
     },
     {
       "path": "src/ops.rs",
-      "hash": "d402e4937b24d825940c130affa143b05c29245b7166deaa37ccf05a83749cae",
+      "hash": "dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c",
       "start_line": 1,
-      "end_line": 703
+      "end_line": 704
     },
     {
       "path": "src/indexer.rs",
-      "hash": "459193b6e8d005169a060466a7d3f9e146023e541dc6c4b018c997e8bece8932",
+      "hash": "96db2856bb17c25c3b7e7896273cabf6a643514ace998e2bad9adc5360e99f72",
       "start_line": 1,
-      "end_line": 418
+      "end_line": 419
     },
     {
       "path": "src/update.rs",
@@ -148,9 +154,9 @@
     },
     {
       "path": "src/thai.rs",
-      "hash": "7119e6451b19223809ce360cf7b7b1decdcf32735f5764873fd85268919ecde6",
+      "hash": "ee28e983a3ba65a696974d7eeff5ed3e9deac584520c4dd02e986963d5e39751",
       "start_line": 1,
-      "end_line": 493
+      "end_line": 526
     },
     {
       "path": "src/semantic.rs",
@@ -166,9 +172,9 @@
     },
     {
       "path": "src/exploration.rs",
-      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
+      "hash": "cb31ecf56dae2d419091d42e73d94067b2a516f38e8e25da8eb674e299acf851",
       "start_line": 1,
-      "end_line": 581
+      "end_line": 656
     }
   ]
 }

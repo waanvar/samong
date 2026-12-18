@@ -150,6 +150,9 @@ const en = {
 
   // ---- vault health ----
   "health.title": "Vault health",
+  "health.missingPaths": "Missing source paths",
+  "search.superseded": "Superseded",
+  "search.stale": "Source changed or unavailable",
   "health.aria": "Health of vault {vault}",
   "health.close": "Close",
   "health.error": "Could not read the report: {error}",
@@ -294,6 +297,9 @@ const th: Record<MessageKey, Message> = {
   "tree.reference": "อ้างอิง (อ่านเท่านั้น)",
 
   "health.title": "สภาพของ vault",
+  "health.missingPaths": "ไฟล์อ้างอิงที่หาไม่พบ",
+  "search.superseded": "โน้ตนี้ถูกแทนแล้ว",
+  "search.stale": "ไฟล์ต้นทางเปลี่ยนหรือเข้าถึงไม่ได้",
   "health.aria": "สภาพ vault {vault}",
   "health.close": "ปิด",
   "health.error": "อ่านรายงานไม่ได้: {error}",

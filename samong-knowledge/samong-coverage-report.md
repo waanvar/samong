@@ -1,5 +1,11 @@
 # รายงานสำรวจครบและตรวจ checkpoint ข้าม session
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ตรวจหลักฐานในผลค้นโดยสำรวจหนึ่งรอบและอ่านไฟล์ต้นทางที่อ้างถึง • MCP เตือนสถานะและหลักฐานในผลค้น พร้อมปฏิเสธการบันทึก credential ที่ตรวจพบ • ตรวจคำเตือนเมื่อไฟล์ที่อ้างในโน้ตถูกแก้ • เพิ่มบันทึกตรวจสอบ P3
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 read_note ตาม section ไม่ส่ง base_hash • รวมสามสาขาใน codex/storage-handoff แล้ว ยังไม่ release หรือย้ายข้อมูลจริง
@@ -99,27 +105,27 @@ Vault root; UTF-8 text up to 1 MiB. Gitignore and .samongignore apply. Dependenc
   "sources": [
     {
       "path": "src/exploration.rs",
-      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
+      "hash": "cb31ecf56dae2d419091d42e73d94067b2a516f38e8e25da8eb674e299acf851",
       "start_line": 1,
-      "end_line": 581
+      "end_line": 656
     },
     {
       "path": "src/mcp.rs",
-      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
+      "hash": "bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea",
       "start_line": 1,
-      "end_line": 852
+      "end_line": 856
     },
     {
       "path": "tests/project_exploration.rs",
-      "hash": "005a80331f208c1478f9648cf9ada5bc19888b52b540a8c9a792d92ea454602c",
+      "hash": "4f3eb36a0820b98b82b8dae774c703e167181c21a7b173ca6d67224853c85742",
       "start_line": 1,
-      "end_line": 435
+      "end_line": 445
     },
     {
       "path": "notes/START.md",
-      "hash": "a238570726b872c821773a72fef094aa7896b0799f85c6142c4e674847290ec7",
+      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
       "start_line": 1,
-      "end_line": 68
+      "end_line": 69
     }
   ]
 }

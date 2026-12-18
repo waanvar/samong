@@ -1,5 +1,11 @@
 # สำรวจ source และ checkpoint แบบ Markdown
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ตรวจหลักฐานในผลค้นโดยสำรวจหนึ่งรอบและอ่านไฟล์ต้นทางที่อ้างถึง
+
+## บันทึกก่อน P3
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - survey_project คืน knowledge_directory ตาม layout รองรับ UTF-8 และ TIS-620/Windows-874 ในไฟล์ข้อความบางนามสกุลที่ไม่เกิน 1 MiB ใช้ hash ของไบต์ต้นฉบับ ข้าม .samong และโฟลเดอร์พักระหว่างย้าย
@@ -10,7 +16,7 @@ survey เดินrootแยกจากnotes_dir เคารพgitignore/.sam
 
 ## ไฟล์ที่อ่าน
 
-- src/exploration.rs — บรรทัด 1–581
+- src/exploration.rs — บรรทัด 1–656
 
 ## ความเชื่อมโยง
 
@@ -32,9 +38,9 @@ survey เดินrootแยกจากnotes_dir เคารพgitignore/.sam
   "sources": [
     {
       "path": "src/exploration.rs",
-      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
+      "hash": "cb31ecf56dae2d419091d42e73d94067b2a516f38e8e25da8eb674e299acf851",
       "start_line": 1,
-      "end_line": 581
+      "end_line": 656
     }
   ]
 }

@@ -269,6 +269,32 @@ pub struct SearchHit {
     /// module knows about an index, and whose notes are in it is a question
     /// about scope.
     pub source: Option<crate::provenance::Source>,
+    /// Empty replacement means superseded without a named successor.
+    pub superseded_by: Option<String>,
+    pub stale_sources: Vec<String>,
+}
+
+impl SearchHit {
+    pub fn warning(&self) -> String {
+        let mut label = String::new();
+        if let Some(by) = &self.superseded_by {
+            label.push_str(&format!(
+                "[superseded{}] ",
+                if by.is_empty() {
+                    String::new()
+                } else {
+                    format!(" by {by}")
+                }
+            ));
+        }
+        if !self.stale_sources.is_empty() {
+            label.push_str(&format!(
+                "[stale or unverifiable source: {}] ",
+                self.stale_sources.join(", ")
+            ));
+        }
+        label
+    }
 }
 
 fn build_schema() -> Schema {
@@ -486,6 +512,8 @@ pub fn hits_for_keys(
             // relevance score, because relevance is not why it is here.
             score: 0.0,
             source: None,
+            superseded_by: None,
+            stale_sources: Vec::new(),
         });
     }
     Ok(out)
@@ -594,6 +622,8 @@ pub fn query_with(vault: &Path, text: &str, options: &SearchOptions) -> Result<V
             snippet: snippet_text,
             score,
             source: None,
+            superseded_by: None,
+            stale_sources: Vec::new(),
         });
     }
     Ok(hits)

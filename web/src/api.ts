@@ -36,6 +36,8 @@ export interface NoteContent extends NoteInfo {
 }
 
 export interface SearchHit {
+  superseded_by: string | null;
+  stale_sources: string[];
   vault: string;
   title: string;
   path: string;
@@ -75,6 +77,7 @@ export interface GraphData {
 }
 
 export interface DoctorReport {
+  missing_paths: { note: string; path: string }[];
   vault: string;
   /// What the vault says about itself — set when it came from someone else.
   manifest: {

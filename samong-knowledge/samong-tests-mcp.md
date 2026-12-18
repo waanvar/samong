@@ -1,5 +1,11 @@
 # เทสต์ REST MCP และ checkpoint ข้าม process
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ทดสอบกราฟข้าม vault และ doctor ผ่าน REST • ตรวจคำเตือนเมื่อไฟล์ที่อ้างในโน้ตถูกแก้ • ทดสอบว่า MCP ไม่เขียนหรือสะท้อน token จำลอง
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 ทดสอบ watcher ที่เพิ่มภายหลังและการปฏิเสธ PUT เมื่อ hash เก่า
@@ -47,10 +53,10 @@ project_explorationเปิดMCPใหม่ต่อcall ตรวจmultilan
 
 ## ไฟล์ที่อ่าน
 
-- tests/phase4.rs — บรรทัด 1–370
+- tests/phase4.rs — บรรทัด 1–387
 - tests/phase7.rs — บรรทัด 1–150
-- tests/project_exploration.rs — บรรทัด 1–435
-- tests/save_note_preconditions.rs — บรรทัด 1–202
+- tests/project_exploration.rs — บรรทัด 1–445
+- tests/save_note_preconditions.rs — บรรทัด 1–216
 
 ## ความเชื่อมโยง
 
@@ -71,9 +77,9 @@ project_explorationเปิดMCPใหม่ต่อcall ตรวจmultilan
   "sources": [
     {
       "path": "tests/phase4.rs",
-      "hash": "47ed03a99e3c407a62269c022b6a3c1a26fae6eb63507e85ddf19fe6ec587523",
+      "hash": "8764b08a3e44264ae4c8743926afb3951318fc252714ee71a0a45156d6b8923a",
       "start_line": 1,
-      "end_line": 370
+      "end_line": 387
     },
     {
       "path": "tests/phase7.rs",
@@ -83,15 +89,15 @@ project_explorationเปิดMCPใหม่ต่อcall ตรวจmultilan
     },
     {
       "path": "tests/project_exploration.rs",
-      "hash": "005a80331f208c1478f9648cf9ada5bc19888b52b540a8c9a792d92ea454602c",
+      "hash": "4f3eb36a0820b98b82b8dae774c703e167181c21a7b173ca6d67224853c85742",
       "start_line": 1,
-      "end_line": 435
+      "end_line": 445
     },
     {
       "path": "tests/save_note_preconditions.rs",
-      "hash": "f4150bc2ba99e02bd099f0fb096884bff432ed41fdea6aa2db03227f67adc113",
+      "hash": "99e25b069548081e381c2dc5957546117ede5efe7713e60d155e188b6107968a",
       "start_line": 1,
-      "end_line": 202
+      "end_line": 216
     }
   ]
 }

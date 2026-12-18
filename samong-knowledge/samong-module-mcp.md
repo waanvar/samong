@@ -1,5 +1,11 @@
 # เครื่องมือ AI ผ่าน stdio — MCP module
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+MCP เตือนสถานะและหลักฐานในผลค้น พร้อมปฏิเสธการบันทึก credential ที่ตรวจพบ
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 read_note ตาม section ไม่ส่ง base_hash
@@ -32,7 +38,7 @@ search_notes default8 limitclamp1–100 ค้นvaultเดียวหรื�
 
 ## ไฟล์ที่อ่าน
 
-- src/mcp.rs — บรรทัด 1–852
+- src/mcp.rs — บรรทัด 1–856
 
 ## ความเชื่อมโยง
 
@@ -54,9 +60,9 @@ search_notes default8 limitclamp1–100 ค้นvaultเดียวหรื�
   "sources": [
     {
       "path": "src/mcp.rs",
-      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
+      "hash": "bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea",
       "start_line": 1,
-      "end_line": 852
+      "end_line": 856
     }
   ]
 }

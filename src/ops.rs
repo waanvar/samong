@@ -299,6 +299,7 @@ fn attribute(vault: &std::path::Path, hits: &mut [crate::search::SearchHit]) -> 
     }
     let scope = crate::scope::Scope::load(vault)?;
     let sources = crate::provenance::Sources::for_scope(&scope);
+    crate::exploration::annotate(&scope, hits)?;
     if sources.is_empty() {
         return Ok(());
     }

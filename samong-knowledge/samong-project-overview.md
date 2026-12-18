@@ -1,5 +1,11 @@
 # ภาพรวมโครงการ Samong — project overview architecture
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+เพิ่มโมดูล guidance
+
+## บันทึกก่อน P3
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - library เปิด exploration ให้เรียกได้โดยตรงและให้โมดูลภายในใช้ storage เพื่อเลือก layout
@@ -37,9 +43,9 @@ semantic เป็น optional feature และ default features ว่าง �
   "sources": [
     {
       "path": "src/lib.rs",
-      "hash": "bca365efcc552367591ac03598369b9290b420aa8e8dc9f3b6ab1adbe99138e5",
+      "hash": "a7a5c7572e45ad0694912cf440cc41c1a0d9b426d60c30412ed71278c6c78e16",
       "start_line": 1,
-      "end_line": 33
+      "end_line": 34
     },
     {
       "path": "Cargo.toml",

@@ -1,5 +1,11 @@
 # เปิดโน้ตจากผลค้นบนจอแคบ — responsive reader
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ใช้ชื่อ vault ร่วมกับ path ในกราฟรวม
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault
@@ -43,7 +49,7 @@ styles.css ซ่อน .detail ที่ max-width: 900px และ docs/DESIGN
   "sources": [
     {
       "path": "web/src/App.tsx",
-      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
+      "hash": "acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8",
       "start_line": 119,
       "end_line": 165
     },

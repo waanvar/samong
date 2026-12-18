@@ -1,5 +1,11 @@
 # P2.1 และ P2.2 บน Windows · 18 ธ.ค. 2026
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+P3 อยู่ใน Unreleased • เพิ่มบันทึกตรวจสอบ P3 • ทำข้อเสนอ 1–3 แล้วใน branch งาน • INDEX_VERSION เป็น 5 เพื่อสร้างดัชนีใหม่สำหรับการค้นหลายภาษา • MCP เตือนสถานะและหลักฐานในผลค้น พร้อมปฏิเสธการบันทึก credential ที่ตรวจพบ • เพิ่มข้อมูลสถานะและหลักฐานหลังจัดอันดับ • SearchHit เพิ่ม superseded_by กับ stale_sources • REST ส่งคำเตือนและ missing_paths พร้อมเชื่อมกราฟข้าม vault ไปที่ไฟล์ • ใช้ตำแหน่งอักขระกับ Han, kana, ลาว เขมร พม่า และเก็บเครื่องหมายประกอบในคำ • ทดสอบกราฟข้าม vault และ doctor ผ่าน REST • ใช้ชื่อ vault ร่วมกับ path ในกราฟรวม • เพิ่มชนิดข้อมูลสถานะ แหล่งข้อมูลและไฟล์ที่หาย
+
+## บันทึกก่อน P3
+
 ## งานใน codex/storage-handoff
 
 - เว็บส่ง PUT ทีละคำขอ เก็บร่างเมื่อบันทึกล้มเหลวและหยุดการเปลี่ยนโน้ต สลับ vault หรือสั่งปิดเซิร์ฟเวอร์ หาก hash ไม่ตรงจะได้ 412 ผู้เรียก API ที่ละเงื่อนไขยังเขียนทับได้
@@ -19,31 +25,31 @@
 ## ไฟล์ที่เปลี่ยน
 
 - .github/workflows/ci.yml — บรรทัด 1–445
-- CHANGELOG.md — บรรทัด 1–808
+- CHANGELOG.md — บรรทัด 1–817
 - README.md — บรรทัด 1–743
-- notes/START.md — บรรทัด 1–68
+- notes/START.md — บรรทัด 1–69
 - notes/handoff/flaky-phase12.md — บรรทัด 1–44
-- notes/handoff/next-features.md — บรรทัด 1–82
+- notes/handoff/next-features.md — บรรทัด 1–52
 - notes/handoff/unmerged-branches.md — บรรทัด 1–65
 - site/index.html — บรรทัด 1–1238
 - src/graph.rs — บรรทัด 1–609
-- src/indexer.rs — บรรทัด 1–418
-- src/mcp.rs — บรรทัด 1–852
-- src/ops.rs — บรรทัด 1–703
+- src/indexer.rs — บรรทัด 1–419
+- src/mcp.rs — บรรทัด 1–856
+- src/ops.rs — บรรทัด 1–704
 - src/registry.rs — บรรทัด 1–178
 - src/scope.rs — บรรทัด 1–1143
-- src/search.rs — บรรทัด 1–1038
-- src/server.rs — บรรทัด 1–1220
-- src/thai.rs — บรรทัด 1–493
+- src/search.rs — บรรทัด 1–1068
+- src/server.rs — บรรทัด 1–1259
+- src/thai.rs — บรรทัด 1–526
 - src/vault.rs — บรรทัด 1–592
 - tests/phase12.rs — บรรทัด 1–192
-- tests/phase4.rs — บรรทัด 1–370
+- tests/phase4.rs — บรรทัด 1–387
 - tests/read_section.rs — บรรทัด 1–202
 - tests/vault_dictionary.rs — บรรทัด 1–133
 - web/draft.test.mjs — บรรทัด 1–36
 - web/package.json — บรรทัด 1–30
 - web/src/App.tsx — บรรทัด 1–526
-- web/src/api.ts — บรรทัด 1–192
+- web/src/api.ts — บรรทัด 1–195
 - web/src/draft.ts — บรรทัด 1–36
 
 ## Source evidence
@@ -60,9 +66,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "59f911f10843a6de7a199910b597c9733eed33ab87979e33fa49569e4a9482d1",
+      "hash": "c6585f70f5b5b1636fda2ce9ef4c19eb227efdd195c8fbadf5b6faf89ee5987a",
       "start_line": 1,
-      "end_line": 808
+      "end_line": 817
     },
     {
       "path": "README.md",
@@ -72,9 +78,9 @@
     },
     {
       "path": "notes/START.md",
-      "hash": "a238570726b872c821773a72fef094aa7896b0799f85c6142c4e674847290ec7",
+      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
       "start_line": 1,
-      "end_line": 68
+      "end_line": 69
     },
     {
       "path": "notes/handoff/flaky-phase12.md",
@@ -84,9 +90,9 @@
     },
     {
       "path": "notes/handoff/next-features.md",
-      "hash": "6f4103ffeecffb95c87f2cad68885e954de6c8c1b3e04e8e90a28a3221acaa40",
+      "hash": "0286d4b025a791ff9ba2aafaf2cb014d98260b2c23f9ef93598d55cbe80f46e5",
       "start_line": 1,
-      "end_line": 82
+      "end_line": 52
     },
     {
       "path": "notes/handoff/unmerged-branches.md",
@@ -108,21 +114,21 @@
     },
     {
       "path": "src/indexer.rs",
-      "hash": "459193b6e8d005169a060466a7d3f9e146023e541dc6c4b018c997e8bece8932",
+      "hash": "96db2856bb17c25c3b7e7896273cabf6a643514ace998e2bad9adc5360e99f72",
       "start_line": 1,
-      "end_line": 418
+      "end_line": 419
     },
     {
       "path": "src/mcp.rs",
-      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
+      "hash": "bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea",
       "start_line": 1,
-      "end_line": 852
+      "end_line": 856
     },
     {
       "path": "src/ops.rs",
-      "hash": "d402e4937b24d825940c130affa143b05c29245b7166deaa37ccf05a83749cae",
+      "hash": "dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c",
       "start_line": 1,
-      "end_line": 703
+      "end_line": 704
     },
     {
       "path": "src/registry.rs",
@@ -138,21 +144,21 @@
     },
     {
       "path": "src/search.rs",
-      "hash": "d599fd42d26d66d9e824f9f51edadec726a7358c45ec0db7b1ba1860b67b03a5",
+      "hash": "f09221e3fa2720c01a19541ff6ef37bb9dea5cb3b1586429a6cf99a7da7537a8",
       "start_line": 1,
-      "end_line": 1038
+      "end_line": 1068
     },
     {
       "path": "src/server.rs",
-      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
+      "hash": "a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761",
       "start_line": 1,
-      "end_line": 1220
+      "end_line": 1259
     },
     {
       "path": "src/thai.rs",
-      "hash": "7119e6451b19223809ce360cf7b7b1decdcf32735f5764873fd85268919ecde6",
+      "hash": "ee28e983a3ba65a696974d7eeff5ed3e9deac584520c4dd02e986963d5e39751",
       "start_line": 1,
-      "end_line": 493
+      "end_line": 526
     },
     {
       "path": "src/vault.rs",
@@ -168,9 +174,9 @@
     },
     {
       "path": "tests/phase4.rs",
-      "hash": "47ed03a99e3c407a62269c022b6a3c1a26fae6eb63507e85ddf19fe6ec587523",
+      "hash": "8764b08a3e44264ae4c8743926afb3951318fc252714ee71a0a45156d6b8923a",
       "start_line": 1,
-      "end_line": 370
+      "end_line": 387
     },
     {
       "path": "tests/read_section.rs",
@@ -198,15 +204,15 @@
     },
     {
       "path": "web/src/App.tsx",
-      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
+      "hash": "acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8",
       "start_line": 1,
       "end_line": 526
     },
     {
       "path": "web/src/api.ts",
-      "hash": "f994afee95ea5c0ab700f29438538db0d79b749a20f731302cc11313d8c50107",
+      "hash": "0fb94d37c88a7a913ffdfaa49fedf70076efc69d0b3fbe9716425e14f9563d71",
       "start_line": 1,
-      "end_line": 192
+      "end_line": 195
     },
     {
       "path": "web/src/draft.ts",

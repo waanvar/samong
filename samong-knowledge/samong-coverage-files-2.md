@@ -14,24 +14,24 @@
 | src/bin/samong-app.rs | 120 | e267bec72b41626406ff11bfc6c3d2ebb9239610b1cac7168a4b9244f356c89d | [[samong-entrypoints]] |
 | src/bin/samong-mcp.rs | 23 | 086615532bed5e2a9c9444d9bb5bacdb4f5b4e0dcd993fb5372bdd7980cdc95b | [[samong-entrypoints]] |
 | src/bin/samong-server.rs | 91 | 81cf4249c169eafc4af79ccad3b53425a45e23132f5cb1105445295d62c575ab | [[samong-entrypoints]] |
-| src/cli.rs | 1606 | 3d8ebea7cc54306b342eb27c98b638cc442898b4903f36d9c453e6bd788a761f | [[samong-module-cli]] |
+| src/cli.rs | 1613 | bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d | [[samong-module-cli]] |
 | src/eval.rs | 501 | 9603222928717048c689a6ae6c1be925eff087ddce7108a5784aaaa9817c4889 | [[samong-module-eval]] |
-| src/exploration.rs | 581 | e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97 | [[samong-project-discovery]] |
+| src/exploration.rs | 656 | cb31ecf56dae2d419091d42e73d94067b2a516f38e8e25da8eb674e299acf851 | [[samong-project-discovery]] |
 | src/git.rs | 65 | 918e9aac8210825c01e3a7b63927be96d5b3d18d142a21884cd1bd951c42d080 | [[samong-module-git]] |
 | src/graph.rs | 609 | c028d47e99e9f87f18334e7c741c522ec942a627d9f73b50661ab3e81cae5e65 | [[samong-module-graph]] |
-| src/indexer.rs | 418 | 459193b6e8d005169a060466a7d3f9e146023e541dc6c4b018c997e8bece8932 | [[samong-module-indexer]] |
+| src/indexer.rs | 419 | 96db2856bb17c25c3b7e7896273cabf6a643514ace998e2bad9adc5360e99f72 | [[samong-module-indexer]] |
 | src/install.rs | 321 | 97edb37bfb4b51fe2a85ab89129eb688564e95c79a729d5d2c601762c6406c10 | [[samong-module-install]] |
-| src/lib.rs | 33 | bca365efcc552367591ac03598369b9290b420aa8e8dc9f3b6ab1adbe99138e5 | [[samong-entrypoints]], [[samong-project-overview]] |
+| src/lib.rs | 34 | a7a5c7572e45ad0694912cf440cc41c1a0d9b426d60c30412ed71278c6c78e16 | [[samong-entrypoints]], [[samong-project-overview]] |
 | src/main.rs | 3 | 08dc429964f10a601e38f9ec0476cfd3c2f5f7da0555210ed95cd3dd0570e56f | [[samong-entrypoints]] |
-| src/mcp.rs | 852 | 74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8 | [[samong-live-mcp-validation]], [[samong-module-mcp]], [[samong-project-discovery]], [[samong-web-search-flow]] |
-| src/ops.rs | 703 | d402e4937b24d825940c130affa143b05c29245b7166deaa37ccf05a83749cae | [[samong-module-ops]] |
+| src/mcp.rs | 856 | bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea | [[samong-live-mcp-validation]], [[samong-module-mcp]], [[samong-project-discovery]], [[samong-web-search-flow]] |
+| src/ops.rs | 704 | dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c | [[samong-module-ops]] |
 | src/provenance.rs | 181 | d5cb552752b9e07b00201e40e22c4da9bc0b44ab65a8bb26902d33b279b9b9d3 | [[samong-module-provenance]] |
 | src/registry.rs | 178 | 9e22cac5101df1107ab1d7d3b34fb3aa896f23e256e738f931ace6ee50564721 | [[samong-module-registry]] |
 | src/scope.rs | 1143 | 8def69b4420a19121c7440cc670f43259a6f6a0d9862374bb2cac73a81d1e4f4 | [[samong-module-scope]] |
-| src/search.rs | 1038 | d599fd42d26d66d9e824f9f51edadec726a7358c45ec0db7b1ba1860b67b03a5 | [[samong-module-search]] |
+| src/search.rs | 1068 | f09221e3fa2720c01a19541ff6ef37bb9dea5cb3b1586429a6cf99a7da7537a8 | [[samong-module-search]] |
 | src/semantic.rs | 523 | 1159272bf16ba34e377ff5de61f8d53f852af45e6888b2cfb8b507f34cbd9db4 | [[samong-module-semantic]] |
-| src/server.rs | 1220 | ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0 | [[samong-live-mcp-validation]], [[samong-module-server]], [[samong-web-search-flow]] |
-| src/thai.rs | 493 | 7119e6451b19223809ce360cf7b7b1decdcf32735f5764873fd85268919ecde6 | [[samong-module-thai]] |
+| src/server.rs | 1259 | a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761 | [[samong-live-mcp-validation]], [[samong-module-server]], [[samong-web-search-flow]] |
+| src/thai.rs | 526 | ee28e983a3ba65a696974d7eeff5ed3e9deac584520c4dd02e986963d5e39751 | [[samong-module-thai]] |
 | src/update.rs | 262 | 3ac9a0319a66cc827aafcfc3060421c7afcb705c880cd6010039464b0daceb4f | [[samong-module-update]] |
 | src/vault.rs | 592 | 779c183c259556d4cee8cf96f8346f484d0cc6d34ca88f1c66831ce167b329b1 | [[samong-module-vault]] |
 | src/vectors.rs | 447 | 4238aea5536556e5ec39de07af818650e57830e05517427cc09a857f6ab54014 | [[samong-module-vectors]] |
@@ -47,7 +47,7 @@
 | tests/phase10.rs | 249 | 0fbb9ee89d2d12b8103520747537fc5316ba11a56b9ef839dd9d7a11b53bc420 | [[samong-tests-data]] |
 | tests/phase12.rs | 192 | 572715df32d2d9729222145e3546fbee88c8d9cd98ba44ef1b79deeb9323ecba | [[samong-tests-search]] |
 | tests/phase13.rs | 302 | e70b22c4b777f816e67805bac558c1fc699c547b20a774c2c751b78fd875d9fc | [[samong-tests-data]] |
-| tests/phase2.rs | 181 | 67a6e96475cdefd8e79814205072de84ee181a4eccbe277e74faa4a05ff92b3b | [[samong-tests-data]] |
+| tests/phase2.rs | 185 | f6101932647b0abde2cf1276582a10af111215ddf6d49a9fd2b069b194774bbc | [[samong-tests-data]] |
 | tests/phase24.rs | 118 | 0035278fe84a18693e54ff89f0cbe71b490cf0f3808323ad474d67ea2454133d | [[samong-tests-search]] |
 | tests/phase25.rs | 94 | 6333d9810c7a914fe6caa79fa3860a4045d8b6321c9b6e5c8de0eec374a39849 | [[samong-tests-search]] |
 | tests/phase27.rs | 271 | 3377325320dae807f0a4034b75b9f116f9ed6ee72e50890fcb5fb51e30f400f6 | [[samong-tests-delivery]] |
@@ -55,27 +55,27 @@
 | tests/phase29.rs | 367 | 8234aacef2a38da3d8dfa9a45643329be3d286c57e15e1e315a56947925077df | [[samong-tests-delivery]] |
 | tests/phase3.rs | 121 | 48881588f58e34f37e428003005c3d2d2d3455e39471a153f259b4e074d40459 | [[samong-tests-search]] |
 | tests/phase30.rs | 199 | b4b124c07f926a5d7e35d9a520b048e1b2413aae9901a4de5d8ca96839b53552 | [[samong-tests-delivery]] |
-| tests/phase4.rs | 370 | 47ed03a99e3c407a62269c022b6a3c1a26fae6eb63507e85ddf19fe6ec587523 | [[samong-tests-mcp]] |
+| tests/phase4.rs | 387 | 8764b08a3e44264ae4c8743926afb3951318fc252714ee71a0a45156d6b8923a | [[samong-tests-mcp]] |
 | tests/phase5.rs | 59 | ed308e5a8d12905903a4b511ed7cd7266efc73110c4fa2fbf27fe93cb8673d88 | [[samong-tests-delivery]] |
 | tests/phase7.rs | 150 | f791fb87b465fd2c3a1aeec524819343035e42b3ba7396ee776058a026d678f2 | [[samong-tests-mcp]] |
-| tests/project_exploration.rs | 435 | 005a80331f208c1478f9648cf9ada5bc19888b52b540a8c9a792d92ea454602c | [[samong-tests-mcp]] |
-| tests/save_note_preconditions.rs | 202 | f4150bc2ba99e02bd099f0fb096884bff432ed41fdea6aa2db03227f67adc113 | [[samong-tests-mcp]] |
+| tests/project_exploration.rs | 445 | 4f3eb36a0820b98b82b8dae774c703e167181c21a7b173ca6d67224853c85742 | [[samong-tests-mcp]] |
+| tests/save_note_preconditions.rs | 216 | 99e25b069548081e381c2dc5957546117ede5efe7713e60d155e188b6107968a | [[samong-tests-mcp]] |
 | vercel.json | 34 | ee89bd18a630545f9a1d1c4d11b074380298d571bce248452c57db0747845660 | [[samong-site-brand]] |
 | web/index.html | 32 | 9e67615975f35598fafc5a94ee1f2d6d4bf6de6c96ea9730b94e2809c7a6fbbd | [[samong-ui-design-build]] |
 | web/package-lock.json | 1933 | 13e91a1b1ebb7ece07ab86649b8a43b2a26dfd877bce9843b76b4a22ab03bb4c | [[samong-data-manifests]] |
 | web/package.json | 30 | 606ab517a28f1bf271cf99c2d43d20ef60ac65052da8875d8ebd7fd6298b3384 | [[samong-ui-design-build]] |
-| web/src/App.tsx | 526 | d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2 | [[samong-live-mcp-validation]], [[samong-note-opening-responsive]], [[samong-ui-app]] |
-| web/src/api.ts | 192 | f994afee95ea5c0ab700f29438538db0d79b749a20f731302cc11313d8c50107 | [[samong-live-mcp-validation]], [[samong-web-search-flow]] |
+| web/src/App.tsx | 526 | acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8 | [[samong-live-mcp-validation]], [[samong-note-opening-responsive]], [[samong-ui-app]] |
+| web/src/api.ts | 195 | 0fb94d37c88a7a913ffdfaa49fedf70076efc69d0b3fbe9716425e14f9563d71 | [[samong-live-mcp-validation]], [[samong-web-search-flow]] |
 | web/src/components/DetailPanel.tsx | 157 | 855d21c47ce9d1ec7a3e2ff23f5651938b5d5abddc702d88c921155740617bf9 | [[samong-ui-editor]] |
 | web/src/components/Editor.tsx | 204 | d1d7f528d2946c78a5d893e4bb26611b941c1daf9aab5e62e5f9153537a06d29 | [[samong-ui-editor]] |
-| web/src/components/GraphCanvas.tsx | 688 | 693014201bec845f34105b28be31852dfa0385e1600981e3acd504ae276100aa | [[samong-ui-graph]] |
+| web/src/components/GraphCanvas.tsx | 688 | 6c40e6c7876a61e9b04feab004f85ac4b9030f803b9edc5308b36d25f7e4bf87 | [[samong-ui-graph]] |
 | web/src/components/NoteTree.tsx | 187 | 614337ede5e733475f019444152ce9a54454b91494bdbf5a44760566a8f5d04f | [[samong-ui-tree]] |
 | web/src/components/SamongMark.tsx | 28 | 3d998cad5972dbc92acffee6ae2bf561caed14c3f3b1574dd0b6ac66cde1ae08 | [[samong-ui-support]] |
 | web/src/components/SamongWordmark.tsx | 34 | e5508d95102eef430d06c0d4252c593b5aaf589e7b0478377f43bd007f13b7b6 | [[samong-ui-support]] |
-| web/src/components/SearchPanel.tsx | 183 | fdf04dd725774b41618eff93384502b274462cd92c79644e92c9cec711805040 | [[samong-live-mcp-validation]], [[samong-web-search-flow]] |
+| web/src/components/SearchPanel.tsx | 196 | a2cda4da17bd4631570693fcb0dc8e7a72b9c1246175e05682575ec69e72da9f | [[samong-live-mcp-validation]], [[samong-web-search-flow]] |
 | web/src/components/SourceBadge.tsx | 27 | d795ab7602a4340c25e288a692705675c008833b81e9cd9dbd80fed16d1e7509 | [[samong-ui-support]] |
-| web/src/components/VaultHealth.tsx | 225 | aa99e70466158d24d7acb104607476764f2fd9fda443221fc9521475b9c115e5 | [[samong-ui-health]] |
-| web/src/i18n.ts | 414 | ecac7e8146b1537d7898f290d52c78b565933952b347b00dae4908aa7456de7f | [[samong-ui-design-build]] |
+| web/src/components/VaultHealth.tsx | 232 | 1eee271cf42489e5e2b6fe894ca38473d4daa4edfbc7cde06e9064054380a6fb | [[samong-ui-health]] |
+| web/src/i18n.ts | 420 | 8889a6f1a3ecbdf7079e916b94268925860dcb9ea316262897f8972a32c68840 | [[samong-ui-design-build]] |
 | web/src/main.tsx | 20 | caacf3e2073d2938f4bc76bb5443c6e3825a7d81e5cb1becbeeb43044364119e | [[samong-ui-support]] |
 | web/src/markdown.ts | 32 | 6f780051a12887ce6e88ffde02ea02c6e80a1123308dff2dacbd2bfaf4c0542c | [[samong-ui-support]] |
 | web/src/styles.css | 1467 | 4155d4964760926c4cd973bbf7a2f96e46e24c172945d86d3816b2e70539935b | [[samong-live-mcp-validation]], [[samong-note-opening-responsive]], [[samong-ui-design-build]] |
@@ -88,6 +88,8 @@
 | tests/vault_dictionary.rs | 133 | 42f3eee2d297c74d09838d31ee620da3d454d7a3e41d4d4b90e8043ade0523d0 | [[samong-p2-verification]] |
 | web/draft.test.mjs | 36 | 2973334f346ba063217fe7190a6a8770403434a2df4050ab4e6df2aa0c2a20ea | [[samong-p2-verification]] |
 | web/src/draft.ts | 36 | 60f29258f30e89aa910212a3e9b67bed4ca9e46fb911920adf7f0e197d70db79 | [[samong-p2-verification]] |
+| src/guidance.rs | 175 | 2cf0f6fb533347b42b555f63c809f01c64617b1d606f9df79c1629f1a985db3d | [[samong-p3-verification]] |
+| tests/reliability.rs | 127 | 290b475bb8dd1c14dd09b2daaa53ccd6c8b07801420604878cc396a3f89d3648 | [[samong-p3-verification]] |
 
 ## ไฟล์ที่อ่าน
 
@@ -99,24 +101,24 @@
 - src/bin/samong-app.rs — บรรทัด 1–120
 - src/bin/samong-mcp.rs — บรรทัด 1–23
 - src/bin/samong-server.rs — บรรทัด 1–91
-- src/cli.rs — บรรทัด 1–1606
+- src/cli.rs — บรรทัด 1–1613
 - src/eval.rs — บรรทัด 1–501
-- src/exploration.rs — บรรทัด 1–581
+- src/exploration.rs — บรรทัด 1–656
 - src/git.rs — บรรทัด 1–65
 - src/graph.rs — บรรทัด 1–609
-- src/indexer.rs — บรรทัด 1–418
+- src/indexer.rs — บรรทัด 1–419
 - src/install.rs — บรรทัด 1–321
-- src/lib.rs — บรรทัด 1–33
+- src/lib.rs — บรรทัด 1–34
 - src/main.rs — บรรทัด 1–3
-- src/mcp.rs — บรรทัด 1–852
-- src/ops.rs — บรรทัด 1–703
+- src/mcp.rs — บรรทัด 1–856
+- src/ops.rs — บรรทัด 1–704
 - src/provenance.rs — บรรทัด 1–181
 - src/registry.rs — บรรทัด 1–178
 - src/scope.rs — บรรทัด 1–1143
-- src/search.rs — บรรทัด 1–1038
+- src/search.rs — บรรทัด 1–1068
 - src/semantic.rs — บรรทัด 1–523
-- src/server.rs — บรรทัด 1–1220
-- src/thai.rs — บรรทัด 1–493
+- src/server.rs — บรรทัด 1–1259
+- src/thai.rs — บรรทัด 1–526
 - src/update.rs — บรรทัด 1–262
 - src/vault.rs — บรรทัด 1–592
 - src/vectors.rs — บรรทัด 1–447
@@ -132,7 +134,7 @@
 - tests/phase10.rs — บรรทัด 1–249
 - tests/phase12.rs — บรรทัด 1–192
 - tests/phase13.rs — บรรทัด 1–302
-- tests/phase2.rs — บรรทัด 1–181
+- tests/phase2.rs — บรรทัด 1–185
 - tests/phase24.rs — บรรทัด 1–118
 - tests/phase25.rs — บรรทัด 1–94
 - tests/phase27.rs — บรรทัด 1–271
@@ -140,27 +142,27 @@
 - tests/phase29.rs — บรรทัด 1–367
 - tests/phase3.rs — บรรทัด 1–121
 - tests/phase30.rs — บรรทัด 1–199
-- tests/phase4.rs — บรรทัด 1–370
+- tests/phase4.rs — บรรทัด 1–387
 - tests/phase5.rs — บรรทัด 1–59
 - tests/phase7.rs — บรรทัด 1–150
-- tests/project_exploration.rs — บรรทัด 1–435
-- tests/save_note_preconditions.rs — บรรทัด 1–202
+- tests/project_exploration.rs — บรรทัด 1–445
+- tests/save_note_preconditions.rs — บรรทัด 1–216
 - vercel.json — บรรทัด 1–34
 - web/index.html — บรรทัด 1–32
 - web/package-lock.json — บรรทัด 1–1933
 - web/package.json — บรรทัด 1–30
 - web/src/App.tsx — บรรทัด 1–526
-- web/src/api.ts — บรรทัด 1–192
+- web/src/api.ts — บรรทัด 1–195
 - web/src/components/DetailPanel.tsx — บรรทัด 1–157
 - web/src/components/Editor.tsx — บรรทัด 1–204
 - web/src/components/GraphCanvas.tsx — บรรทัด 1–688
 - web/src/components/NoteTree.tsx — บรรทัด 1–187
 - web/src/components/SamongMark.tsx — บรรทัด 1–28
 - web/src/components/SamongWordmark.tsx — บรรทัด 1–34
-- web/src/components/SearchPanel.tsx — บรรทัด 1–183
+- web/src/components/SearchPanel.tsx — บรรทัด 1–196
 - web/src/components/SourceBadge.tsx — บรรทัด 1–27
-- web/src/components/VaultHealth.tsx — บรรทัด 1–225
-- web/src/i18n.ts — บรรทัด 1–414
+- web/src/components/VaultHealth.tsx — บรรทัด 1–232
+- web/src/i18n.ts — บรรทัด 1–420
 - web/src/main.tsx — บรรทัด 1–20
 - web/src/markdown.ts — บรรทัด 1–32
 - web/src/styles.css — บรรทัด 1–1467
@@ -173,6 +175,8 @@
 - tests/vault_dictionary.rs — บรรทัด 1–133
 - web/draft.test.mjs — บรรทัด 1–36
 - web/src/draft.ts — บรรทัด 1–36
+- src/guidance.rs — บรรทัด 1–175
+- tests/reliability.rs — บรรทัด 1–127
 
 ## ความเชื่อมโยง
 
@@ -239,9 +243,9 @@
     },
     {
       "path": "src/cli.rs",
-      "hash": "3d8ebea7cc54306b342eb27c98b638cc442898b4903f36d9c453e6bd788a761f",
+      "hash": "bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d",
       "start_line": 1,
-      "end_line": 1606
+      "end_line": 1613
     },
     {
       "path": "src/eval.rs",
@@ -251,9 +255,9 @@
     },
     {
       "path": "src/exploration.rs",
-      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
+      "hash": "cb31ecf56dae2d419091d42e73d94067b2a516f38e8e25da8eb674e299acf851",
       "start_line": 1,
-      "end_line": 581
+      "end_line": 656
     },
     {
       "path": "src/git.rs",
@@ -269,9 +273,9 @@
     },
     {
       "path": "src/indexer.rs",
-      "hash": "459193b6e8d005169a060466a7d3f9e146023e541dc6c4b018c997e8bece8932",
+      "hash": "96db2856bb17c25c3b7e7896273cabf6a643514ace998e2bad9adc5360e99f72",
       "start_line": 1,
-      "end_line": 418
+      "end_line": 419
     },
     {
       "path": "src/install.rs",
@@ -281,9 +285,9 @@
     },
     {
       "path": "src/lib.rs",
-      "hash": "bca365efcc552367591ac03598369b9290b420aa8e8dc9f3b6ab1adbe99138e5",
+      "hash": "a7a5c7572e45ad0694912cf440cc41c1a0d9b426d60c30412ed71278c6c78e16",
       "start_line": 1,
-      "end_line": 33
+      "end_line": 34
     },
     {
       "path": "src/main.rs",
@@ -293,15 +297,15 @@
     },
     {
       "path": "src/mcp.rs",
-      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
+      "hash": "bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea",
       "start_line": 1,
-      "end_line": 852
+      "end_line": 856
     },
     {
       "path": "src/ops.rs",
-      "hash": "d402e4937b24d825940c130affa143b05c29245b7166deaa37ccf05a83749cae",
+      "hash": "dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c",
       "start_line": 1,
-      "end_line": 703
+      "end_line": 704
     },
     {
       "path": "src/provenance.rs",
@@ -323,9 +327,9 @@
     },
     {
       "path": "src/search.rs",
-      "hash": "d599fd42d26d66d9e824f9f51edadec726a7358c45ec0db7b1ba1860b67b03a5",
+      "hash": "f09221e3fa2720c01a19541ff6ef37bb9dea5cb3b1586429a6cf99a7da7537a8",
       "start_line": 1,
-      "end_line": 1038
+      "end_line": 1068
     },
     {
       "path": "src/semantic.rs",
@@ -335,15 +339,15 @@
     },
     {
       "path": "src/server.rs",
-      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
+      "hash": "a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761",
       "start_line": 1,
-      "end_line": 1220
+      "end_line": 1259
     },
     {
       "path": "src/thai.rs",
-      "hash": "7119e6451b19223809ce360cf7b7b1decdcf32735f5764873fd85268919ecde6",
+      "hash": "ee28e983a3ba65a696974d7eeff5ed3e9deac584520c4dd02e986963d5e39751",
       "start_line": 1,
-      "end_line": 493
+      "end_line": 526
     },
     {
       "path": "src/update.rs",
@@ -437,9 +441,9 @@
     },
     {
       "path": "tests/phase2.rs",
-      "hash": "67a6e96475cdefd8e79814205072de84ee181a4eccbe277e74faa4a05ff92b3b",
+      "hash": "f6101932647b0abde2cf1276582a10af111215ddf6d49a9fd2b069b194774bbc",
       "start_line": 1,
-      "end_line": 181
+      "end_line": 185
     },
     {
       "path": "tests/phase24.rs",
@@ -485,9 +489,9 @@
     },
     {
       "path": "tests/phase4.rs",
-      "hash": "47ed03a99e3c407a62269c022b6a3c1a26fae6eb63507e85ddf19fe6ec587523",
+      "hash": "8764b08a3e44264ae4c8743926afb3951318fc252714ee71a0a45156d6b8923a",
       "start_line": 1,
-      "end_line": 370
+      "end_line": 387
     },
     {
       "path": "tests/phase5.rs",
@@ -503,15 +507,15 @@
     },
     {
       "path": "tests/project_exploration.rs",
-      "hash": "005a80331f208c1478f9648cf9ada5bc19888b52b540a8c9a792d92ea454602c",
+      "hash": "4f3eb36a0820b98b82b8dae774c703e167181c21a7b173ca6d67224853c85742",
       "start_line": 1,
-      "end_line": 435
+      "end_line": 445
     },
     {
       "path": "tests/save_note_preconditions.rs",
-      "hash": "f4150bc2ba99e02bd099f0fb096884bff432ed41fdea6aa2db03227f67adc113",
+      "hash": "99e25b069548081e381c2dc5957546117ede5efe7713e60d155e188b6107968a",
       "start_line": 1,
-      "end_line": 202
+      "end_line": 216
     },
     {
       "path": "vercel.json",
@@ -539,15 +543,15 @@
     },
     {
       "path": "web/src/App.tsx",
-      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
+      "hash": "acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8",
       "start_line": 1,
       "end_line": 526
     },
     {
       "path": "web/src/api.ts",
-      "hash": "f994afee95ea5c0ab700f29438538db0d79b749a20f731302cc11313d8c50107",
+      "hash": "0fb94d37c88a7a913ffdfaa49fedf70076efc69d0b3fbe9716425e14f9563d71",
       "start_line": 1,
-      "end_line": 192
+      "end_line": 195
     },
     {
       "path": "web/src/components/DetailPanel.tsx",
@@ -563,7 +567,7 @@
     },
     {
       "path": "web/src/components/GraphCanvas.tsx",
-      "hash": "693014201bec845f34105b28be31852dfa0385e1600981e3acd504ae276100aa",
+      "hash": "6c40e6c7876a61e9b04feab004f85ac4b9030f803b9edc5308b36d25f7e4bf87",
       "start_line": 1,
       "end_line": 688
     },
@@ -587,9 +591,9 @@
     },
     {
       "path": "web/src/components/SearchPanel.tsx",
-      "hash": "fdf04dd725774b41618eff93384502b274462cd92c79644e92c9cec711805040",
+      "hash": "a2cda4da17bd4631570693fcb0dc8e7a72b9c1246175e05682575ec69e72da9f",
       "start_line": 1,
-      "end_line": 183
+      "end_line": 196
     },
     {
       "path": "web/src/components/SourceBadge.tsx",
@@ -599,15 +603,15 @@
     },
     {
       "path": "web/src/components/VaultHealth.tsx",
-      "hash": "aa99e70466158d24d7acb104607476764f2fd9fda443221fc9521475b9c115e5",
+      "hash": "1eee271cf42489e5e2b6fe894ca38473d4daa4edfbc7cde06e9064054380a6fb",
       "start_line": 1,
-      "end_line": 225
+      "end_line": 232
     },
     {
       "path": "web/src/i18n.ts",
-      "hash": "ecac7e8146b1537d7898f290d52c78b565933952b347b00dae4908aa7456de7f",
+      "hash": "8889a6f1a3ecbdf7079e916b94268925860dcb9ea316262897f8972a32c68840",
       "start_line": 1,
-      "end_line": 414
+      "end_line": 420
     },
     {
       "path": "web/src/main.tsx",
@@ -680,6 +684,18 @@
       "hash": "60f29258f30e89aa910212a3e9b67bed4ca9e46fb911920adf7f0e197d70db79",
       "start_line": 1,
       "end_line": 36
+    },
+    {
+      "path": "src/guidance.rs",
+      "hash": "2cf0f6fb533347b42b555f63c809f01c64617b1d606f9df79c1629f1a985db3d",
+      "start_line": 1,
+      "end_line": 175
+    },
+    {
+      "path": "tests/reliability.rs",
+      "hash": "290b475bb8dd1c14dd09b2daaa53ccd6c8b07801420604878cc396a3f89d3648",
+      "start_line": 1,
+      "end_line": 127
     }
   ]
 }

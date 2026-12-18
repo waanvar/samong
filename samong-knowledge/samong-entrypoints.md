@@ -1,5 +1,11 @@
 # สี่ executable และ build pipeline — entry points
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+เพิ่มโมดูล guidance
+
+## บันทึกก่อน P3
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - library เปิด exploration ให้เรียกได้โดยตรงและให้โมดูลภายในใช้ storage เพื่อเลือก layout
@@ -29,7 +35,7 @@ SAMONG_CONFIG_DIRแยกregistry/model/log, SAMONG_PORTเปลี่ยน�
 - src/bin/samong-mcp.rs — บรรทัด 1–23
 - src/bin/samong-server.rs — บรรทัด 1–91
 - src/bin/samong-app.rs — บรรทัด 1–120
-- src/lib.rs — บรรทัด 1–33
+- src/lib.rs — บรรทัด 1–34
 - build.rs — บรรทัด 1–66
 
 ## ความเชื่อมโยง
@@ -76,9 +82,9 @@ SAMONG_CONFIG_DIRแยกregistry/model/log, SAMONG_PORTเปลี่ยน�
     },
     {
       "path": "src/lib.rs",
-      "hash": "bca365efcc552367591ac03598369b9290b420aa8e8dc9f3b6ab1adbe99138e5",
+      "hash": "a7a5c7572e45ad0694912cf440cc41c1a0d9b426d60c30412ed71278c6c78e16",
       "start_line": 1,
-      "end_line": 33
+      "end_line": 34
     },
     {
       "path": "build.rs",

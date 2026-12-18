@@ -1,5 +1,11 @@
 # คำสั่งผู้ใช้และเงื่อนไขงาน — CLI module
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+CLI แสดงสถานะโน้ตและไฟล์ที่หาไม่พบ กราฟคงโฟลเดอร์ต้นทาง
+
+## บันทึกก่อน P3
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - CLI มี migrate และ --dry-run ส่วน pack ใช้ manifest ตาม layout และคัดเฉพาะโน้ตตาม scope โดยปกติจะข้าม reference ส่วน edit ตรวจสิทธิ์ก่อนเปิด editor
@@ -38,7 +44,7 @@ CLIหลายคำสั่งใช้titleและเลือกfirstpath
 
 ## ไฟล์ที่อ่าน
 
-- src/cli.rs — บรรทัด 1–1606
+- src/cli.rs — บรรทัด 1–1613
 
 ## ความเชื่อมโยง
 
@@ -62,9 +68,9 @@ CLIหลายคำสั่งใช้titleและเลือกfirstpath
   "sources": [
     {
       "path": "src/cli.rs",
-      "hash": "3d8ebea7cc54306b342eb27c98b638cc442898b4903f36d9c453e6bd788a761f",
+      "hash": "bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d",
       "start_line": 1,
-      "end_line": 1606
+      "end_line": 1613
     }
   ]
 }

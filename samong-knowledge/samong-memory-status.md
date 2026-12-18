@@ -1,5 +1,11 @@
 # การตัดสินใจ งานส่งต่อ และข้อมูลที่อาจล้าสมัย
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ทำข้อเสนอ 1–3 แล้วใน branch งาน
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 phase12 แยก registry ต่อกรณีทดสอบ • พจนานุกรมเฉพาะ vault และการอ่านตามหัวข้อรวมเข้า branch แล้ว • รวมสามสาขาที่ค้างในเครื่องแล้ว
@@ -16,7 +22,7 @@ provider-neutral-memory active อธิบายAGENTSสำเนาเดี�
 - notes/drafts/samong-context-skill-update.md — บรรทัด 1–86
 - notes/findings/tokenizer-beyond-thai.md — บรรทัด 1–71
 - notes/handoff/flaky-phase12.md — บรรทัด 1–44
-- notes/handoff/next-features.md — บรรทัด 1–82
+- notes/handoff/next-features.md — บรรทัด 1–52
 - notes/handoff/open-prs.md — บรรทัด 1–65
 - notes/handoff/unmerged-branches.md — บรรทัด 1–65
 
@@ -63,9 +69,9 @@ provider-neutral-memory active อธิบายAGENTSสำเนาเดี�
     },
     {
       "path": "notes/handoff/next-features.md",
-      "hash": "6f4103ffeecffb95c87f2cad68885e954de6c8c1b3e04e8e90a28a3221acaa40",
+      "hash": "0286d4b025a791ff9ba2aafaf2cb014d98260b2c23f9ef93598d55cbe80f46e5",
       "start_line": 1,
-      "end_line": 82
+      "end_line": 52
     },
     {
       "path": "notes/handoff/open-prs.md",

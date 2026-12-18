@@ -462,7 +462,7 @@ export function App() {
             vaults={vaultNames}
             allVaults={allVaults}
             matched={matched}
-            selectedKey={noteKey}
+            selectedKey={allVaults && noteKey ? `${vault}/${noteKey}` : noteKey}
             onSelect={(v, k) => void openNote(v, k)}
             revision={revision}
           />

@@ -3,8 +3,8 @@
 //! Thai has no spaces between words, so the default tokenizer treats a whole
 //! sentence as one term and mid-sentence search never matches. This tokenizer
 //! scans the text for runs of Thai characters and segments those with the
-//! newmm dictionary algorithm (nlpo3); everything else is split on
-//! non-alphanumeric boundaries like tantivy's SimpleTokenizer, and then again
+//! newmm dictionary algorithm (nlpo3). Selected unspaced scripts use character
+//! positions. Other text splits around punctuation and whitespace, and then again
 //! inside each word at case and letter/digit boundaries.
 //!
 //! # Why a vault gets a say in the dictionary
@@ -215,6 +215,19 @@ fn push_word(tokens: &mut Vec<Token>, position: &mut usize, from: usize, text: &
     }
 }
 
+// For scripts without reliable space boundaries use adjacent characters
+// as phrase positions. Tantivy's query parser then matches contiguous text,
+// including a one-character query, without claiming dictionary segmentation.
+fn continuous(c: char) -> bool {
+    matches!(c as u32,0x3040..=0x30ff | 0x3400..=0x4dbf | 0x4e00..=0x9fff | 0xf900..=0xfaff | 0x20000..=0x323af | 0xe80..=0xeff | 0x1780..=0x17ff | 0x1000..=0x109f)
+}
+
+fn mark(c: char) -> bool {
+    static MARK: std::sync::LazyLock<regex::Regex> =
+        std::sync::LazyLock::new(|| regex::Regex::new(r"^\p{M}$").unwrap());
+    !c.is_ascii() && MARK.is_match(c.encode_utf8(&mut [0; 4]))
+}
+
 fn tokenize(text: &str, segmenter: &NewmmTokenizer) -> Vec<Token> {
     let mut tokens = Vec::new();
     let mut position = 0;
@@ -233,7 +246,27 @@ fn tokenize(text: &str, segmenter: &NewmmTokenizer) -> Vec<Token> {
             // SimpleTokenizer-style: maximal alphanumeric words.
             let mut word_start = None;
             for (idx, c) in run_text.char_indices() {
-                match (c.is_alphanumeric(), word_start) {
+                if continuous(c) && (c.is_alphanumeric() || mark(c)) {
+                    if let Some(start) = word_start.take() {
+                        push_word(
+                            &mut tokens,
+                            &mut position,
+                            run_start + start,
+                            &run_text[start..idx],
+                        );
+                    }
+                    push_token(
+                        &mut tokens,
+                        &mut position,
+                        run_start + idx,
+                        &run_text[idx..idx + c.len_utf8()],
+                    );
+                    continue;
+                }
+                match (
+                    c.is_alphanumeric() || (word_start.is_some() && mark(c)),
+                    word_start,
+                ) {
                     (true, None) => word_start = Some(idx),
                     (false, Some(start)) => {
                         push_word(

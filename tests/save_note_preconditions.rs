@@ -77,6 +77,20 @@ fn an_unread_note_cannot_be_overwritten() {
     samong::indexer::reindex(&vault_root, false).unwrap();
     drop(registry); // one redb handle per process: release before the child runs
 
+    let fake = format!("ghp_{}", "x".repeat(36));
+    let rejected = run(
+        &config,
+        vec![tool_call(
+            90,
+            "save_note",
+            json!({"vault":"brain","path":"secret.md","content":format!("notes\n{fake}")}),
+        )],
+    );
+    assert!(is_error(&rejected[&90]));
+    let msg = tool_text(&rejected[&90]);
+    assert!(msg.contains("line 2") && !msg.contains(&fake), "{msg}");
+    assert!(!vault.join("secret.md").exists());
+
     // ---- pass 1: every way of getting it wrong ----
     let by_id = run(
         &config,

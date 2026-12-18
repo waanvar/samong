@@ -1,5 +1,11 @@
 # เทสต์วงจรโน้ต ขอบเขต และลิงก์ข้าม vault
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ยืนยัน CLI แยก path ต้นทางที่ซ้อนในโฟลเดอร์
+
+## บันทึกก่อน P3
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## ขอบเขต
@@ -66,7 +72,7 @@ phase10จำลองrepoมีdependenciesเพื่อไม่ท่วม
 - tests/phase1.rs — บรรทัด 1–212
 - tests/phase10.rs — บรรทัด 1–249
 - tests/phase13.rs — บรรทัด 1–302
-- tests/phase2.rs — บรรทัด 1–181
+- tests/phase2.rs — บรรทัด 1–185
 
 ## ความเชื่อมโยง
 
@@ -78,6 +84,7 @@ phase10จำลองrepoมีdependenciesเพื่อไม่ท่วม
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -110,9 +117,9 @@ phase10จำลองrepoมีdependenciesเพื่อไม่ท่วม
     },
     {
       "path": "tests/phase2.rs",
-      "hash": "67a6e96475cdefd8e79814205072de84ee181a4eccbe277e74faa4a05ff92b3b",
+      "hash": "f6101932647b0abde2cf1276582a10af111215ddf6d49a9fd2b069b194774bbc",
       "start_line": 1,
-      "end_line": 181
+      "end_line": 185
     }
   ]
 }

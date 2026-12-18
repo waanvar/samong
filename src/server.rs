@@ -541,6 +541,7 @@ struct IncludeRootStatus {
 /// on this machine — the user would conclude search is broken.
 #[derive(Serialize)]
 struct DoctorResponse {
+    missing_paths: Vec<crate::guidance::MissingPath>,
     vault: String,
     /// What the vault says about itself, for a vault that came from someone else.
     /// Every field is optional and usually empty on a personal vault.
@@ -647,6 +648,7 @@ async fn get_doctor(
             .partition(|(_, keys)| keys.iter().any(|key| !scope.is_reference(key)));
 
         Ok(DoctorResponse {
+            missing_paths: crate::guidance::missing_paths(&scope)?,
             vault: display_path(&root),
             manifest: Manifest {
                 description: scope.config().vault.description.clone(),
@@ -692,6 +694,8 @@ struct SearchParams {
 
 #[derive(Serialize)]
 struct SearchResult {
+    superseded_by: Option<String>,
+    stale_sources: Vec<String>,
     vault: String,
     title: String,
     /// Vault-relative path of the hit. Titles repeat across directories, so
@@ -724,6 +728,8 @@ async fn search_notes(
             indexer::reindex(&root, false)?;
             for hit in ops::search_vault(&root, &params.q, &options)? {
                 out.push(SearchResult {
+                    superseded_by: hit.superseded_by,
+                    stale_sources: hit.stale_sources,
                     vault: name.clone(),
                     title: hit.title,
                     path: hit.key,
@@ -784,6 +790,8 @@ async fn get_graph(
 
         let mut nodes: std::collections::HashMap<String, GraphNode> = Default::default();
         let mut edges = Vec::new();
+        let mut titles = std::collections::HashMap::<(String, String), Vec<String>>::new();
+        let mut cross = Vec::new();
         for (name, root) in &targets {
             let qualified = |id: &str| {
                 if qualify {
@@ -797,6 +805,10 @@ async fn get_graph(
 
             for note in vault::list_notes_in(&scope)? {
                 let id = qualified(&note.key);
+                titles
+                    .entry((name.clone(), note.title.clone()))
+                    .or_default()
+                    .push(id.clone());
                 nodes.insert(
                     id.clone(),
                     GraphNode {
@@ -817,6 +829,10 @@ async fn get_graph(
                 if resolved.is_empty() {
                     // Either a cross-vault reference or a genuinely broken link.
                     let to = match vault::split_cross_vault(&target) {
+                        Some((prefix, title)) if qualify && names.contains(prefix) => {
+                            cross.push((from, prefix.to_owned(), title.to_owned()));
+                            continue;
+                        }
                         Some((prefix, _)) if names.contains(prefix) => target.clone(),
                         _ => qualified(&target),
                     };
@@ -835,6 +851,29 @@ async fn get_graph(
                         to: qualified(&key),
                     });
                 }
+            }
+        }
+        // A vault can refer to one visited later. Resolve after collecting
+        // every file so registration order cannot create a phantom stub.
+        for (from, name, title) in cross {
+            let to = format!("{name}/{title}");
+            if nodes.get(&to).is_some_and(|node| !node.missing) {
+                edges.push(GraphEdge { from, to });
+            } else if let Some(keys) = titles.get(&(name, title.clone())) {
+                for key in keys {
+                    edges.push(GraphEdge {
+                        from: from.clone(),
+                        to: key.clone(),
+                    });
+                }
+            } else {
+                nodes.entry(to.clone()).or_insert_with(|| GraphNode {
+                    id: to.clone(),
+                    label: title,
+                    missing: true,
+                    reference: false,
+                });
+                edges.push(GraphEdge { from, to });
             }
         }
         let mut nodes: Vec<GraphNode> = nodes.into_values().collect();

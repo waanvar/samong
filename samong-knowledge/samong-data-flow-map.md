@@ -1,5 +1,11 @@
 # เมนู โมดูล และเส้นทางอ่านเขียนข้อมูล
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ใช้ชื่อ vault ร่วมกับ path ในกราฟรวม • เพิ่มชนิดข้อมูลสถานะ แหล่งข้อมูลและไฟล์ที่หาย • แสดงสถานะ แยก vault และทิ้งคำตอบจากการค้นก่อนหน้า • REST ส่งคำเตือนและ missing_paths พร้อมเชื่อมกราฟข้าม vault ไปที่ไฟล์ • MCP เตือนสถานะและหลักฐานในผลค้น พร้อมปฏิเสธการบันทึก credential ที่ตรวจพบ • เพิ่มข้อมูลสถานะและหลักฐานหลังจัดอันดับ • INDEX_VERSION เป็น 5 เพื่อสร้างดัชนีใหม่สำหรับการค้นหลายภาษา • SearchHit เพิ่ม superseded_by กับ stale_sources • ตรวจหลักฐานในผลค้นโดยสำรวจหนึ่งรอบและอ่านไฟล์ต้นทางที่อ้างถึง
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault • ส่งเงื่อนไขการเขียนด้วย HTTP headers • รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API • read_note ตาม section ไม่ส่ง base_hash • ถือ registry ระหว่างตรวจเงื่อนไขและเขียนโน้ต • graph เก็บ hash พจนานุกรมต่อ vault • ตรวจ hash แม้ mtime เท่าเดิม และสร้างดัชนีใหม่เมื่อรอบก่อนค้าง • รอ merge และลองเปิดไฟล์ดัชนีเพื่อเขียนซ้ำแบบจำกัดเมื่อ Windows คืน error 5 • Registry::open_in ระบุที่เก็บแยกได้ • อ่าน [search] words และตรวจชื่อโฟลเดอร์อ้างอิงแบบไม่แยกตัวพิมพ์ ASCII บน Windows และ macOS
@@ -68,17 +74,17 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
 ## ไฟล์ที่อ่าน
 
 - web/src/App.tsx — บรรทัด 1–526
-- web/src/api.ts — บรรทัด 1–192
-- web/src/components/SearchPanel.tsx — บรรทัด 1–183
-- src/server.rs — บรรทัด 1–1220
-- src/mcp.rs — บรรทัด 1–852
-- src/ops.rs — บรรทัด 1–703
+- web/src/api.ts — บรรทัด 1–195
+- web/src/components/SearchPanel.tsx — บรรทัด 1–196
+- src/server.rs — บรรทัด 1–1259
+- src/mcp.rs — บรรทัด 1–856
+- src/ops.rs — บรรทัด 1–704
 - src/graph.rs — บรรทัด 1–609
-- src/indexer.rs — บรรทัด 1–418
-- src/search.rs — บรรทัด 1–1038
+- src/indexer.rs — บรรทัด 1–419
+- src/search.rs — บรรทัด 1–1068
 - src/registry.rs — บรรทัด 1–178
 - src/scope.rs — บรรทัด 1–1143
-- src/exploration.rs — บรรทัด 1–581
+- src/exploration.rs — บรรทัด 1–656
 
 ## ความเชื่อมโยง
 
@@ -105,39 +111,39 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
   "sources": [
     {
       "path": "web/src/App.tsx",
-      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
+      "hash": "acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8",
       "start_line": 1,
       "end_line": 526
     },
     {
       "path": "web/src/api.ts",
-      "hash": "f994afee95ea5c0ab700f29438538db0d79b749a20f731302cc11313d8c50107",
+      "hash": "0fb94d37c88a7a913ffdfaa49fedf70076efc69d0b3fbe9716425e14f9563d71",
       "start_line": 1,
-      "end_line": 192
+      "end_line": 195
     },
     {
       "path": "web/src/components/SearchPanel.tsx",
-      "hash": "fdf04dd725774b41618eff93384502b274462cd92c79644e92c9cec711805040",
+      "hash": "a2cda4da17bd4631570693fcb0dc8e7a72b9c1246175e05682575ec69e72da9f",
       "start_line": 1,
-      "end_line": 183
+      "end_line": 196
     },
     {
       "path": "src/server.rs",
-      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
+      "hash": "a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761",
       "start_line": 1,
-      "end_line": 1220
+      "end_line": 1259
     },
     {
       "path": "src/mcp.rs",
-      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
+      "hash": "bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea",
       "start_line": 1,
-      "end_line": 852
+      "end_line": 856
     },
     {
       "path": "src/ops.rs",
-      "hash": "d402e4937b24d825940c130affa143b05c29245b7166deaa37ccf05a83749cae",
+      "hash": "dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c",
       "start_line": 1,
-      "end_line": 703
+      "end_line": 704
     },
     {
       "path": "src/graph.rs",
@@ -147,15 +153,15 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
     },
     {
       "path": "src/indexer.rs",
-      "hash": "459193b6e8d005169a060466a7d3f9e146023e541dc6c4b018c997e8bece8932",
+      "hash": "96db2856bb17c25c3b7e7896273cabf6a643514ace998e2bad9adc5360e99f72",
       "start_line": 1,
-      "end_line": 418
+      "end_line": 419
     },
     {
       "path": "src/search.rs",
-      "hash": "d599fd42d26d66d9e824f9f51edadec726a7358c45ec0db7b1ba1860b67b03a5",
+      "hash": "f09221e3fa2720c01a19541ff6ef37bb9dea5cb3b1586429a6cf99a7da7537a8",
       "start_line": 1,
-      "end_line": 1038
+      "end_line": 1068
     },
     {
       "path": "src/registry.rs",
@@ -171,9 +177,9 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
     },
     {
       "path": "src/exploration.rs",
-      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
+      "hash": "cb31ecf56dae2d419091d42e73d94067b2a516f38e8e25da8eb674e299acf851",
       "start_line": 1,
-      "end_line": 581
+      "end_line": 656
     }
   ]
 }

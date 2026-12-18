@@ -30,7 +30,8 @@ Samong: knowledge base แบบ local-first สำหรับโน้ต Mark
 - [[open-prs]] — PR ชุด 5 พ.ย. ที่ merge แล้ว และสิ่งที่เจอระหว่างทาง (บันทึกการปล่อย v0.7.0 และงานค้างหลังปล่อย)
 - [[samong-p2-verification]] — ผลตรวจการบันทึก การสร้างดัชนีและงานสาม branch วันที่ 18 ธ.ค. 2026
 - [[unmerged-branches]] — รวมทั้งสาม branch ใน codex/storage-handoff แล้ว
-- [[next-features]] — ฟีเจอร์ที่เสนอแล้วยังไม่ได้ทำ พร้อมเหตุผล
+- [[samong-p3-verification]] — สถานะโน้ต หลักฐาน doctor การค้นหลายภาษา กราฟ และผลทดสอบ P3
+- [[next-features]] — ข้อเสนอและสถานะการพัฒนา
 - [[flaky-phase12]] — แยก registry แล้วและติดตามผล
 
 ## การตัดสินใจ (decisions)

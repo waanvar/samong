@@ -8,6 +8,15 @@ lineage rather than pretending this is the first shape the project took.
 
 ## Unreleased
 
+- Search flags superseded decisions and changed or unverifiable source evidence
+  without changing the ranking. Checking evidence can add a project walk.
+- Doctor lists missing inline source paths. MCP rejects likely credentials on
+  note saves. Pattern matching can miss secrets and flag examples.
+- Search uses character positions for Han, kana, Lao, Khmer and Myanmar text.
+  This is substring matching. The next reindex rebuilds older indexes.
+- The combined graph connects cross-vault links to files and keeps selections
+  and search highlights distinct when paths repeat across vaults.
+
 - Web autosave keeps pending edits on failure and checks for intervening changes
   before replacing a note. Clients that omit conditional headers still use
   unconditional PUT. The server watches vaults added through the web API.

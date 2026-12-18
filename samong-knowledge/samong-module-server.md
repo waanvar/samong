@@ -1,5 +1,11 @@
 # HTTP API, WebSocket และตัวเสิร์ฟเว็บ — server module
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+REST ส่งคำเตือนและ missing_paths พร้อมเชื่อมกราฟข้าม vault ไปที่ไฟล์
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API
@@ -41,7 +47,7 @@ REST PUT ไม่มีbase_hashแบบMCP; search/readอาจสร้า�
 
 ## ไฟล์ที่อ่าน
 
-- src/server.rs — บรรทัด 1–1220
+- src/server.rs — บรรทัด 1–1259
 
 ## ความเชื่อมโยง
 
@@ -64,9 +70,9 @@ REST PUT ไม่มีbase_hashแบบMCP; search/readอาจสร้า�
   "sources": [
     {
       "path": "src/server.rs",
-      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
+      "hash": "a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761",
       "start_line": 1,
-      "end_line": 1220
+      "end_line": 1259
     }
   ]
 }

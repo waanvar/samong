@@ -1,5 +1,11 @@
 # ปฏิบัติการร่วมของ CLI เว็บ และ AI — ops module
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+เพิ่มข้อมูลสถานะและหลักฐานหลังจัดอันดับ
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 ถือ registry ระหว่างตรวจเงื่อนไขและเขียนโน้ต
@@ -30,7 +36,7 @@ Inline tests ตรวจ failedwriteไม่ทำลายของเดิ�
 
 ## ไฟล์ที่อ่าน
 
-- src/ops.rs — บรรทัด 1–703
+- src/ops.rs — บรรทัด 1–704
 
 ## ความเชื่อมโยง
 
@@ -53,9 +59,9 @@ Inline tests ตรวจ failedwriteไม่ทำลายของเดิ�
   "sources": [
     {
       "path": "src/ops.rs",
-      "hash": "d402e4937b24d825940c130affa143b05c29245b7166deaa37ccf05a83749cae",
+      "hash": "dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c",
       "start_line": 1,
-      "end_line": 703
+      "end_line": 704
     }
   ]
 }

@@ -1,5 +1,11 @@
 # แผนที่ความรู้และการเลือกโน้ต — GraphCanvas
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+ใช้ node ID แยกการเลือก ไฮไลต์ และจัดกล้องในกราฟรวม
+
+## บันทึกก่อน P3
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## Input และ layout
@@ -37,6 +43,7 @@ Canvasมีroleimgและaria-label ทางเปิดโน้ตด้�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -45,7 +52,7 @@ Canvasมีroleimgและaria-label ทางเปิดโน้ตด้�
   "sources": [
     {
       "path": "web/src/components/GraphCanvas.tsx",
-      "hash": "693014201bec845f34105b28be31852dfa0385e1600981e3acd504ae276100aa",
+      "hash": "6c40e6c7876a61e9b04feab004f85ac4b9030f803b9edc5308b36d25f7e4bf87",
       "start_line": 1,
       "end_line": 688
     }

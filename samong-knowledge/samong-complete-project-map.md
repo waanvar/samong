@@ -1,5 +1,11 @@
 # Samong: แผนที่โครงการครบตามขอบเขต MCP
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+เพิ่มโมดูล guidance • ตรวจหลักฐานในผลค้นโดยสำรวจหนึ่งรอบและอ่านไฟล์ต้นทางที่อ้างถึง • MCP เตือนสถานะและหลักฐานในผลค้น พร้อมปฏิเสธการบันทึก credential ที่ตรวจพบ • REST ส่งคำเตือนและ missing_paths พร้อมเชื่อมกราฟข้าม vault ไปที่ไฟล์ • CLI แสดงสถานะโน้ตและไฟล์ที่หาไม่พบ กราฟคงโฟลเดอร์ต้นทาง • ใช้ชื่อ vault ร่วมกับ path ในกราฟรวม • เพิ่มชนิดข้อมูลสถานะ แหล่งข้อมูลและไฟล์ที่หาย • เพิ่มบันทึกตรวจสอบ P3
+
+## บันทึกก่อน P3
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 read_note ตาม section ไม่ส่ง base_hash • รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API • เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault • ส่งเงื่อนไขการเขียนด้วย HTTP headers • รวมสามสาขาใน codex/storage-handoff แล้ว ยังไม่ release หรือย้ายข้อมูลจริง
@@ -108,15 +114,15 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
 
 ## ไฟล์ที่อ่าน
 
-- src/lib.rs — บรรทัด 1–33
-- src/exploration.rs — บรรทัด 1–581
-- src/mcp.rs — บรรทัด 1–852
-- src/server.rs — บรรทัด 1–1220
-- src/cli.rs — บรรทัด 1–1606
+- src/lib.rs — บรรทัด 1–34
+- src/exploration.rs — บรรทัด 1–656
+- src/mcp.rs — บรรทัด 1–856
+- src/server.rs — บรรทัด 1–1259
+- src/cli.rs — บรรทัด 1–1613
 - web/src/App.tsx — บรรทัด 1–526
-- web/src/api.ts — บรรทัด 1–192
+- web/src/api.ts — บรรทัด 1–195
 - Cargo.toml — บรรทัด 1–133
-- notes/START.md — บรรทัด 1–68
+- notes/START.md — บรรทัด 1–69
 
 ## ความเชื่อมโยง
 
@@ -136,45 +142,45 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
   "sources": [
     {
       "path": "src/lib.rs",
-      "hash": "bca365efcc552367591ac03598369b9290b420aa8e8dc9f3b6ab1adbe99138e5",
+      "hash": "a7a5c7572e45ad0694912cf440cc41c1a0d9b426d60c30412ed71278c6c78e16",
       "start_line": 1,
-      "end_line": 33
+      "end_line": 34
     },
     {
       "path": "src/exploration.rs",
-      "hash": "e07ac2a172c9aa6bf356f3a7f644d02a531965e370331ea043486b861d38bd97",
+      "hash": "cb31ecf56dae2d419091d42e73d94067b2a516f38e8e25da8eb674e299acf851",
       "start_line": 1,
-      "end_line": 581
+      "end_line": 656
     },
     {
       "path": "src/mcp.rs",
-      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
+      "hash": "bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea",
       "start_line": 1,
-      "end_line": 852
+      "end_line": 856
     },
     {
       "path": "src/server.rs",
-      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
+      "hash": "a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761",
       "start_line": 1,
-      "end_line": 1220
+      "end_line": 1259
     },
     {
       "path": "src/cli.rs",
-      "hash": "3d8ebea7cc54306b342eb27c98b638cc442898b4903f36d9c453e6bd788a761f",
+      "hash": "bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d",
       "start_line": 1,
-      "end_line": 1606
+      "end_line": 1613
     },
     {
       "path": "web/src/App.tsx",
-      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
+      "hash": "acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8",
       "start_line": 1,
       "end_line": 526
     },
     {
       "path": "web/src/api.ts",
-      "hash": "f994afee95ea5c0ab700f29438538db0d79b749a20f731302cc11313d8c50107",
+      "hash": "0fb94d37c88a7a913ffdfaa49fedf70076efc69d0b3fbe9716425e14f9563d71",
       "start_line": 1,
-      "end_line": 192
+      "end_line": 195
     },
     {
       "path": "Cargo.toml",
@@ -184,9 +190,9 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
     },
     {
       "path": "notes/START.md",
-      "hash": "a238570726b872c821773a72fef094aa7896b0799f85c6142c4e674847290ec7",
+      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
       "start_line": 1,
-      "end_line": 68
+      "end_line": 69
     }
   ]
 }

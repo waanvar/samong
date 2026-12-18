@@ -125,6 +125,9 @@ fn vault_list_and_remove_manage_the_registry() {
 #[test]
 fn graph_all_vaults_qualifies_every_node() {
     let v = setup();
+    fs::create_dir(v.work.join("nested")).unwrap();
+    fs::write(v.work.join("nested/Source.md"), "[[Local]]").unwrap();
+    samong(&v.config, &v.work).arg("reindex").assert().success();
 
     samong(&v.config, &v.work)
         .args(["graph", "--all-vaults"])
@@ -132,7 +135,8 @@ fn graph_all_vaults_qualifies_every_node() {
         .success()
         .stdout(
             predicate::str::contains("work/Source -> ideas/Target")
-                .and(predicate::str::contains("work/Source -> work/Local")),
+                .and(predicate::str::contains("work/Source -> work/Local"))
+                .and(predicate::str::contains("work/nested/Source -> work/Local")),
         );
 }
 

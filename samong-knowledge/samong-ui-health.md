@@ -1,5 +1,11 @@
 # เมนูสภาพ vault — VaultHealth
 
+## 18 ธ.ค. 2026 · [[samong-p3-verification]]
+
+แสดงรายการ path ที่หาไม่พบ
+
+## บันทึกก่อน P3
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## Requestและหน้าจอ
@@ -14,7 +20,7 @@
 
 ## ไฟล์ที่อ่าน
 
-- web/src/components/VaultHealth.tsx — บรรทัด 1–225
+- web/src/components/VaultHealth.tsx — บรรทัด 1–232
 
 ## ความเชื่อมโยง
 
@@ -27,6 +33,7 @@
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -35,9 +42,9 @@
   "sources": [
     {
       "path": "web/src/components/VaultHealth.tsx",
-      "hash": "aa99e70466158d24d7acb104607476764f2fd9fda443221fc9521475b9c115e5",
+      "hash": "1eee271cf42489e5e2b6fe894ca38473d4daa4edfbc7cde06e9064054380a6fb",
       "start_line": 1,
-      "end_line": 225
+      "end_line": 232
     }
   ]
 }

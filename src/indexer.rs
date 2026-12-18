@@ -16,7 +16,8 @@ use crate::vault::{self, Note};
 /// 3 = notes keyed by vault-relative path instead of title,
 /// 4 = words are also split at case and letter/digit boundaries, so `LHVendor`
 ///     is findable as `vendor`.
-pub const INDEX_VERSION: u64 = 4;
+/// 5 = character positions for unspaced scripts and retained combining marks.
+pub const INDEX_VERSION: u64 = 5;
 
 pub struct ReindexReport {
     pub indexed: usize,
