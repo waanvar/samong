@@ -8,6 +8,12 @@ lineage rather than pretending this is the first shape the project took.
 
 ## Unreleased
 
+- Web autosave keeps pending edits on failure and checks for intervening changes
+  before replacing a note. Clients that omit conditional headers still use
+  unconditional PUT. The server watches vaults added through the web API.
+- Reindex checks content even when timestamps are preserved and rebuilds after
+  an interrupted graph or search update. This requires reading unchanged files.
+
 - MCP read_note accepts a section heading. Only full reads of editable notes include the base hash required to replace a note.
 
 - Vaults can add Thai terms in [search] words. Search also indexes parts of mixed-case identifiers and numbers. The next reindex rebuilds existing indexes once.

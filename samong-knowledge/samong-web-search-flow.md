@@ -1,5 +1,11 @@
 # วงจรค้นโน้ตจากช่องค้นหาและ AI — searchflow
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+ส่งเงื่อนไขการเขียนด้วย HTTP headers • รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API • read_note ตาม section ไม่ส่ง base_hash
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - คำแนะนำตอน initialize ให้ค้นโน้ตแล้วเปิด source เพื่อตรวจคำตอบ อ้างบรรทัดสำหรับคำถามเทคนิค และแยกผลที่ทดสอบจริงออกจากข้อสันนิษฐาน
@@ -46,9 +52,9 @@ MCP แปลง `<b>` ใน snippet เป็น `**` และระบุ va
   "sources": [
     {
       "path": "web/src/api.ts",
-      "hash": "3d6e290b82d46f270c32581cca0e092c333c1b7d3e0c0881162797552ac5e398",
+      "hash": "f994afee95ea5c0ab700f29438538db0d79b749a20f731302cc11313d8c50107",
       "start_line": 1,
-      "end_line": 189
+      "end_line": 192
     },
     {
       "path": "web/src/components/SearchPanel.tsx",
@@ -58,15 +64,15 @@ MCP แปลง `<b>` ใน snippet เป็น `**` และระบุ va
     },
     {
       "path": "src/server.rs",
-      "hash": "277a276f4c2b2b09ba41ffa43ad75eb754f1bf59c959f216929f2b0693a2cca0",
-      "start_line": 620,
-      "end_line": 714
+      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
+      "start_line": 695,
+      "end_line": 790
     },
     {
       "path": "src/mcp.rs",
-      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
-      "start_line": 535,
-      "end_line": 649
+      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
+      "start_line": 609,
+      "end_line": 725
     }
   ]
 }

@@ -1,5 +1,11 @@
 # สิ่งที่ยังไม่ทราบและพฤติกรรมที่ต้องยืนยัน
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault • รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API • ถือ registry ระหว่างตรวจเงื่อนไขและเขียนโน้ต • ตรวจ hash แม้ mtime เท่าเดิม และสร้างดัชนีใหม่เมื่อรอบก่อนค้าง • ใช้คำเพิ่มราย vault และแยกส่วนชื่อผสมตัวเลข
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - CLI มี migrate และ --dry-run ส่วน pack ใช้ manifest ตาม layout และคัดเฉพาะโน้ตตาม scope โดยปกติจะข้าม reference ส่วน edit ตรวจสิทธิ์ก่อนเปิด editor
@@ -38,18 +44,18 @@
 
 ## ไฟล์ที่อ่าน
 
-- web/src/App.tsx — บรรทัด 1–495
+- web/src/App.tsx — บรรทัด 1–526
 - web/src/components/GraphCanvas.tsx — บรรทัด 1–688
 - web/src/components/NoteTree.tsx — บรรทัด 1–187
 - web/src/components/DetailPanel.tsx — บรรทัด 1–157
 - web/src/components/VaultHealth.tsx — บรรทัด 1–225
 - web/src/markdown.ts — บรรทัด 1–32
-- src/server.rs — บรรทัด 1–1149
+- src/server.rs — บรรทัด 1–1220
 - src/cli.rs — บรรทัด 1–1606
-- src/ops.rs — บรรทัด 1–646
-- src/indexer.rs — บรรทัด 1–339
+- src/ops.rs — บรรทัด 1–703
+- src/indexer.rs — บรรทัด 1–418
 - src/update.rs — บรรทัด 1–262
-- src/thai.rs — บรรทัด 1–212
+- src/thai.rs — บรรทัด 1–493
 - src/semantic.rs — บรรทัด 1–523
 - src/vectors.rs — บรรทัด 1–447
 - src/exploration.rs — บรรทัด 1–581
@@ -76,9 +82,9 @@
   "sources": [
     {
       "path": "web/src/App.tsx",
-      "hash": "69a57807a131f10e1a8ad6d0f7a54603e8c566d2b5446adadaab80351c40fc53",
+      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
       "start_line": 1,
-      "end_line": 495
+      "end_line": 526
     },
     {
       "path": "web/src/components/GraphCanvas.tsx",
@@ -112,9 +118,9 @@
     },
     {
       "path": "src/server.rs",
-      "hash": "277a276f4c2b2b09ba41ffa43ad75eb754f1bf59c959f216929f2b0693a2cca0",
+      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
       "start_line": 1,
-      "end_line": 1149
+      "end_line": 1220
     },
     {
       "path": "src/cli.rs",
@@ -124,15 +130,15 @@
     },
     {
       "path": "src/ops.rs",
-      "hash": "ddbb7ad2f38dac22b1783dc759de578f177a390e4ee352c789c79d272c4e2fc5",
+      "hash": "d402e4937b24d825940c130affa143b05c29245b7166deaa37ccf05a83749cae",
       "start_line": 1,
-      "end_line": 646
+      "end_line": 703
     },
     {
       "path": "src/indexer.rs",
-      "hash": "8d65791838118dc2b1579f65f17c2e8c42628819291233816dfc15eb02a54410",
+      "hash": "459193b6e8d005169a060466a7d3f9e146023e541dc6c4b018c997e8bece8932",
       "start_line": 1,
-      "end_line": 339
+      "end_line": 418
     },
     {
       "path": "src/update.rs",
@@ -142,9 +148,9 @@
     },
     {
       "path": "src/thai.rs",
-      "hash": "748107ec0f360f5e7656b6ea5a303bcd2014dfe94ac490f23e152a11ba55329b",
+      "hash": "7119e6451b19223809ce360cf7b7b1decdcf32735f5764873fd85268919ecde6",
       "start_line": 1,
-      "end_line": 212
+      "end_line": 493
     },
     {
       "path": "src/semantic.rs",

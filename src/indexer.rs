@@ -88,20 +88,24 @@ pub(crate) fn content_hash(content: &str) -> String {
 fn load_update(note: &Note, mtime: u64) -> Result<(NoteUpdate, String)> {
     let content = fs::read_to_string(&note.path)
         .with_context(|| format!("reading note {}", note.path.display()))?;
-    let targets = vault::parse_wikilinks(&content)
+    Ok((
+        derive_update(note, mtime, &content, content_hash(&content)),
+        content,
+    ))
+}
+
+fn derive_update(note: &Note, mtime: u64, content: &str, hash: String) -> NoteUpdate {
+    let targets = vault::parse_wikilinks(content)
         .into_iter()
         .map(|link| link.target)
         .collect();
-    Ok((
-        NoteUpdate {
-            key: note.key.clone(),
-            title: note.title.clone(),
-            targets,
-            mtime,
-            hash: content_hash(&content),
-        },
-        content,
-    ))
+    NoteUpdate {
+        key: note.key.clone(),
+        title: note.title.clone(),
+        targets,
+        mtime,
+        hash,
+    }
 }
 
 fn indexed(update: &NoteUpdate, body: String) -> IndexedNote {
@@ -120,9 +124,8 @@ pub fn reindex(vault: &Path, full: bool) -> Result<ReindexReport> {
 
 /// Same as [`reindex`], for callers that already hold the vault's [`Scope`].
 ///
-/// Incremental mode compares each file's mtime against the value recorded at
-/// last index time; when the mtime moved it compares content hashes before
-/// doing any real work. `full` rebuilds everything from scratch.
+/// Check bytes even when a copy preserved the source mtime. Only changed
+/// documents are sent to Tantivy.
 pub fn reindex_in(scope: &Scope, full: bool) -> Result<ReindexReport> {
     let vault = scope.root();
     let notes = vault::list_notes_in(scope)?;
@@ -137,7 +140,11 @@ pub fn reindex_in(scope: &Scope, full: bool) -> Result<ReindexReport> {
     let dictionary = crate::thai::dictionary_hash(scope.search_words());
     let redictionaried = graph.dictionary_hash()? != Some(dictionary);
     let upgraded = graph.index_version()? != Some(INDEX_VERSION) || redictionaried;
-    let full = full || upgraded;
+    let full = full
+        || upgraded
+        || !crate::storage::index(vault)?
+            .join("tantivy/meta.json")
+            .try_exists()?;
 
     if full {
         let mut updates = Vec::with_capacity(notes.len());
@@ -147,10 +154,13 @@ pub fn reindex_in(scope: &Scope, full: bool) -> Result<ReindexReport> {
             bodies.push(indexed(&update, content));
             updates.push(update);
         }
+        // A failed or interrupted commit must never leave matching graph
+        // hashes that would cause the next scan to skip a stale search index.
+        graph.set_index_version(0)?;
         graph.rebuild(&updates)?;
         search::rebuild(vault, &bodies)?;
-        graph.set_index_version(INDEX_VERSION)?;
         graph.set_dictionary_hash(dictionary)?;
+        graph.set_index_version(INDEX_VERSION)?;
         return Ok(ReindexReport {
             indexed: notes.len(),
             removed: 0,
@@ -168,10 +178,16 @@ pub fn reindex_in(scope: &Scope, full: bool) -> Result<ReindexReport> {
     for note in &notes {
         let known = stored.remove(&note.key);
         let mtime = file_mtime(&note.path)?;
-        if known.as_ref().is_some_and(|state| state.mtime == mtime) {
-            continue; // not even touched
+        let content = fs::read_to_string(&note.path)
+            .with_context(|| format!("reading note {}", note.path.display()))?;
+        let hash = content_hash(&content);
+        if known
+            .as_ref()
+            .is_some_and(|state| state.mtime == mtime && state.hash == hash)
+        {
+            continue;
         }
-        let (update, content) = load_update(note, mtime)?;
+        let update = derive_update(note, mtime, &content, hash);
         if known.is_some_and(|state| state.hash == update.hash) {
             // Touched but identical: record the new mtime so the next run stops
             // re-reading it, and leave the search index alone.
@@ -195,11 +211,16 @@ pub fn reindex_in(scope: &Scope, full: bool) -> Result<ReindexReport> {
         untouched,
         missing_includes: scope.missing_include_roots(),
     };
+    let changed = !bodies.is_empty() || !removals.is_empty();
+    if changed {
+        graph.set_index_version(0)?;
+    }
     if !updates.is_empty() || !removals.is_empty() {
         graph.apply(&updates, &removals)?;
     }
-    if !bodies.is_empty() || !removals.is_empty() {
+    if changed {
         search::apply(vault, &bodies, &removals)?;
+        graph.set_index_version(INDEX_VERSION)?;
     }
     Ok(report)
 }
@@ -207,6 +228,54 @@ pub fn reindex_in(scope: &Scope, full: bool) -> Result<ReindexReport> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_failed_search_commit_is_repaired_even_if_the_graph_already_changed() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        let file = root.join("A.md");
+        fs::write(&file, "before").unwrap();
+        reindex(root, false).unwrap();
+        let meta = crate::storage::index(root)
+            .unwrap()
+            .join("tantivy/meta.json");
+        fs::write(&meta, "broken").unwrap();
+        fs::write(&file, "afterwards [[Link]]").unwrap();
+        assert!(reindex(root, false).is_err());
+        assert!(reindex(root, false).unwrap().full);
+        assert_eq!(search::query(root, "afterwards").unwrap().len(), 1);
+        assert!(search::query(root, "before").unwrap().is_empty());
+        assert_eq!(
+            Graph::open(root).unwrap().backlinks("Link").unwrap(),
+            ["A.md"]
+        );
+        fs::remove_file(meta).unwrap();
+        assert!(reindex(root, false).unwrap().full);
+        assert_eq!(search::query(root, "afterwards").unwrap().len(), 1);
+    }
+
+    #[test]
+    fn same_size_edit_with_restored_mtime_changes_both_indexes() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        let file = root.join("A.md");
+        fs::write(&file, "first [[One]]").unwrap();
+        let old = fs::metadata(&file).unwrap().modified().unwrap();
+        reindex(root, false).unwrap();
+        fs::write(&file, "other [[Two]]").unwrap();
+        fs::File::options()
+            .write(true)
+            .open(&file)
+            .unwrap()
+            .set_modified(old)
+            .unwrap();
+        assert_eq!(reindex(root, false).unwrap().indexed, 1);
+        assert_eq!(search::query(root, "other").unwrap().len(), 1);
+        assert_eq!(
+            Graph::open(root).unwrap().backlinks("Two").unwrap(),
+            ["A.md"]
+        );
+    }
 
     #[test]
     fn incremental_reindex_only_touches_changed_notes() {
@@ -253,7 +322,7 @@ mod tests {
             "the new mtime was noticed and recorded"
         );
 
-        // The refreshed mtime is stored, so the next run has nothing to read.
+        // The refreshed mtime is stored, so the next run has nothing to update.
         let report = reindex(dir.path(), false).unwrap();
         assert_eq!(report.indexed, 0);
         assert_eq!(report.untouched, 0);

@@ -464,9 +464,12 @@ fn tool_read_note(args: &Value) -> Result<String> {
     }
     let whole = fs::read_to_string(&path).with_context(|| format!("reading {}", path.display()))?;
 
-    let wanted = args.get("section").and_then(Value::as_str);
+    let wanted = args
+        .get("section")
+        .map(|value| value.as_str().context("section must be a heading string"))
+        .transpose()?;
     let content = match wanted {
-        None => whole.clone(),
+        None => whole,
         Some(wanted) => match vault::find_section(&whole, wanted) {
             Some(section) => section.text.to_string(),
             // The error carries the headings the note does have, because the
@@ -537,7 +540,11 @@ fn tool_save_note(args: &Value) -> Result<String> {
         .and_then(Value::as_str)
         .context("missing required argument \"content\"")?;
 
-    let root = resolve_vault(&Registry::open()?, vault_name)?;
+    // Keep the registry's exclusive handle through the version check and
+    // publication. Another Samong process using this registry must reopen
+    // and recheck the bytes before it can replace this note.
+    let registry = Registry::open()?;
+    let root = resolve_vault(&registry, vault_name)?;
     let path = ops::resolve_key(&root, key).map_err(|m| anyhow::anyhow!(m))?;
     let scope = crate::scope::Scope::load(&root)?;
     // Without this, saving to a vendored docs path would overwrite a
@@ -587,8 +594,13 @@ fn tool_save_note(args: &Value) -> Result<String> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).with_context(|| format!("creating {}", parent.display()))?;
     }
-    ops::write_note_atomically(&path, content)?;
-    let report = indexer::reindex(&root, false)?;
+    if base_hash.is_some() {
+        ops::write_note_atomically(&path, content)?;
+    } else {
+        ops::create_note_atomically(&path, content)?;
+    }
+    drop(registry);
+    let report = indexer::reindex(&root, false).context("note saved, but reindex failed")?;
     Ok(format!(
         "saved \"{key}\" in vault \"{vault_name}\" ({report})"
     ))

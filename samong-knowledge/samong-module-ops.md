@@ -1,5 +1,11 @@
 # ปฏิบัติการร่วมของ CLI เว็บ และ AI — ops module
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+ถือ registry ระหว่างตรวจเงื่อนไขและเขียนโน้ต
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - resolve_key จำกัดการเข้าถึงใต้ .samong เฉพาะ memory จึงไม่เปิด backup หรือ index เป็นโน้ต
@@ -24,7 +30,7 @@ Inline tests ตรวจ failedwriteไม่ทำลายของเดิ�
 
 ## ไฟล์ที่อ่าน
 
-- src/ops.rs — บรรทัด 1–646
+- src/ops.rs — บรรทัด 1–703
 
 ## ความเชื่อมโยง
 
@@ -47,9 +53,9 @@ Inline tests ตรวจ failedwriteไม่ทำลายของเดิ�
   "sources": [
     {
       "path": "src/ops.rs",
-      "hash": "ddbb7ad2f38dac22b1783dc759de578f177a390e4ee352c789c79d272c4e2fc5",
+      "hash": "d402e4937b24d825940c130affa143b05c29245b7166deaa37ccf05a83749cae",
       "start_line": 1,
-      "end_line": 646
+      "end_line": 703
     }
   ]
 }

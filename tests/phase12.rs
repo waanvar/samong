@@ -64,8 +64,7 @@ fn search_limit_is_a_total_across_vaults_not_per_vault() {
     let config = root.path().join("config");
 
     // Three vaults, 12 matching notes each: 36 possible hits.
-    std::env::set_var("SAMONG_CONFIG_DIR", &config);
-    let registry = samong::registry::Registry::open().unwrap();
+    let registry = samong::registry::Registry::open_in(&config).unwrap();
     for name in ["alpha", "beta", "gamma"] {
         let vault = root.path().join(name);
         fs::create_dir_all(&vault).unwrap();
@@ -131,8 +130,7 @@ fn search_limit_is_clamped_and_survives_junk() {
         .unwrap();
     }
 
-    std::env::set_var("SAMONG_CONFIG_DIR", &config);
-    let registry = samong::registry::Registry::open().unwrap();
+    let registry = samong::registry::Registry::open_in(&config).unwrap();
     let vault_root = registry.add("solo", &vault).unwrap();
     samong::indexer::reindex(&vault_root, false).unwrap();
     drop(registry);

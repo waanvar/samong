@@ -1,5 +1,11 @@
 # ตัดคำไทยและข้อจำกัดภาษาอื่น — thai tokenizer
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+ใช้คำเพิ่มราย vault และแยกส่วนชื่อผสมตัวเลข
+
+## บันทึกก่อน P2
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## ขั้นตอน
@@ -16,7 +22,7 @@ Inline tests ตรวจคำไทยกลางประโยค mixedThai
 
 ## ไฟล์ที่อ่าน
 
-- src/thai.rs — บรรทัด 1–212
+- src/thai.rs — บรรทัด 1–493
 
 ## ความเชื่อมโยง
 
@@ -27,6 +33,7 @@ Inline tests ตรวจคำไทยกลางประโยค mixedThai
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -35,9 +42,9 @@ Inline tests ตรวจคำไทยกลางประโยค mixedThai
   "sources": [
     {
       "path": "src/thai.rs",
-      "hash": "748107ec0f360f5e7656b6ea5a303bcd2014dfe94ac490f23e152a11ba55329b",
+      "hash": "7119e6451b19223809ce360cf7b7b1decdcf32735f5764873fd85268919ecde6",
       "start_line": 1,
-      "end_line": 212
+      "end_line": 493
     }
   ]
 }

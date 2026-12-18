@@ -1,5 +1,11 @@
 # ตารางกราฟและ backlinks — graph module
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+graph เก็บ hash พจนานุกรมต่อ vault
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - Graph::open เตรียม layout ก่อนเปิด graph.redb ใน .samong/index หรือ .brain ของ vault เดิม
@@ -24,7 +30,7 @@ Inline tests ตรวจ replace edges, removal ที่ยังเก็บ 
 
 ## ไฟล์ที่อ่าน
 
-- src/graph.rs — บรรทัด 1–575
+- src/graph.rs — บรรทัด 1–609
 
 ## ความเชื่อมโยง
 
@@ -45,9 +51,9 @@ Inline tests ตรวจ replace edges, removal ที่ยังเก็บ 
   "sources": [
     {
       "path": "src/graph.rs",
-      "hash": "0451fcf05220c52e4f039205f21f3cb8987aef9a51d7850cda7cd693cd7df505",
+      "hash": "c028d47e99e9f87f18334e7c741c522ec942a627d9f73b50661ab3e81cae5e65",
       "start_line": 1,
-      "end_line": 575
+      "end_line": 609
     }
   ]
 }

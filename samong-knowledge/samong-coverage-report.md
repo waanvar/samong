@@ -1,5 +1,11 @@
 # รายงานสำรวจครบและตรวจ checkpoint ข้าม session
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+read_note ตาม section ไม่ส่ง base_hash • รวมสามสาขาใน codex/storage-handoff แล้ว ยังไม่ release หรือย้ายข้อมูลจริง
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 ตรวจสำเนาโครงการด้วย MCP พบ 180 ไฟล์ อ่านได้ 158 ไฟล์ รวม 39881 บรรทัด อีก 22 ไฟล์อยู่นอกขอบเขตการอ่านข้อความ โดย pkg.txt ถูกตัดออกตาม .gitignore ดู [[samong-module-storage]] และ [[samong-coverage-files-2]] สำหรับงานย้ายข้อมูล
@@ -99,9 +105,9 @@ Vault root; UTF-8 text up to 1 MiB. Gitignore and .samongignore apply. Dependenc
     },
     {
       "path": "src/mcp.rs",
-      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
+      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
       "start_line": 1,
-      "end_line": 784
+      "end_line": 852
     },
     {
       "path": "tests/project_exploration.rs",
@@ -111,9 +117,9 @@ Vault root; UTF-8 text up to 1 MiB. Gitignore and .samongignore apply. Dependenc
     },
     {
       "path": "notes/START.md",
-      "hash": "c4236c2b673b6f19f87e1983c57675f3c9ea40efb6ac307cb78c1d318317d48b",
+      "hash": "a238570726b872c821773a72fef094aa7896b0799f85c6142c4e674847290ec7",
       "start_line": 1,
-      "end_line": 67
+      "end_line": 68
     }
   ]
 }

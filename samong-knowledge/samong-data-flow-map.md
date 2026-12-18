@@ -1,5 +1,11 @@
 # เมนู โมดูล และเส้นทางอ่านเขียนข้อมูล
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault • ส่งเงื่อนไขการเขียนด้วย HTTP headers • รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API • read_note ตาม section ไม่ส่ง base_hash • ถือ registry ระหว่างตรวจเงื่อนไขและเขียนโน้ต • graph เก็บ hash พจนานุกรมต่อ vault • ตรวจ hash แม้ mtime เท่าเดิม และสร้างดัชนีใหม่เมื่อรอบก่อนค้าง • รอ merge และลองเปิดไฟล์ดัชนีเพื่อเขียนซ้ำแบบจำกัดเมื่อ Windows คืน error 5 • Registry::open_in ระบุที่เก็บแยกได้ • อ่าน [search] words และตรวจชื่อโฟลเดอร์อ้างอิงแบบไม่แยกตัวพิมพ์ ASCII บน Windows และ macOS
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - คำแนะนำตอน initialize ให้ค้นโน้ตแล้วเปิด source เพื่อตรวจคำตอบ อ้างบรรทัดสำหรับคำถามเทคนิค และแยกผลที่ทดสอบจริงออกจากข้อสันนิษฐาน
@@ -61,17 +67,17 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
 
 ## ไฟล์ที่อ่าน
 
-- web/src/App.tsx — บรรทัด 1–495
-- web/src/api.ts — บรรทัด 1–189
+- web/src/App.tsx — บรรทัด 1–526
+- web/src/api.ts — บรรทัด 1–192
 - web/src/components/SearchPanel.tsx — บรรทัด 1–183
-- src/server.rs — บรรทัด 1–1149
-- src/mcp.rs — บรรทัด 1–784
-- src/ops.rs — บรรทัด 1–646
-- src/graph.rs — บรรทัด 1–575
-- src/indexer.rs — บรรทัด 1–339
-- src/search.rs — บรรทัด 1–962
-- src/registry.rs — บรรทัด 1–177
-- src/scope.rs — บรรทัด 1–1113
+- src/server.rs — บรรทัด 1–1220
+- src/mcp.rs — บรรทัด 1–852
+- src/ops.rs — บรรทัด 1–703
+- src/graph.rs — บรรทัด 1–609
+- src/indexer.rs — บรรทัด 1–418
+- src/search.rs — บรรทัด 1–1038
+- src/registry.rs — บรรทัด 1–178
+- src/scope.rs — บรรทัด 1–1143
 - src/exploration.rs — บรรทัด 1–581
 
 ## ความเชื่อมโยง
@@ -99,15 +105,15 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
   "sources": [
     {
       "path": "web/src/App.tsx",
-      "hash": "69a57807a131f10e1a8ad6d0f7a54603e8c566d2b5446adadaab80351c40fc53",
+      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
       "start_line": 1,
-      "end_line": 495
+      "end_line": 526
     },
     {
       "path": "web/src/api.ts",
-      "hash": "3d6e290b82d46f270c32581cca0e092c333c1b7d3e0c0881162797552ac5e398",
+      "hash": "f994afee95ea5c0ab700f29438538db0d79b749a20f731302cc11313d8c50107",
       "start_line": 1,
-      "end_line": 189
+      "end_line": 192
     },
     {
       "path": "web/src/components/SearchPanel.tsx",
@@ -117,51 +123,51 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
     },
     {
       "path": "src/server.rs",
-      "hash": "277a276f4c2b2b09ba41ffa43ad75eb754f1bf59c959f216929f2b0693a2cca0",
+      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
       "start_line": 1,
-      "end_line": 1149
+      "end_line": 1220
     },
     {
       "path": "src/mcp.rs",
-      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
+      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
       "start_line": 1,
-      "end_line": 784
+      "end_line": 852
     },
     {
       "path": "src/ops.rs",
-      "hash": "ddbb7ad2f38dac22b1783dc759de578f177a390e4ee352c789c79d272c4e2fc5",
+      "hash": "d402e4937b24d825940c130affa143b05c29245b7166deaa37ccf05a83749cae",
       "start_line": 1,
-      "end_line": 646
+      "end_line": 703
     },
     {
       "path": "src/graph.rs",
-      "hash": "0451fcf05220c52e4f039205f21f3cb8987aef9a51d7850cda7cd693cd7df505",
+      "hash": "c028d47e99e9f87f18334e7c741c522ec942a627d9f73b50661ab3e81cae5e65",
       "start_line": 1,
-      "end_line": 575
+      "end_line": 609
     },
     {
       "path": "src/indexer.rs",
-      "hash": "8d65791838118dc2b1579f65f17c2e8c42628819291233816dfc15eb02a54410",
+      "hash": "459193b6e8d005169a060466a7d3f9e146023e541dc6c4b018c997e8bece8932",
       "start_line": 1,
-      "end_line": 339
+      "end_line": 418
     },
     {
       "path": "src/search.rs",
-      "hash": "2f9dd0b2d0e84539f26af792cd06bc1524f4c49c0268e2e424d936cbb9563da3",
+      "hash": "d599fd42d26d66d9e824f9f51edadec726a7358c45ec0db7b1ba1860b67b03a5",
       "start_line": 1,
-      "end_line": 962
+      "end_line": 1038
     },
     {
       "path": "src/registry.rs",
-      "hash": "e280bb51dcde7ee2df4decd097e34d9909f0666297b8d32b3cdd2d06815a8612",
+      "hash": "9e22cac5101df1107ab1d7d3b34fb3aa896f23e256e738f931ace6ee50564721",
       "start_line": 1,
-      "end_line": 177
+      "end_line": 178
     },
     {
       "path": "src/scope.rs",
-      "hash": "44e4646c497d7394a50be94cae21729bd143a44ea048427ea24b6be34789ea47",
+      "hash": "8def69b4420a19121c7440cc670f43259a6f6a0d9862374bb2cac73a81d1e4f4",
       "start_line": 1,
-      "end_line": 1113
+      "end_line": 1143
     },
     {
       "path": "src/exploration.rs",

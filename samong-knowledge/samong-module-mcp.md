@@ -1,5 +1,11 @@
 # เครื่องมือ AI ผ่าน stdio — MCP module
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+read_note ตาม section ไม่ส่ง base_hash
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - คำแนะนำตอน initialize ให้ค้นโน้ตแล้วเปิด source เพื่อตรวจคำตอบ อ้างบรรทัดสำหรับคำถามเทคนิค และแยกผลที่ทดสอบจริงออกจากข้อสันนิษฐาน
@@ -26,7 +32,7 @@ search_notes default8 limitclamp1–100 ค้นvaultเดียวหรื�
 
 ## ไฟล์ที่อ่าน
 
-- src/mcp.rs — บรรทัด 1–784
+- src/mcp.rs — บรรทัด 1–852
 
 ## ความเชื่อมโยง
 
@@ -48,9 +54,9 @@ search_notes default8 limitclamp1–100 ค้นvaultเดียวหรื�
   "sources": [
     {
       "path": "src/mcp.rs",
-      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
+      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
       "start_line": 1,
-      "end_line": 784
+      "end_line": 852
     }
   ]
 }

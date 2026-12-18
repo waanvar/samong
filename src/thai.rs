@@ -12,7 +12,7 @@
 //! The bundled dictionary knows Thai, not your employer. A team's own words —
 //! `LHVendor`, `สมองกล`, the project codename nobody spells out — are exactly
 //! the ones people search for, and exactly the ones a general dictionary has
-//! never heard of. `[search] words` in `samong.toml` adds them, and travels with
+//! never heard of. `[search] words` in the vault manifest adds them, and travels with
 //! the vault because `samong pack` copies that file.
 
 use std::collections::HashMap;

@@ -40,7 +40,7 @@ call ไม่ต้องมีบัญชี และไม่สร้า�
   `AGENTS.md`: loud error ดีกว่า quiet fallback) ต้องมีเทสต์ที่ล้มถ้ารับ secret ได้
 - ขนาด: เล็ก–กลาง
 
-## 4. merge `claude/user-dictionary` — แก้เคส 5
+## 4. พจนานุกรมของ vault — รวมใน branch งานแล้ว 18 ธ.ค. 2026
 
 ดู [[unmerged-branches]]
 

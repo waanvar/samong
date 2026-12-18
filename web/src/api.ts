@@ -30,6 +30,7 @@ export interface NoteSource {
 }
 
 export interface NoteContent extends NoteInfo {
+  base_hash: string;
   content: string;
   source: NoteSource | null;
 }
@@ -155,11 +156,13 @@ export const api = {
     vault: string,
     key: string,
     content: string,
-  ): Promise<{ saved: boolean; indexed: boolean }> =>
+    hash?: string,
+  ): Promise<{ saved: boolean; indexed: boolean; base_hash: string }> =>
     fetch(`/api/notes/${enc(vault)}/${path(key)}`, {
       method: "PUT",
+      headers: hash ? { "If-Match": `"${hash}"` } : { "If-None-Match": "*" },
       body: content,
-    }).then(json<{ saved: boolean; indexed: boolean }>),
+    }).then(json<{ saved: boolean; indexed: boolean; base_hash: string }>),
 
   remove: (vault: string, key: string): Promise<{ dangling_backlinks: string[] }> =>
     fetch(`/api/notes/${enc(vault)}/${path(key)}`, { method: "DELETE" }).then(

@@ -242,7 +242,6 @@ fn thai_question_query(index: &Index, fields: [Field; 2], text: &str) -> Option<
         }
     }
     Some(Box::new(BooleanQuery::new(clauses)))
-
 }
 
 /// A note as handed to the index: identity, display name, and content.
@@ -322,7 +321,35 @@ fn open_or_create(vault: &Path) -> Result<Index> {
 /// (by key), in a single commit. The path field is raw-indexed, so
 /// `delete_term` on it removes exactly one note's previous document.
 pub fn apply(vault: &Path, upserts: &[IndexedNote], removals: &[String]) -> Result<()> {
+    #[cfg(windows)]
+    return retry_segment_write(|| apply_once(vault, upserts, removals));
+    #[cfg(not(windows))]
+    apply_once(vault, upserts, removals)
+}
+
+// Windows sometimes refuses creation of a fresh .fieldnorm file during commit.
+// Drop the failed writer and reopen the index before replaying the same keyed
+// deletes/upserts. Never retry a note write or hide a persistent failure.
+#[cfg(any(windows, test))]
+fn retry_segment_write(mut attempt: impl FnMut() -> Result<()>) -> Result<()> {
+    use tantivy::directory::error::OpenWriteError;
+    for delay in [25, 75] {
+        let Err(error) = attempt() else { return Ok(()) };
+        if !matches!(error.downcast_ref::<tantivy::TantivyError>(),
+            Some(tantivy::TantivyError::OpenWriteError(OpenWriteError::IoError { io_error, .. }))
+            if io_error.raw_os_error() == Some(5))
+        {
+            return Err(error);
+        }
+        eprintln!("retrying index segment write: {error:#}");
+        std::thread::sleep(std::time::Duration::from_millis(delay));
+    }
+    attempt()
+}
+
+fn apply_once(vault: &Path, upserts: &[IndexedNote], removals: &[String]) -> Result<()> {
     let index = open_or_create(vault)?;
+
     let schema = index.schema();
     let path_field = schema.get_field("path")?;
     let title_field = schema.get_field("title")?;
@@ -344,6 +371,11 @@ pub fn apply(vault: &Path, upserts: &[IndexedNote], removals: &[String]) -> Resu
         ))?;
     }
     writer.commit().context("committing index")?;
+    // Windows can deny a subsequent rebuild while background merge workers
+    // still hold segment files. Finish them before releasing the vault lock.
+    writer
+        .wait_merging_threads()
+        .context("finishing index merges")?;
     Ok(())
 }
 
@@ -572,6 +604,42 @@ mod tests {
     use super::*;
 
     /// A note whose key is `<title>.md` at the vault root.
+    #[test]
+    fn retry_only_denied_segment_writes_and_surface_persistent_errors() {
+        let failure = || {
+            let error = tantivy::directory::error::OpenWriteError::IoError {
+                io_error: std::sync::Arc::new(std::io::Error::from_raw_os_error(5)),
+                filepath: "test.fieldnorm".into(),
+            };
+            Err(tantivy::TantivyError::OpenWriteError(error)).context("committing index")
+        };
+        let mut calls = 0;
+        retry_segment_write(|| {
+            calls += 1;
+            if calls == 1 {
+                failure()
+            } else {
+                Ok(())
+            }
+        })
+        .unwrap();
+        assert_eq!(calls, 2);
+        calls = 0;
+        assert!(retry_segment_write(|| {
+            calls += 1;
+            failure()
+        })
+        .is_err());
+        assert_eq!(calls, 3);
+        calls = 0;
+        assert!(retry_segment_write(|| {
+            calls += 1;
+            anyhow::bail!("invalid schema")
+        })
+        .is_err());
+        assert_eq!(calls, 1);
+    }
+
     fn note(title: &str, body: &str) -> IndexedNote {
         IndexedNote {
             key: format!("{title}.md"),

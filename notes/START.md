@@ -28,9 +28,10 @@ Samong: knowledge base แบบ local-first สำหรับโน้ต Mark
 - [[samong-module-storage]] — งานย้ายเครื่อง 17 ธ.ค. 2026 ตรวจ layout ใหม่ใน vault จำลองเท่านั้น ยังไม่ได้ย้ายข้อมูลจริงหรือปล่อยรุ่น
 
 - [[open-prs]] — PR ชุด 5 พ.ย. ที่ merge แล้ว และสิ่งที่เจอระหว่างทาง (บันทึกการปล่อย v0.7.0 และงานค้างหลังปล่อย)
-- [[unmerged-branches]] — branch ที่มีงานแต่ยังไม่มี PR
+- [[samong-p2-verification]] — ผลตรวจการบันทึก การสร้างดัชนีและงานสาม branch วันที่ 18 ธ.ค. 2026
+- [[unmerged-branches]] — รวมทั้งสาม branch ใน codex/storage-handoff แล้ว
 - [[next-features]] — ฟีเจอร์ที่เสนอแล้วยังไม่ได้ทำ พร้อมเหตุผล
-- [[flaky-phase12]] — เทสต์ที่ล้มเป็นบางครั้ง
+- [[flaky-phase12]] — แยก registry แล้วและติดตามผล
 
 ## การตัดสินใจ (decisions)
 

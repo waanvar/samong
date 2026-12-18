@@ -1,5 +1,11 @@
 # ตัวตนโน้ตและ wikilink — vault module
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+ตรวจองค์ประกอบของ path และใช้ไฟล์ชั่วคราวก่อนแทนที่ปลายทาง
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - BRAIN_DIR เป็นชื่อดัชนีเดิม การเลือกที่เก็บปัจจุบันอยู่ใน storage::index
@@ -22,7 +28,7 @@ Inline tests ครอบคลุมชื่อซ้ำ, slash ข้าม O
 
 ## ไฟล์ที่อ่าน
 
-- src/vault.rs — บรรทัด 1–394
+- src/vault.rs — บรรทัด 1–592
 
 ## ความเชื่อมโยง
 
@@ -43,9 +49,9 @@ Inline tests ครอบคลุมชื่อซ้ำ, slash ข้าม O
   "sources": [
     {
       "path": "src/vault.rs",
-      "hash": "931f327dcbf815debbf8bfda7fdade2510785a581a2115150e36c128af19b6ee",
+      "hash": "779c183c259556d4cee8cf96f8346f484d0cc6d34ca88f1c66831ce167b329b1",
       "start_line": 1,
-      "end_line": 394
+      "end_line": 592
     }
   ]
 }

@@ -1,5 +1,11 @@
 # การสำรวจโครงการและอ่านต่อข้าม session — project exploration
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+read_note ตาม section ไม่ส่ง base_hash
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - survey_project คืน knowledge_directory ตาม layout รองรับ UTF-8 และ TIS-620/Windows-874 ในไฟล์ข้อความบางนามสกุลที่ไม่เกิน 1 MiB ใช้ hash ของไบต์ต้นฉบับ ข้าม .samong และโฟลเดอร์พักระหว่างย้าย
@@ -67,15 +73,15 @@ session A เห็น next_line 101 หลังบันทึกช่วง 
     },
     {
       "path": "src/mcp.rs",
-      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
-      "start_line": 345,
-      "end_line": 454
+      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
+      "start_line": 354,
+      "end_line": 470
     },
     {
       "path": "src/mcp.rs",
-      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
-      "start_line": 535,
-      "end_line": 649
+      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
+      "start_line": 609,
+      "end_line": 725
     }
   ]
 }

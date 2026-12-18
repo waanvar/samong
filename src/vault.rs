@@ -255,7 +255,9 @@ pub fn rewrite_wikilinks(content: &str, old: &str, new: &str) -> (String, usize)
 
 /// Create a new, empty note. Fails if a note with this title already exists.
 pub fn create_note(vault: &Path, title: &str) -> Result<PathBuf> {
-    let path = note_path(vault, title);
+    let key = format!("{title}.md");
+    let path = crate::ops::resolve_key(vault, &key).map_err(anyhow::Error::msg)?;
+    crate::ops::reject_reference_write(&crate::scope::Scope::load(vault)?, &key, "create")?;
     if path.exists() {
         bail!("note \"{title}\" already exists at {}", path.display());
     }
@@ -263,7 +265,7 @@ pub fn create_note(vault: &Path, title: &str) -> Result<PathBuf> {
         fs::create_dir_all(parent)
             .with_context(|| format!("creating parent dir for {}", path.display()))?;
     }
-    fs::write(&path, format!("# {title}\n\n"))
+    crate::ops::create_note_atomically(&path, &format!("# {title}\n\n"))
         .with_context(|| format!("writing new note {}", path.display()))?;
     Ok(path)
 }

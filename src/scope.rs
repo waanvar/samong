@@ -83,7 +83,7 @@ pub struct SearchConfig {
     /// names, project codenames, abbreviations, the Thai compound your team
     /// writes as one word.
     ///
-    /// Kept in `samong.toml` rather than a file of its own so it travels with
+    /// Kept in the vault manifest so it travels with
     /// the vault — `samong pack` copies the config, so a published vault arrives
     /// knowing its own vocabulary.
     ///
@@ -336,9 +336,14 @@ impl Scope {
     /// would be erased by the next install) and do not travel with the repo.
     pub fn is_reference(&self, key: &str) -> bool {
         self.include_roots.iter().any(|root| {
-            key == root.prefix
-                || (key.starts_with(&root.prefix)
-                    && key.as_bytes().get(root.prefix.len()) == Some(&b'/'))
+            let len = root.prefix.len();
+            key.get(..len).is_some_and(|part| {
+                if cfg!(windows) || cfg!(target_os = "macos") {
+                    part.eq_ignore_ascii_case(&root.prefix)
+                } else {
+                    part == root.prefix
+                }
+            }) && (key.len() == len || key.as_bytes().get(len) == Some(&b'/'))
         })
     }
 

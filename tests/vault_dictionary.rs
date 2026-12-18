@@ -75,9 +75,15 @@ fn check_dictionary(migrate: bool) {
 
     // Index once with no vault words.
     let manifest = if migrate {
-        assert!(samong(&vault, &config).arg("migrate").status().unwrap().success());
+        assert!(samong(&vault, &config)
+            .arg("migrate")
+            .status()
+            .unwrap()
+            .success());
         ".samong/config.toml"
-    } else { "samong.toml" };
+    } else {
+        "samong.toml"
+    };
     search(&vault, &config, "ระบบ");
 
     // Now declare the compound. The index on disk was built by the old

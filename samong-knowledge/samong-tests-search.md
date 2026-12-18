@@ -1,5 +1,11 @@
 # เทสต์การค้น ภาษาไทย อันดับ และคำตอบที่ไม่ควรมี
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+ใช้ registry ชั่วคราวรายเทสต์
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - การทดสอบสร้างดัชนีใหม่ลบเฉพาะ .samong/index ของ fixture
@@ -62,7 +68,7 @@ phase3ตรวจคำไทยกลางประโยค,snippets,mixedEn
 - tests/eval.rs — บรรทัด 1–260
 - tests/explain.rs — บรรทัด 1–128
 - tests/phase3.rs — บรรทัด 1–121
-- tests/phase12.rs — บรรทัด 1–194
+- tests/phase12.rs — บรรทัด 1–192
 - tests/phase24.rs — บรรทัด 1–118
 - tests/phase25.rs — บรรทัด 1–94
 
@@ -103,9 +109,9 @@ phase3ตรวจคำไทยกลางประโยค,snippets,mixedEn
     },
     {
       "path": "tests/phase12.rs",
-      "hash": "0818b347ce4389db32c14add45978904f2805c23fb81227b212a79b24d337556",
+      "hash": "572715df32d2d9729222145e3546fbee88c8d9cd98ba44ef1b79deeb9323ecba",
       "start_line": 1,
-      "end_line": 194
+      "end_line": 192
     },
     {
       "path": "tests/phase24.rs",

@@ -94,6 +94,7 @@ const WATCH_DEBOUNCE: Duration = Duration::from_millis(300);
 pub struct AppState {
     /// Serializes every redb/tantivy/file operation (see module docs).
     io_lock: Mutex<()>,
+    watches: Mutex<Option<WatchSet>>,
     /// Change notifications fanned out to /ws clients.
     events: broadcast::Sender<String>,
     /// Raised by `POST /api/shutdown`.
@@ -109,6 +110,7 @@ impl AppState {
         let (events, _) = broadcast::channel(64);
         Arc::new(Self {
             io_lock: Mutex::new(()),
+            watches: Mutex::new(None),
             events,
             shutdown: Notify::new(),
         })
@@ -143,6 +145,7 @@ fn broadcast_change(state: &AppState, vault: &str, indexed: usize, removed: usiz
 
 enum ApiError {
     NotFound(String),
+    Conflict(String),
     BadRequest(String),
     Internal(anyhow::Error),
 }
@@ -156,6 +159,7 @@ impl From<anyhow::Error> for ApiError {
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         let (status, message) = match self {
+            Self::Conflict(m) => (StatusCode::PRECONDITION_FAILED, m),
             Self::NotFound(m) => (StatusCode::NOT_FOUND, m),
             Self::BadRequest(m) => (StatusCode::BAD_REQUEST, m),
             Self::Internal(e) => (StatusCode::INTERNAL_SERVER_ERROR, format!("{e:#}")),
@@ -255,13 +259,38 @@ async fn add_vault(
     State(state): State<Arc<AppState>>,
     Json(body): Json<NewVault>,
 ) -> ApiResult<VaultInfo> {
+    let shared = Arc::clone(&state);
     let info = run_op(state, move || {
         let registry = Registry::open()?;
         let canonical = registry
             .add(&body.name, std::path::Path::new(&body.path))
             .map_err(|err| ApiError::BadRequest(format!("{err:#}")))?;
-        // Index it immediately so the UI has something to show.
-        indexer::reindex(&canonical, false)?;
+        // Subscribe before the initial scan so external edits cannot fall in
+        // the gap between indexing and the POST response.
+        let mut watches = shared.watches.lock().expect("watch lock poisoned");
+        let added = if let Some(set) = watches.as_mut() {
+            match set.add(&body.name, &canonical) {
+                Ok(added) => added,
+                Err(error) => {
+                    registry.remove(&body.name)?;
+                    return Err(error.into());
+                }
+            }
+        } else {
+            false
+        };
+        if let Err(error) = indexer::reindex(&canonical, false) {
+            registry.remove(&body.name)?;
+            if let Some(set) = watches.as_mut() {
+                set.vaults.retain(|(name, _)| name != &body.name);
+                if added {
+                    set.watcher
+                        .unwatch(&canonical)
+                        .context("rolling back watch")?;
+                }
+            }
+            return Err(error.into());
+        }
         Ok(VaultInfo {
             name: body.name,
             path: display_path(&canonical),
@@ -292,6 +321,7 @@ async fn list_notes(
 
 #[derive(Serialize)]
 struct NoteContent {
+    base_hash: String,
     key: String,
     title: String,
     content: String,
@@ -316,6 +346,7 @@ async fn get_note(
             fs::read_to_string(&path).with_context(|| format!("reading {}", path.display()))?;
         let scope = Scope::load(&root)?;
         Ok(NoteContent {
+            base_hash: indexer::content_hash(&content),
             title: vault::title_from_path(&path).unwrap_or_default(),
             reference: scope.is_reference(&key),
             source: crate::provenance::Sources::for_scope(&scope)
@@ -332,11 +363,16 @@ async fn get_note(
 async fn put_note(
     State(state): State<Arc<AppState>>,
     UrlPath((vault_name, key)): UrlPath<(String, String)>,
+    headers: axum::http::HeaderMap,
     body: String,
 ) -> ApiResult<serde_json::Value> {
     let state2 = Arc::clone(&state);
     let result = run_op(state, move || {
-        let root = resolve_vault(&Registry::open()?, &vault_name)?;
+        // Keep the registry's exclusive handle through the version check and
+        // publication. Another Samong process using this registry must reopen
+        // and recheck the bytes before it can replace this note.
+        let registry = Registry::open()?;
+        let root = resolve_vault(&registry, &vault_name)?;
         let path = resolve_key(&root, &key)?;
         let scope = Scope::load(&root)?;
         if scope.is_reference(&key) {
@@ -346,27 +382,45 @@ async fn put_note(
                  erased on reinstall)"
             )));
         }
-        // The path may name a folder that does not exist yet.
+        // The web editor sends a strong validator. Older API clients may still
+        // issue an unconditional PUT. Retrying an identical save after a failed
+        // reindex is safe even if the file already has the requested bytes.
+        let hash = indexer::content_hash(&body);
+        if let Some(expected) = headers.get(header::IF_MATCH) {
+            let current = fs::read_to_string(&path).map_err(|_| {
+                ApiError::Conflict(format!(
+                    "cannot verify {key} on disk. Your draft is still open"
+                ))
+            })?;
+            let actual = format!("\"{}\"", indexer::content_hash(&current));
+            if current != body && expected.as_bytes() != actual.as_bytes() {
+                return Err(ApiError::Conflict(format!(
+                    "{key} changed on disk. Copy your draft before reloading"
+                )));
+            }
+        }
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent).with_context(|| format!("creating {}", parent.display()))?;
         }
-        // Atomic, for the reason given on the helper. No base_hash precondition
-        // here, unlike the MCP tool: this endpoint backs the web UI, where the
-        // editor is a person who has the note open in front of them, and the
-        // last-writer-wins risk is one browser tab against another rather than an
-        // agent overwriting a file it never read. Worth revisiting when the UI can
-        // carry a hash through a save.
-        crate::ops::write_note_atomically(&path, &body)?;
-        let report = indexer::reindex(&root, false)?;
+        if headers.get(header::IF_NONE_MATCH).is_some_and(|v| v == "*") {
+            if path.try_exists().context("checking existing note")? {
+                return Err(ApiError::Conflict(format!("{key} already exists")));
+            }
+            ops::create_note_atomically(&path, &body)?;
+        } else {
+            ops::write_note_atomically(&path, &body)?;
+        }
+        drop(registry);
+        let report = indexer::reindex(&root, false).context("note saved, but reindex failed")?;
         // A note written outside the vault's scope (gitignored, say) is saved but
         // will never be searchable — say so rather than let it vanish quietly.
         let indexed = vault::list_notes(&root)?.iter().any(|n| n.key == key);
-        Ok((vault_name, report.indexed, report.removed, indexed))
+        Ok((vault_name, report.indexed, report.removed, indexed, hash))
     })
     .await?;
     broadcast_change(&state2, &result.0, result.1, result.2);
     Ok(Json(
-        serde_json::json!({ "saved": true, "indexed": result.3 }),
+        serde_json::json!({ "saved": true, "indexed": result.3, "base_hash": result.4 }),
     ))
 }
 
@@ -816,67 +870,84 @@ async fn ws_client(mut socket: WebSocket, state: Arc<AppState>) {
 
 // ---------- filesystem watcher (feeds /ws) ----------
 
-fn event_vault<'a>(event: &notify::Event, vaults: &'a [(String, PathBuf)]) -> Option<&'a str> {
-    for path in &event.paths {
-        if path.extension().and_then(|e| e.to_str()) != Some("md") {
-            continue;
-        }
-        if path.components().any(|c| c.as_os_str() == vault::BRAIN_DIR) {
-            continue; // our own index writes
-        }
-        for (name, root) in vaults {
-            if path.starts_with(root) {
-                return Some(name);
-            }
-        }
-    }
-    None
+struct WatchSet {
+    watcher: notify::RecommendedWatcher,
+    vaults: Vec<(String, PathBuf)>,
 }
 
-/// Watch every registered vault and broadcast an event after each reindex
-/// that actually changed something. Runs on its own thread until the process
-/// exits.
+impl WatchSet {
+    fn add(&mut self, name: &str, root: &std::path::Path) -> Result<bool> {
+        let new_root = !self.vaults.iter().any(|(_, path)| path == root);
+        if new_root {
+            self.watcher
+                .watch(root, RecursiveMode::Recursive)
+                .with_context(|| format!("watching {}", root.display()))?;
+        }
+        self.vaults.push((name.to_owned(), root.to_owned()));
+        Ok(new_root)
+    }
+}
+
 pub fn spawn_watcher(state: Arc<AppState>, vaults: Vec<(String, PathBuf)>) -> Result<()> {
     let (tx, rx) = std::sync::mpsc::channel::<notify::Result<notify::Event>>();
-    let mut watcher = notify::recommended_watcher(tx).context("creating filesystem watcher")?;
-    for (_, root) in &vaults {
-        watcher
-            .watch(root, RecursiveMode::Recursive)
-            .with_context(|| format!("watching {}", root.display()))?;
+    let mut set = WatchSet {
+        watcher: notify::recommended_watcher(tx).context("creating filesystem watcher")?,
+        vaults: Vec::new(),
+    };
+    for (name, root) in vaults {
+        set.add(&name, &root)?;
     }
-
+    *state.watches.lock().expect("watch lock poisoned") = Some(set);
+    let weak = Arc::downgrade(&state);
     std::thread::spawn(move || {
-        let _watcher = watcher; // keep alive on this thread
-        loop {
-            let Ok(event) = rx.recv() else {
-                return;
-            };
-            let mut touched: HashSet<String> = HashSet::new();
-            if let Ok(e) = &event {
-                if let Some(name) = event_vault(e, &vaults) {
-                    touched.insert(name.to_string());
+        while let Ok(event) = rx.recv() {
+            let Some(state) = weak.upgrade() else { return };
+            let mut touched = HashSet::new();
+            let mut collect = |event: notify::Result<notify::Event>| {
+                let e = match event {
+                    Ok(event) => event,
+                    Err(error) => {
+                        eprintln!("watch error: {error}");
+                        return;
+                    }
+                };
+                if e.kind.is_access() {
+                    return;
                 }
-            }
+                let guard = state.watches.lock().expect("watch lock poisoned");
+                let Some(set) = guard.as_ref() else { return };
+                for (name, root) in &set.vaults {
+                    for path in &e.paths {
+                        let Ok(rel) = path.strip_prefix(root) else {
+                            continue;
+                        };
+                        if rel == std::path::Path::new("samong.toml")
+                            || rel == std::path::Path::new(".samong/config.toml")
+                            || rel == std::path::Path::new(".samongignore")
+                            || rel == std::path::Path::new(".gitignore")
+                            || (rel.extension().is_some_and(|ext| ext == "md")
+                                && !rel.starts_with(vault::BRAIN_DIR)
+                                && (!rel.starts_with(".samong")
+                                    || rel.starts_with(".samong/memory")))
+                        {
+                            touched.insert((name.clone(), root.clone()));
+                        }
+                    }
+                }
+            };
+            collect(event);
             // Absorb the burst of events editors emit per save.
             let deadline = Instant::now() + WATCH_DEBOUNCE;
             while let Some(remaining) = deadline.checked_duration_since(Instant::now()) {
                 match rx.recv_timeout(remaining) {
-                    Ok(Ok(e)) => {
-                        if let Some(name) = event_vault(&e, &vaults) {
-                            touched.insert(name.to_string());
-                        }
-                    }
-                    Ok(Err(_)) => {}
+                    Ok(event) => collect(event),
                     Err(_) => break,
                 }
             }
-            for name in touched {
-                let Some((_, root)) = vaults.iter().find(|(n, _)| *n == name) else {
-                    continue;
-                };
+            for (name, root) in touched {
                 let report = {
                     let _guard = state.io_lock.lock().expect("io lock poisoned");
-                    indexer::reindex(root, false)
+                    indexer::reindex(&root, false)
                 };
                 match report {
                     Ok(r) if r.indexed > 0 || r.removed > 0 => {

@@ -1,5 +1,11 @@
 # Samong: แผนที่โครงการครบตามขอบเขต MCP
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+read_note ตาม section ไม่ส่ง base_hash • รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API • เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault • ส่งเงื่อนไขการเขียนด้วย HTTP headers • รวมสามสาขาใน codex/storage-handoff แล้ว ยังไม่ release หรือย้ายข้อมูลจริง
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 ตรวจสำเนาโครงการด้วย MCP พบ 180 ไฟล์ อ่านได้ 158 ไฟล์ รวม 39881 บรรทัด อีก 22 ไฟล์อยู่นอกขอบเขตการอ่านข้อความ โดย pkg.txt ถูกตัดออกตาม .gitignore ดู [[samong-module-storage]] และ [[samong-coverage-files-2]] สำหรับงานย้ายข้อมูล
@@ -104,13 +110,13 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
 
 - src/lib.rs — บรรทัด 1–33
 - src/exploration.rs — บรรทัด 1–581
-- src/mcp.rs — บรรทัด 1–784
-- src/server.rs — บรรทัด 1–1149
+- src/mcp.rs — บรรทัด 1–852
+- src/server.rs — บรรทัด 1–1220
 - src/cli.rs — บรรทัด 1–1606
-- web/src/App.tsx — บรรทัด 1–495
-- web/src/api.ts — บรรทัด 1–189
+- web/src/App.tsx — บรรทัด 1–526
+- web/src/api.ts — บรรทัด 1–192
 - Cargo.toml — บรรทัด 1–133
-- notes/START.md — บรรทัด 1–67
+- notes/START.md — บรรทัด 1–68
 
 ## ความเชื่อมโยง
 
@@ -142,15 +148,15 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
     },
     {
       "path": "src/mcp.rs",
-      "hash": "04dd82bc86eb43c28ec58141bba100447e520b18fb7b3b0b204db32b525882a0",
+      "hash": "74fbac524cdf0fe2a2f54b0cfd483689647222e7138d275c031002d3b3570bb8",
       "start_line": 1,
-      "end_line": 784
+      "end_line": 852
     },
     {
       "path": "src/server.rs",
-      "hash": "277a276f4c2b2b09ba41ffa43ad75eb754f1bf59c959f216929f2b0693a2cca0",
+      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
       "start_line": 1,
-      "end_line": 1149
+      "end_line": 1220
     },
     {
       "path": "src/cli.rs",
@@ -160,15 +166,15 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
     },
     {
       "path": "web/src/App.tsx",
-      "hash": "69a57807a131f10e1a8ad6d0f7a54603e8c566d2b5446adadaab80351c40fc53",
+      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
       "start_line": 1,
-      "end_line": 495
+      "end_line": 526
     },
     {
       "path": "web/src/api.ts",
-      "hash": "3d6e290b82d46f270c32581cca0e092c333c1b7d3e0c0881162797552ac5e398",
+      "hash": "f994afee95ea5c0ab700f29438538db0d79b749a20f731302cc11313d8c50107",
       "start_line": 1,
-      "end_line": 189
+      "end_line": 192
     },
     {
       "path": "Cargo.toml",
@@ -178,9 +184,9 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
     },
     {
       "path": "notes/START.md",
-      "hash": "c4236c2b673b6f19f87e1983c57675f3c9ea40efb6ac307cb78c1d318317d48b",
+      "hash": "a238570726b872c821773a72fef094aa7896b0799f85c6142c4e674847290ec7",
       "start_line": 1,
-      "end_line": 67
+      "end_line": 68
     }
   ]
 }

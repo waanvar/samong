@@ -30,7 +30,8 @@ impl Registry {
         Self::open_in(&config_dir()?)
     }
 
-    fn open_in(dir: &Path) -> Result<Self> {
+    /// Open an explicitly isolated registry without changing process-wide settings.
+    pub fn open_in(dir: &Path) -> Result<Self> {
         fs::create_dir_all(dir)
             .with_context(|| format!("creating config dir {}", dir.display()))?;
         let db_path = dir.join("registry.redb");

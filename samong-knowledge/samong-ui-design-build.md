@@ -1,5 +1,11 @@
 # ภาษา ธีม token และการ build เว็บ — UI foundations
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+เพิ่ม npm test สำหรับ Draft
+
+## บันทึกก่อน P2
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## i18n
@@ -25,7 +31,7 @@ package.json ใช้tsc-b +vitebuildแล้วสร้างdist/.gitkeep t
 - web/src/i18n.ts — บรรทัด 1–414
 - web/src/styles.css — บรรทัด 1–1467
 - web/index.html — บรรทัด 1–32
-- web/package.json — บรรทัด 1–29
+- web/package.json — บรรทัด 1–30
 - web/tsconfig.json — บรรทัด 1–20
 - web/vite.config.ts — บรรทัด 1–13
 
@@ -40,6 +46,7 @@ package.json ใช้tsc-b +vitebuildแล้วสร้างdist/.gitkeep t
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -66,9 +73,9 @@ package.json ใช้tsc-b +vitebuildแล้วสร้างdist/.gitkeep t
     },
     {
       "path": "web/package.json",
-      "hash": "4ee937dcd5a57d736e3875a20d1282a7f40c8db801e28ed4d012862f9bbbed47",
+      "hash": "606ab517a28f1bf271cf99c2d43d20ef60ac65052da8875d8ebd7fd6298b3384",
       "start_line": 1,
-      "end_line": 29
+      "end_line": 30
     },
     {
       "path": "web/tsconfig.json",

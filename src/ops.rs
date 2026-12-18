@@ -384,44 +384,34 @@ fn semantic_ranking(
 /// The temp name is dotted and does not end in `.md`, so neither the indexer's
 /// walker nor `watch` ever sees it as a note.
 pub fn write_note_atomically(path: &std::path::Path, content: &str) -> Result<()> {
+    stage_note(path, content)?
+        .persist(path)
+        .with_context(|| format!("replacing {}", path.display()))?;
+    Ok(())
+}
+
+/// Create without replacing a note created by another writer after our check.
+pub(crate) fn create_note_atomically(path: &std::path::Path, content: &str) -> Result<()> {
+    stage_note(path, content)?
+        .persist_noclobber(path)
+        .with_context(|| format!("creating {}", path.display()))?;
+    Ok(())
+}
+
+fn stage_note(path: &std::path::Path, content: &str) -> Result<tempfile::NamedTempFile> {
     use std::io::Write as _;
-
-    let parent = path
-        .parent()
-        .with_context(|| format!("{} has no parent directory", path.display()))?;
-    let name = path
-        .file_name()
-        .and_then(|n| n.to_str())
-        .with_context(|| format!("{} has no file name", path.display()))?;
-    // Unique per process and per call: two saves racing on one note must not
-    // land on the same temp file, or one would rename away the other's bytes.
-    let stamp = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_nanos())
-        .unwrap_or(0);
-    let temp = parent.join(format!(".{name}.{}.{stamp}.tmp", std::process::id()));
-
-    let write = || -> Result<()> {
-        let mut file =
-            std::fs::File::create(&temp).with_context(|| format!("creating {}", temp.display()))?;
-        file.write_all(content.as_bytes())
-            .with_context(|| format!("writing {}", temp.display()))?;
-        // Without the sync the rename can be durable while the contents are not,
-        // which on a power cut yields an intact-looking note full of zeroes —
-        // worse than a short one, because nothing reports it.
-        file.sync_all()
-            .with_context(|| format!("flushing {}", temp.display()))?;
-        drop(file);
-        std::fs::rename(&temp, path).with_context(|| format!("replacing {}", path.display()))
-    };
-
-    let result = write();
-    if result.is_err() {
-        // Best effort: the error being returned is the one worth reporting, and a
-        // leftover temp file is invisible to every reader of the vault anyway.
-        let _ = std::fs::remove_file(&temp);
+    let parent = path.parent().context("note needs a parent directory")?;
+    let mut temp = tempfile::NamedTempFile::new_in(parent)?;
+    match std::fs::symlink_metadata(path) {
+        Ok(meta) if meta.is_symlink() => anyhow::bail!("refusing symlink {}", path.display()),
+        Ok(meta) if meta.is_file() => temp.as_file().set_permissions(meta.permissions())?,
+        Ok(_) => anyhow::bail!("not a note file: {}", path.display()),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(error) => return Err(error.into()),
     }
-    result
+    temp.write_all(content.as_bytes())?;
+    temp.as_file().sync_all()?;
+    Ok(temp)
 }
 
 /// Note keys arrive from untrusted callers — URL segments, MCP tool arguments —
@@ -483,7 +473,33 @@ pub fn resolve_key(
     {
         return Err("only .samong/memory is note storage".into());
     }
-    let candidate = vault.join(key);
+    // A parent-only containment check misses a final symlink. Even links
+    // within the vault can alias a read-only include or an archived note.
+    let mut candidate = vault.to_owned();
+    for part in key.split('/') {
+        #[cfg(windows)]
+        if part.contains(':') || part.ends_with(['.', ' ']) {
+            return Err(format!("invalid Windows note path: {key}"));
+        }
+        candidate.push(part);
+        match std::fs::symlink_metadata(&candidate) {
+            Ok(meta) if meta.is_symlink() => return Err(format!("refusing symlink in {key}")),
+            #[cfg(windows)]
+            Ok(meta)
+                if meta.is_dir() && {
+                    use std::os::windows::fs::MetadataExt;
+                    // Junctions also redirect resolution but are not symlinks.
+                    const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x400;
+                    meta.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0
+                } =>
+            {
+                return Err(format!("refusing directory reparse point in {key}"))
+            }
+            Ok(_) => {}
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+            Err(e) => return Err(format!("checking {key}: {e}")),
+        }
+    }
 
     // The file may not exist yet (creating a note), so canonicalize the deepest
     // existing ancestor instead and check that.
@@ -511,6 +527,47 @@ pub fn resolve_key(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn simultaneous_creates_publish_exactly_one_complete_note() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("Note.md");
+        let barrier = std::sync::Barrier::new(2);
+        let winner = std::thread::scope(|scope| {
+            let save = |text: &'static str| {
+                barrier.wait();
+                create_note_atomically(&path, text).is_ok()
+            };
+            let first = scope.spawn(move || save("first"));
+            let second = save("second");
+            assert_ne!(first.join().unwrap(), second);
+            if second {
+                "second"
+            } else {
+                "first"
+            }
+        });
+        assert_eq!(std::fs::read_to_string(path).unwrap(), winner);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn direct_and_parent_symlinks_cannot_alias_real_notes() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path();
+        std::fs::create_dir(root.join("vendor")).unwrap();
+        std::fs::write(root.join("vendor/a.md"), "original").unwrap();
+        std::os::unix::fs::symlink(root.join("vendor/a.md"), root.join("link.md")).unwrap();
+        std::os::unix::fs::symlink(root.join("vendor"), root.join("alias")).unwrap();
+        for key in ["link.md", "alias/a.md", "alias/new.md"] {
+            assert!(resolve_key(root, key).is_err());
+        }
+        assert!(write_note_atomically(&root.join("link.md"), "changed").is_err());
+        assert_eq!(
+            std::fs::read_to_string(root.join("vendor/a.md")).unwrap(),
+            "original"
+        );
+    }
 
     /// The defect this replaces: `fs::write` truncates first, so a write that
     /// dies partway leaves the note shorter than it was. Nothing here can crash a

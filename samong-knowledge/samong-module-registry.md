@@ -1,5 +1,11 @@
 # ทะเบียน vault — registry module
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+Registry::open_in ระบุที่เก็บแยกได้
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - Registry::add ตรวจชื่อและ path แล้วเตรียมที่เก็บก่อนลงทะเบียน ไม่ย้าย vault เดิมอัตโนมัติ
@@ -20,7 +26,7 @@ CLI vault add/remove, server endpoints และ MCP resolve_vault ใช้ท�
 
 ## ไฟล์ที่อ่าน
 
-- src/registry.rs — บรรทัด 1–177
+- src/registry.rs — บรรทัด 1–178
 
 ## ความเชื่อมโยง
 
@@ -41,9 +47,9 @@ CLI vault add/remove, server endpoints และ MCP resolve_vault ใช้ท�
   "sources": [
     {
       "path": "src/registry.rs",
-      "hash": "e280bb51dcde7ee2df4decd097e34d9909f0666297b8d32b3cdd2d06815a8612",
+      "hash": "9e22cac5101df1107ab1d7d3b34fb3aa896f23e256e738f931ace6ee50564721",
       "start_line": 1,
-      "end_line": 177
+      "end_line": 178
     }
   ]
 }

@@ -1,5 +1,11 @@
 # ขอบเขตโน้ตและ dependency reference — scope module
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+อ่าน [search] words และตรวจชื่อโฟลเดอร์อ้างอิงแบบไม่แยกตัวพิมพ์ ASCII บน Windows และ macOS
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - Scope อ่าน .samong/config.toml หรือ samong.toml และเดิน .samong/memory แยกจาก notes_dir โดยให้ notes_root เป็นเป้าหมายแรกของ watcher
@@ -24,7 +30,7 @@ audit เดิน tree อีกชุดนับ Markdown ที่ถูก�
 
 ## ไฟล์ที่อ่าน
 
-- src/scope.rs — บรรทัด 1–1113
+- src/scope.rs — บรรทัด 1–1143
 
 ## ความเชื่อมโยง
 
@@ -46,9 +52,9 @@ audit เดิน tree อีกชุดนับ Markdown ที่ถูก�
   "sources": [
     {
       "path": "src/scope.rs",
-      "hash": "44e4646c497d7394a50be94cae21729bd143a44ea048427ea24b6be34789ea47",
+      "hash": "8def69b4420a19121c7440cc670f43259a6f6a0d9862374bb2cac73a81d1e4f4",
       "start_line": 1,
-      "end_line": 1113
+      "end_line": 1143
     }
   ]
 }

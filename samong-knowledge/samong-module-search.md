@@ -1,5 +1,11 @@
 # ดัชนีข้อความและอันดับคำค้น — search module
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+รอ merge และลองเปิดไฟล์ดัชนีเพื่อเขียนซ้ำแบบจำกัดเมื่อ Windows คืน error 5
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - คำถามภาษาไทยที่เข้าเงื่อนไขใช้คำสำคัญและเพิ่มคะแนนคู่คำติดกัน คำค้นแบบระบุ operator หรือใส่อัญประกาศยังใช้ QueryParser ส่วน Tantivy ใช้ index ตาม layout
@@ -24,7 +30,7 @@ hits_for_keys รองรับ semantic candidates ที่ไม่ติด
 
 ## ไฟล์ที่อ่าน
 
-- src/search.rs — บรรทัด 1–962
+- src/search.rs — บรรทัด 1–1038
 
 ## ความเชื่อมโยง
 
@@ -45,9 +51,9 @@ hits_for_keys รองรับ semantic candidates ที่ไม่ติด
   "sources": [
     {
       "path": "src/search.rs",
-      "hash": "2f9dd0b2d0e84539f26af792cd06bc1524f4c49c0268e2e424d936cbb9563da3",
+      "hash": "d599fd42d26d66d9e824f9f51edadec726a7358c45ec0db7b1ba1860b67b03a5",
       "start_line": 1,
-      "end_line": 962
+      "end_line": 1038
     }
   ]
 }

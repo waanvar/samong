@@ -1,5 +1,11 @@
 # เปิดโน้ตจากผลค้นบนจอแคบ — responsive reader
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault
+
+## บันทึกก่อน P2
+
 บันทึกนี้เป็นผลสำรวจหรือทดสอบช่วงแรก. สถานะครบโครงการล่าสุดวันที่28พ.ย.2026อยู่ [[samong-complete-project-map]] และ [[samong-coverage-report]]; เก็บเนื้อหาและหลักฐานเดิมด้านล่างไว้เป็นประวัติ.
 
 ## ปัญหาที่พบจริง 28 พ.ย. 2026
@@ -28,6 +34,7 @@ styles.css ซ่อน .detail ที่ max-width: 900px และ docs/DESIGN
 ก่อนแก้การเปิดผลค้นไม่ผ่านบนจอแคบ หลังแก้ทั้งเนื้อหาและหลักฐานปรากฏใน UI ทดสอบจริงด้วย browser automation; ไม่ได้เพิ่ม source-text assertion ที่เพียงเทียบ implementation การเปลี่ยนขนาดจอขณะเปิดโน้ตอยู่ไม่ได้ถูกทดสอบเป็น workflow แยก
 
 เกี่ยวข้อง: [[samong-web-search-flow]], [[samong-live-mcp-validation]]
+
 ## Source evidence
 
 ```json
@@ -36,9 +43,9 @@ styles.css ซ่อน .detail ที่ max-width: 900px และ docs/DESIGN
   "sources": [
     {
       "path": "web/src/App.tsx",
-      "hash": "69a57807a131f10e1a8ad6d0f7a54603e8c566d2b5446adadaab80351c40fc53",
-      "start_line": 110,
-      "end_line": 154
+      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
+      "start_line": 119,
+      "end_line": 165
     },
     {
       "path": "web/src/styles.css",

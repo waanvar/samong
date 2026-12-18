@@ -48,7 +48,7 @@ already work with. Plain Markdown,
   see below.
 - ⚡ **Fast, and yours.** Link graph in [redb](https://github.com/cberner/redb),
   search in [tantivy](https://github.com/quickwit-oss/tantivy), incremental
-  reindexing that only touches changed files. Every index lives in
+  reindexing that checks file hashes and updates changed documents. Every index lives in
   `<vault>/.samong/index/` and can be rebuilt from the `.md` files at any time — there
   is nothing to lock you in.
 

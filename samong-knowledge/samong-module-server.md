@@ -1,5 +1,11 @@
 # HTTP API, WebSocket และตัวเสิร์ฟเว็บ — server module
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+รองรับ conditional PUT และเริ่ม watcher เมื่อเพิ่ม vault ผ่าน API
+
+## บันทึกก่อน P2
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## การประสานงาน
@@ -35,7 +41,7 @@ REST PUT ไม่มีbase_hashแบบMCP; search/readอาจสร้า�
 
 ## ไฟล์ที่อ่าน
 
-- src/server.rs — บรรทัด 1–1149
+- src/server.rs — บรรทัด 1–1220
 
 ## ความเชื่อมโยง
 
@@ -49,6 +55,7 @@ REST PUT ไม่มีbase_hashแบบMCP; search/readอาจสร้า�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -57,9 +64,9 @@ REST PUT ไม่มีbase_hashแบบMCP; search/readอาจสร้า�
   "sources": [
     {
       "path": "src/server.rs",
-      "hash": "277a276f4c2b2b09ba41ffa43ad75eb754f1bf59c959f216929f2b0693a2cca0",
+      "hash": "ccbc8da062f50c58200481c701b2c106db1863d2a10bfba8d2d5ee7d573435b0",
       "start_line": 1,
-      "end_line": 1149
+      "end_line": 1220
     }
   ]
 }

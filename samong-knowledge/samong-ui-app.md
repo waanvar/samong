@@ -1,5 +1,11 @@
 # เมนูหลักและสถานะหน้าจอ — App.tsx
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+เมื่อบันทึกล้มเหลวจะเก็บร่างและหยุดการเปลี่ยนโน้ตหรือ vault
+
+## บันทึกก่อน P2
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## เมนูและการไหลของข้อมูล
@@ -28,7 +34,7 @@ saveNowจับerrorโดยไม่throw ดังนั้น openNoteอ�
 
 ## ไฟล์ที่อ่าน
 
-- web/src/App.tsx — บรรทัด 1–495
+- web/src/App.tsx — บรรทัด 1–526
 
 ## ความเชื่อมโยง
 
@@ -43,6 +49,7 @@ saveNowจับerrorโดยไม่throw ดังนั้น openNoteอ�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -51,9 +58,9 @@ saveNowจับerrorโดยไม่throw ดังนั้น openNoteอ�
   "sources": [
     {
       "path": "web/src/App.tsx",
-      "hash": "69a57807a131f10e1a8ad6d0f7a54603e8c566d2b5446adadaab80351c40fc53",
+      "hash": "d958fcf93987aaa171e04a507d92a0bfe1b5ac2b28088ffbccdd7ef9add835e2",
       "start_line": 1,
-      "end_line": 495
+      "end_line": 526
     }
   ]
 }

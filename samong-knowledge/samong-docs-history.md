@@ -1,5 +1,11 @@
 # คู่มือ ประวัติ และสถานะความรู้
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+เพิ่มขั้นตอน trust สำหรับ Homebrew • งาน P2 อยู่ใน Unreleased
+
+## บันทึกก่อน P2
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - เอกสารอธิบายการย้ายด้วย migrate --dry-run ก่อน migrate และการเก็บต้นฉบับใน .samong/backup
@@ -13,8 +19,8 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
 ## ไฟล์ที่อ่าน
 
 - CONTRIBUTING.md — บรรทัด 1–83
-- README.md — บรรทัด 1–711
-- CHANGELOG.md — บรรทัด 1–796
+- README.md — บรรทัด 1–743
+- CHANGELOG.md — บรรทัด 1–808
 - PLAN.md — บรรทัด 1–1339
 - docs/AI-AGENT.md — บรรทัด 1–366
 - docs/RELEASE-LESSONS.md — บรรทัด 1–243
@@ -44,15 +50,15 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
     },
     {
       "path": "README.md",
-      "hash": "59acddbb39c6067758704bdba28b52696539bdd8019959504f0e51b01709fdf1",
+      "hash": "29095a1a28b652cb759f1312354284717a3e9e4e60887e93a39fc122f695817e",
       "start_line": 1,
-      "end_line": 711
+      "end_line": 743
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "a727209cbbe1c841721adeeb38a1856b2e24b313fe4bbe2609cf45ac2fb0f894",
+      "hash": "59f911f10843a6de7a199910b597c9733eed33ab87979e33fa49569e4a9482d1",
       "start_line": 1,
-      "end_line": 796
+      "end_line": 808
     },
     {
       "path": "PLAN.md",

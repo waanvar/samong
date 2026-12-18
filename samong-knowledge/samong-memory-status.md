@@ -1,5 +1,11 @@
 # การตัดสินใจ งานส่งต่อ และข้อมูลที่อาจล้าสมัย
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+phase12 แยก registry ต่อกรณีทดสอบ • พจนานุกรมเฉพาะ vault และการอ่านตามหัวข้อรวมเข้า branch แล้ว • รวมสามสาขาที่ค้างในเครื่องแล้ว
+
+## บันทึกก่อน P2
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 provider-neutral-memory active อธิบายAGENTSสำเนาเดียว+MCPinstructions+dateddecision/handoff และความขัดแย้งที่base_hashแก้ไม่ได้. tokenizer findingsวัดบนad7e98b: Thai newmmได้, CJKทั้งประโยค, combining marks/NFDแตก, accent/stemming/camelCaseไม่ทำ; NFC/combining marks/CJKbigram เป็นข้อเสนอ. unmerged-branches ณ5พ.ย. แนะนำbrew docs→user-dictionary→read-section; ยังไม่ได้ตรวจ git remoteสถานะวันนี้. read-section proposalต้องไม่คืนbase_hashเมื่ออ่านบางส่วน. open-prs statusdone รายงาน0.7.0 released6พ.ย. โดย START เดิมมีคำว่าไม่ปล่อยในลิงก์ (แก้ทางเข้าในรอบนี้แล้ว): ใช้โน้ตละเอียดเป็นประวัติ ไม่ถือSTARTเป็นrelease statusสด. Draft skillupdateอยู่นอกrepo ยังไม่ยืนยันเจ้าของนำไปใช้และมีคำว่าUnreleasedที่เก่ากว่า0.7.0. flaky-phase12 มีenvraceสมมติฐานและTantivy watcher raceที่แก้แล้ว แต่ยังไม่พิสูจน์สาเหตุเดียวกัน. next-features: superseded labels, stalepathdoctor, secretpattern rejection, dictionary ยังเสนอ; hookทำแล้วแต่startuporderไม่ทราบ. Project exploration28พ.ย.เป็นlocalunreleased. บันทึกนี้ไม่ merge branch ไม่ปิดงานค้างโดยอนุมาน.
@@ -9,10 +15,10 @@ provider-neutral-memory active อธิบายAGENTSสำเนาเดี�
 - notes/decisions/provider-neutral-memory.md — บรรทัด 1–71
 - notes/drafts/samong-context-skill-update.md — บรรทัด 1–86
 - notes/findings/tokenizer-beyond-thai.md — บรรทัด 1–71
-- notes/handoff/flaky-phase12.md — บรรทัด 1–40
+- notes/handoff/flaky-phase12.md — บรรทัด 1–44
 - notes/handoff/next-features.md — บรรทัด 1–82
 - notes/handoff/open-prs.md — บรรทัด 1–65
-- notes/handoff/unmerged-branches.md — บรรทัด 1–61
+- notes/handoff/unmerged-branches.md — บรรทัด 1–65
 
 ## ความเชื่อมโยง
 
@@ -24,6 +30,7 @@ provider-neutral-memory active อธิบายAGENTSสำเนาเดี�
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -50,13 +57,13 @@ provider-neutral-memory active อธิบายAGENTSสำเนาเดี�
     },
     {
       "path": "notes/handoff/flaky-phase12.md",
-      "hash": "0a11625758b9cd6fc3fcbaccc6d7fc6940b66930749a67acead3d415b1112fd0",
+      "hash": "b6841111acca2f308357a098d43dcbd795d98e2abc2f776479ca684190949af7",
       "start_line": 1,
-      "end_line": 40
+      "end_line": 44
     },
     {
       "path": "notes/handoff/next-features.md",
-      "hash": "d420045edb4fb6c3a627d79887498b189bf201b8c941a79b5449663cad08ccb2",
+      "hash": "6f4103ffeecffb95c87f2cad68885e954de6c8c1b3e04e8e90a28a3221acaa40",
       "start_line": 1,
       "end_line": 82
     },
@@ -68,9 +75,9 @@ provider-neutral-memory active อธิบายAGENTSสำเนาเดี�
     },
     {
       "path": "notes/handoff/unmerged-branches.md",
-      "hash": "257ef8672306e92f38359821c1451c495e988e381c2bd736d82ee04a6cc41a7d",
+      "hash": "60870167c010a39bf27a786451983a737e6c545f35156deb7e7519297f150a6c",
       "start_line": 1,
-      "end_line": 61
+      "end_line": 65
     }
   ]
 }

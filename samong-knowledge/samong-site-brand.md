@@ -1,5 +1,11 @@
 # เว็บไซต์ public กับแบรนด์และ assets
 
+## 18 ธ.ค. 2026 · [[samong-p2-verification]]
+
+เพิ่มขั้นตอน trust สำหรับ Homebrew
+
+## บันทึกก่อน P2
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 site/index.html เป็น landing static แยกจาก web React/REST: เมนูYour files/AI tools/Download, canvas demo ใช้ NOTES/LINKSในไฟล์และlowercase substring label/key; ไม่ query vaultจริงหรือเรียก Tantivy. Thai segmentation demo ใช้ TOKENS/QUERIESกำหนดไว้ ไม่รันnewmmในbrowser. Ambient canvas คุมreducedmotion/visibility/resize; socialmetaชี้PNGv2 1280x640. Download5targets ใช้latest unversioned assets. ข้อความSix toolsอ้างreleaseเดิม ไม่ใช่9toolsในlocalsource. brand.html เสนอ6SVG download, clearspaceสูงเท่าmark, lockupขั้นต่ำ96px/25mm, exactlyone litnode, mono=currentColor. Mark32x32 วง4/เส้น4; wordmarkoutlined6pathsไม่ต้องfont runtime; lockupรวมmark+wordmark. IconSVG1024และsmall512เป็นmasterสำหรับgenerator ส่วนsocialpreviewมีlivefonttextจึงต้องloadfontก่อนrasterize. vercel outputsite/cleanURLs, CSP connect-src none +inline script/style, securityheadersและimmutablefonts; ไม่ได้ตรวจdeployedheadersจริง. เว็บไซต์มีfontbundled ไม่มีbackendformหรือaccountในsource.
@@ -16,7 +22,7 @@ site/index.html เป็น landing static แยกจาก web React/REST: �
 - site/brand/samong-wordmark-mono.svg — บรรทัด 1–28
 - site/brand/samong-wordmark.svg — บรรทัด 1–28
 - site/brand/social-preview.svg — บรรทัด 1–153
-- site/index.html — บรรทัด 1–1237
+- site/index.html — บรรทัด 1–1238
 - vercel.json — บรรทัด 1–34
 
 ## ความเชื่อมโยง
@@ -29,6 +35,7 @@ site/index.html เป็น landing static แยกจาก web React/REST: �
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -97,9 +104,9 @@ site/index.html เป็น landing static แยกจาก web React/REST: �
     },
     {
       "path": "site/index.html",
-      "hash": "334ef05800b4d33516dc97a32aebb9f22179884ad5bac1634ccd1fc93831d3c6",
+      "hash": "36a4afd8dd1391d49f5691fc8e055ba8b6a1d63cff2035867e04bc5fc1c70d07",
       "start_line": 1,
-      "end_line": 1237
+      "end_line": 1238
     },
     {
       "path": "vercel.json",

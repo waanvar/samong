@@ -428,6 +428,10 @@ jobs:
         working-directory: web
         run: npm ci
 
+      - name: Check editor save ordering and recovery
+        working-directory: web
+        run: npm test
+
       - name: Build (includes type-check)
         working-directory: web
         run: npm run build
