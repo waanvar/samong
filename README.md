@@ -61,9 +61,12 @@ Four ways in, in the order that costs you least trouble.
 **macOS and Linux** — [waanvar/homebrew-samong](https://github.com/waanvar/homebrew-samong):
 
 ```sh
+brew trust --tap waanvar/samong
 brew tap waanvar/samong
 brew install samong
 ```
+
+Homebrew 6 requires explicit trust for third-party taps. Review the linked repository before granting trust. To trust only this formula, use `brew trust --formula waanvar/samong/samong`.
 
 **Windows** — [waanvar/scoop-samong](https://github.com/waanvar/scoop-samong):
 

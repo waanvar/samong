@@ -8,6 +8,8 @@ lineage rather than pretending this is the first shape the project took.
 
 ## Unreleased
 
+- Document the trust step for the Homebrew tap.
+
 - The CLI checks for read-only reference notes before launching an editor.
   Watch mode includes memory even on the first run after a fresh checkout.
 - Updated the embedded UI's DOMPurify to 3.5.1.
