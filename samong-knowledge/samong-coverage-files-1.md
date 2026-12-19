@@ -1,8 +1,8 @@
 # บัญชีไฟล์และหลักฐานส่วน 1
 
-ตรวจ hash กับ MCP ในสำเนาโครงการวันที่ 18 ธ.ค. 2026
+ตรวจ hash กับ MCP ในสำเนาโครงการวันที่ 19 ธ.ค. 2026
 
-บัญชีหลักฐานวันที่ 18 ธ.ค. 2026 ส่วน 1 จาก2. hashเป็นBLAKE3ของsourceที่MCPอ่าน; อ่านครบช่วง1–total_lines. ชื่อโน้ตในตารางเป็นสรุปรายส่วนที่มีบทวิเคราะห์ ส่วนJSONท้ายโน้ตเป็นcheckpointที่เครื่องตรวจได้. ไม่รวมไฟล์generatedknowledgeเองเพื่อไม่ให้สำรวจวนไม่สิ้นสุด.
+บัญชีหลักฐานวันที่ 19 ธ.ค. 2026 ส่วน 1 จาก2. hashเป็นBLAKE3ของsourceที่MCPอ่าน; อ่านครบช่วง1–total_lines. ชื่อโน้ตในตารางเป็นสรุปรายส่วนที่มีบทวิเคราะห์ ส่วนJSONท้ายโน้ตเป็นcheckpointที่เครื่องตรวจได้. ไม่รวมไฟล์generatedknowledgeเองเพื่อไม่ให้สำรวจวนไม่สิ้นสุด.
 
 | source path | lines | hash | บทวิเคราะห์ |
 |---|---:|---|---|
@@ -11,30 +11,30 @@
 | .claude/settings.json | 43 | 231e7afff5aeac72f144bc65ef47f3d6ae92ca49d0751c0dd0585561f418f95d | [[samong-dev-setup]] |
 | .devcontainer/devcontainer.json | 23 | c7d7c748fb2786b07ea2f28792c736b645957d472ce1ef10dab90f8bb7f12bdb | [[samong-dev-setup]] |
 | .devcontainer/setup.sh | 62 | 8c22e0cdedc5b91df44578586e85f095cca661f404e88b7d2409e8345ef94da5 | [[samong-dev-setup]] |
-| .gitattributes | 19 | 1ebcf8be4544a14183d492326af169704cadf8b85261d5a3739c2ed9e6e07dd0 | [[samong-dev-setup]] |
+| .gitattributes | 22 | 6698d6e908f4ca6d323a093e6bae29f0e8545eb6ea26c347898c78fdd069e1f0 | [[samong-dev-setup]] |
 | .github/ISSUE_TEMPLATE/bug_report.yml | 101 | 25482e26fc8a8d14197b9d1e02ef637a0737ccd569f2734ae06b155a8429a47f | [[samong-dev-setup]] |
 | .github/ISSUE_TEMPLATE/change_proposal.yml | 80 | d0b4c4a3dfac27f8cca8869035ff7a961ace8bedfaa3af51bc74897dc24042f0 | [[samong-dev-setup]] |
 | .github/ISSUE_TEMPLATE/config.yml | 15 | 9e5a5d84aadddc5723396cbef35c48d0fa36a98c9c4efda4000e24d8180ca10b | [[samong-dev-setup]] |
 | .github/PULL_REQUEST_TEMPLATE.md | 39 | 0f73c30be0690c114c24ddecd0aa9561a56ad808b794f8b9902a7622a18c2340 | [[samong-dev-setup]] |
 | .github/workflows/audit.yml | 103 | 4ac214fd70d821c0d5707572b5602bb463f8de8e0eab7ca69862a7ea015c9d9c | [[samong-delivery-ci]] |
-| .github/workflows/ci.yml | 445 | 98f814e7deb210b18bedf41f3ec0d4631b55d1a66a8bf76e9c7bdaaeca1d3418 | [[samong-delivery-ci]] |
+| .github/workflows/ci.yml | 460 | e1850b87fc029b2427bf969b243c0dc1470ffff07ac423425d7d8fa6301162da | [[samong-delivery-ci]] |
 | .github/workflows/release.yml | 538 | 0269e8e83f0c6e1c8480084516d56fdccb4c24ba2df2eb9fb213186969d38808 | [[samong-delivery-ci]] |
 | .github/workflows/tag-release.yml | 76 | 548b3882f7951929c7fd0981ce42e9e65c67bda3f68f53eaa85b512df34e69fd | [[samong-delivery-ci]] |
 | .gitignore | 23 | 2ffbc7d275495f0c7eca19e54e1673fdf290fd6c9f91568dddbee31afac8173f | [[samong-dev-setup]] |
 | .mcp.json | 7 | d6798220886704dd29ee9fc403ab2dad7a7ad7cc9ba3e61ab6ed17607362e45b | [[samong-dev-setup]] |
 | AGENTS.md | 86 | a0a2e216aa520fd310eeef32d061599e80e99ca465ecf07804701ae405bb7ffd | [[samong-dev-setup]] |
-| CHANGELOG.md | 817 | c6585f70f5b5b1636fda2ce9ef4c19eb227efdd195c8fbadf5b6faf89ee5987a | [[samong-docs-history]] |
+| CHANGELOG.md | 822 | 2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e | [[samong-docs-history]] |
 | CLAUDE.md | 7 | 0f993f44f016458af94f0d0df23cf7aa08c287e0e0d677569746b4ba3f43d71e | [[samong-dev-setup]] |
 | CODE_OF_CONDUCT.md | 59 | 8ccaa8dafefb590110f1e5d53c30dc032fee3a5f98e1608789a6f11ee908b019 | [[samong-governance-licenses]] |
 | CONTRIBUTING.md | 83 | 3a5c8d4ff0b88a3cc4bc4a38281d727da9d58224b70618f59c914f0396fa9ee3 | [[samong-docs-history]] |
-| Cargo.lock | 4428 | 47c87e40605917a6cd6ca53ffc43fcfa660510c4649791dec22f534764cbdb25 | [[samong-data-manifests]] |
-| Cargo.toml | 133 | b468696c09f679280d6099d8de52978531a0815ee0a24d4f46c7785f22c8f77a | [[samong-data-manifests]], [[samong-project-overview]] |
+| Cargo.lock | 4445 | e58a19b721e16f1c64fb28aaa2c60ebf139085620109dcba208e9eca6dabf850 | [[samong-data-manifests]] |
+| Cargo.toml | 133 | f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde | [[samong-data-manifests]], [[samong-project-overview]] |
 | LICENSE | 202 | 56d01dbc3e7fd656bee3aa33048b76cf49097b326a0b1831dce9af5b9d1ce709 | [[samong-governance-licenses]] |
 | NOTICE | 19 | db95d2ecbe404a04770208175ca22b365aefb8647a89b64bbf239741bb7553ed | [[samong-governance-licenses]] |
 | PLAN.md | 1339 | 789ecf6d63c56c37f38532a4cd29c6cad7548d85710f23f2cd4a1eb93e25336f | [[samong-docs-history]] |
-| README.md | 743 | 29095a1a28b652cb759f1312354284717a3e9e4e60887e93a39fc122f695817e | [[samong-docs-history]] |
+| README.md | 755 | 7a928826791b3bf2bc2ab066dc32ccc48e2fc4360bf38d542aa4d3d55e3294ac | [[samong-docs-history]] |
 | SECURITY.md | 60 | b2fb0d3db2df638f767487b6983e76f196ddf55ed7a9d6e97d93e7155d981610 | [[samong-governance-licenses]] |
-| THIRD-PARTY.md | 78 | d4411065c52377e91cac44e5d7b2edcb59de846d40745d42c450304e1a2f5567 | [[samong-governance-licenses]] |
+| THIRD-PARTY.md | 79 | b5427d268665bc006d7594c9ae359a41dec69a5dd669b480c9e339c8360130fa | [[samong-governance-licenses]] |
 | assets/icon/samong-icon-small.svg | 34 | bba4fb61c5ed66d33cf6c58bcefe7e037eb1dc144c8e08b407e00f210b9b679d | [[samong-site-brand]] |
 | assets/icon/samong-icon.svg | 70 | db32a07445a833f7a7fda15e598ce60bd20adf16d862a11c42ed7b9cc6688351 | [[samong-site-brand]] |
 | build.rs | 66 | 786fd621eb0d25d81e908630b7b8b1959a236657c90915b3bb054ffe444516a3 | [[samong-entrypoints]] |
@@ -44,13 +44,13 @@
 | docs/RELEASE-LESSONS.md | 243 | 5a23a117beb9af0c9a24ae7e8744660cfb952884fa3ee07e2d76560b7e6d4ebf | [[samong-docs-history]] |
 | docs/demo-vault.sh | 139 | 799c362d1a77da0a8014e1cc6f01c00f91dcbbdd02098e2993cc348196032114 | [[samong-delivery-verification]] |
 | docs/screenshots.ps1 | 48 | a89c5fc030d9adb11b2b8f35607494fafcbb52983818f19a5eb84b2f28c44b32 | [[samong-delivery-verification]] |
-| notes/START.md | 69 | d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43 | [[samong-memory-entry]] |
+| notes/START.md | 70 | d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee | [[samong-memory-entry]] |
 | notes/decisions/provider-neutral-memory.md | 71 | 6dde2dba2aad74b9c84890101d3284b137fd014df96a2d59c5e4cc6f48fdac59 | [[samong-memory-status]] |
 | notes/drafts/samong-context-skill-update.md | 86 | 391acc139ebe0e246db7c9e4bd28eb5aa54ef902a739a5a5a85e9bd4b1d9f051 | [[samong-memory-status]] |
 | notes/findings/tokenizer-beyond-thai.md | 71 | 1dc82465941ef38d643a35e566d8c3cbcd36ffecf1b83e9a1794cbb74830bfe1 | [[samong-memory-status]] |
 | notes/handoff/flaky-phase12.md | 44 | b6841111acca2f308357a098d43dcbd795d98e2abc2f776479ca684190949af7 | [[samong-memory-status]] |
 | notes/handoff/next-features.md | 52 | 0286d4b025a791ff9ba2aafaf2cb014d98260b2c23f9ef93598d55cbe80f46e5 | [[samong-memory-status]] |
-| notes/handoff/open-prs.md | 65 | b1cab1f9fb56ef06b658e3c381210c8c050e9b5972c8aea56efd241987ca39b4 | [[samong-memory-status]] |
+| notes/handoff/open-prs.md | 70 | c968e6bd2f9feb99d8a721960cfeba5133a6f564f03906635675ec8614946464 | [[samong-memory-status]] |
 | notes/handoff/unmerged-branches.md | 65 | 60870167c010a39bf27a786451983a737e6c545f35156deb7e7519297f150a6c | [[samong-memory-status]] |
 | packaging/README.md | 101 | 7b843bbfa238b97b8b943e603c5edcedadafcda43cd677e156de5c9239d297a7 | [[samong-delivery-platforms]] |
 | packaging/aur/.SRCINFO | 18 | cecdfc936be8d6547a5d1ad152604be200faeeb3a750cfa477f9a7b8db52de2c | [[samong-delivery-platforms]] |
@@ -61,7 +61,7 @@
 | packaging/check-publish-tree.sh | 74 | 01b1d0c6cbb5e5fe9564b152817419907407301efbdf9c36c729a466b58bbdab | [[samong-delivery-verification]] |
 | packaging/icons/check-exe-icon.py | 148 | 38e68c82ee48a914ea1b057fae0c73fbbdd3afe1b44555c6f16ca4aa1e2c6adb | [[samong-delivery-verification]] |
 | packaging/icons/make-icons.py | 343 | dd03580110dd3498bbb5a21c172c104f2c4e992435f26ded9dc7b49050cd6cd5 | [[samong-delivery-verification]] |
-| packaging/linux/samong.desktop | 16 | f4bbfa75777c6ecb660b936207a5aa818f812ebe39b0cc9a4629fcdcf701482e | [[samong-delivery-platforms]] |
+| packaging/linux/samong.desktop | 16 | 98e4a81546f6c3a24a955e0b10a7f982ea187645f834ee67dde37af908708279 | [[samong-delivery-platforms]] |
 | packaging/macos/make-app.sh | 56 | 9192de1bcfd8af83ad60414b3afed64c3f59ed1863eca93ee1b0d353246a75a5 | [[samong-delivery-platforms]] |
 | packaging/mcpb/README.md | 66 | 4e47675a79dda29f02c864e4414412c76cef85736a00b16524b7f30f73a0bcc7 | [[samong-delivery-platforms]] |
 | packaging/mcpb/build.sh | 94 | 52c29d0d03d159d7874733f33ee26223340a68e2709654f49042646cebed4915 | [[samong-delivery-mcpb]] |
@@ -94,30 +94,30 @@
 - .claude/settings.json — บรรทัด 1–43
 - .devcontainer/devcontainer.json — บรรทัด 1–23
 - .devcontainer/setup.sh — บรรทัด 1–62
-- .gitattributes — บรรทัด 1–19
+- .gitattributes — บรรทัด 1–22
 - .github/ISSUE_TEMPLATE/bug_report.yml — บรรทัด 1–101
 - .github/ISSUE_TEMPLATE/change_proposal.yml — บรรทัด 1–80
 - .github/ISSUE_TEMPLATE/config.yml — บรรทัด 1–15
 - .github/PULL_REQUEST_TEMPLATE.md — บรรทัด 1–39
 - .github/workflows/audit.yml — บรรทัด 1–103
-- .github/workflows/ci.yml — บรรทัด 1–445
+- .github/workflows/ci.yml — บรรทัด 1–460
 - .github/workflows/release.yml — บรรทัด 1–538
 - .github/workflows/tag-release.yml — บรรทัด 1–76
 - .gitignore — บรรทัด 1–23
 - .mcp.json — บรรทัด 1–7
 - AGENTS.md — บรรทัด 1–86
-- CHANGELOG.md — บรรทัด 1–817
+- CHANGELOG.md — บรรทัด 1–822
 - CLAUDE.md — บรรทัด 1–7
 - CODE_OF_CONDUCT.md — บรรทัด 1–59
 - CONTRIBUTING.md — บรรทัด 1–83
-- Cargo.lock — บรรทัด 1–4428
+- Cargo.lock — บรรทัด 1–4445
 - Cargo.toml — บรรทัด 1–133
 - LICENSE — บรรทัด 1–202
 - NOTICE — บรรทัด 1–19
 - PLAN.md — บรรทัด 1–1339
-- README.md — บรรทัด 1–743
+- README.md — บรรทัด 1–755
 - SECURITY.md — บรรทัด 1–60
-- THIRD-PARTY.md — บรรทัด 1–78
+- THIRD-PARTY.md — บรรทัด 1–79
 - assets/icon/samong-icon-small.svg — บรรทัด 1–34
 - assets/icon/samong-icon.svg — บรรทัด 1–70
 - build.rs — บรรทัด 1–66
@@ -127,13 +127,13 @@
 - docs/RELEASE-LESSONS.md — บรรทัด 1–243
 - docs/demo-vault.sh — บรรทัด 1–139
 - docs/screenshots.ps1 — บรรทัด 1–48
-- notes/START.md — บรรทัด 1–69
+- notes/START.md — บรรทัด 1–70
 - notes/decisions/provider-neutral-memory.md — บรรทัด 1–71
 - notes/drafts/samong-context-skill-update.md — บรรทัด 1–86
 - notes/findings/tokenizer-beyond-thai.md — บรรทัด 1–71
 - notes/handoff/flaky-phase12.md — บรรทัด 1–44
 - notes/handoff/next-features.md — บรรทัด 1–52
-- notes/handoff/open-prs.md — บรรทัด 1–65
+- notes/handoff/open-prs.md — บรรทัด 1–70
 - notes/handoff/unmerged-branches.md — บรรทัด 1–65
 - packaging/README.md — บรรทัด 1–101
 - packaging/aur/.SRCINFO — บรรทัด 1–18
@@ -217,9 +217,9 @@
     },
     {
       "path": ".gitattributes",
-      "hash": "1ebcf8be4544a14183d492326af169704cadf8b85261d5a3739c2ed9e6e07dd0",
+      "hash": "6698d6e908f4ca6d323a093e6bae29f0e8545eb6ea26c347898c78fdd069e1f0",
       "start_line": 1,
-      "end_line": 19
+      "end_line": 22
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
@@ -253,9 +253,9 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "hash": "98f814e7deb210b18bedf41f3ec0d4631b55d1a66a8bf76e9c7bdaaeca1d3418",
+      "hash": "e1850b87fc029b2427bf969b243c0dc1470ffff07ac423425d7d8fa6301162da",
       "start_line": 1,
-      "end_line": 445
+      "end_line": 460
     },
     {
       "path": ".github/workflows/release.yml",
@@ -289,9 +289,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "c6585f70f5b5b1636fda2ce9ef4c19eb227efdd195c8fbadf5b6faf89ee5987a",
+      "hash": "2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e",
       "start_line": 1,
-      "end_line": 817
+      "end_line": 822
     },
     {
       "path": "CLAUDE.md",
@@ -313,13 +313,13 @@
     },
     {
       "path": "Cargo.lock",
-      "hash": "47c87e40605917a6cd6ca53ffc43fcfa660510c4649791dec22f534764cbdb25",
+      "hash": "e58a19b721e16f1c64fb28aaa2c60ebf139085620109dcba208e9eca6dabf850",
       "start_line": 1,
-      "end_line": 4428
+      "end_line": 4445
     },
     {
       "path": "Cargo.toml",
-      "hash": "b468696c09f679280d6099d8de52978531a0815ee0a24d4f46c7785f22c8f77a",
+      "hash": "f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde",
       "start_line": 1,
       "end_line": 133
     },
@@ -343,9 +343,9 @@
     },
     {
       "path": "README.md",
-      "hash": "29095a1a28b652cb759f1312354284717a3e9e4e60887e93a39fc122f695817e",
+      "hash": "7a928826791b3bf2bc2ab066dc32ccc48e2fc4360bf38d542aa4d3d55e3294ac",
       "start_line": 1,
-      "end_line": 743
+      "end_line": 755
     },
     {
       "path": "SECURITY.md",
@@ -355,9 +355,9 @@
     },
     {
       "path": "THIRD-PARTY.md",
-      "hash": "d4411065c52377e91cac44e5d7b2edcb59de846d40745d42c450304e1a2f5567",
+      "hash": "b5427d268665bc006d7594c9ae359a41dec69a5dd669b480c9e339c8360130fa",
       "start_line": 1,
-      "end_line": 78
+      "end_line": 79
     },
     {
       "path": "assets/icon/samong-icon-small.svg",
@@ -415,9 +415,9 @@
     },
     {
       "path": "notes/START.md",
-      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
+      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
       "start_line": 1,
-      "end_line": 69
+      "end_line": 70
     },
     {
       "path": "notes/decisions/provider-neutral-memory.md",
@@ -451,9 +451,9 @@
     },
     {
       "path": "notes/handoff/open-prs.md",
-      "hash": "b1cab1f9fb56ef06b658e3c381210c8c050e9b5972c8aea56efd241987ca39b4",
+      "hash": "c968e6bd2f9feb99d8a721960cfeba5133a6f564f03906635675ec8614946464",
       "start_line": 1,
-      "end_line": 65
+      "end_line": 70
     },
     {
       "path": "notes/handoff/unmerged-branches.md",
@@ -517,7 +517,7 @@
     },
     {
       "path": "packaging/linux/samong.desktop",
-      "hash": "f4bbfa75777c6ecb660b936207a5aa818f812ebe39b0cc9a4629fcdcf701482e",
+      "hash": "98e4a81546f6c3a24a955e0b10a7f982ea187645f834ee67dde37af908708279",
       "start_line": 1,
       "end_line": 16
     },

@@ -1,5 +1,11 @@
 # Samong: แผนที่โครงการครบตามขอบเขต MCP
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+ใช้ Tantivy 0.27 และคง Rust 1.88 • เพิ่มบันทึก P4
+
+## บันทึกก่อน P4
+
 ## 18 ธ.ค. 2026 · [[samong-p3-verification]]
 
 เพิ่มโมดูล guidance • ตรวจหลักฐานในผลค้นโดยสำรวจหนึ่งรอบและอ่านไฟล์ต้นทางที่อ้างถึง • MCP เตือนสถานะและหลักฐานในผลค้น พร้อมปฏิเสธการบันทึก credential ที่ตรวจพบ • REST ส่งคำเตือนและ missing_paths พร้อมเชื่อมกราฟข้าม vault ไปที่ไฟล์ • CLI แสดงสถานะโน้ตและไฟล์ที่หาไม่พบ กราฟคงโฟลเดอร์ต้นทาง • ใช้ชื่อ vault ร่วมกับ path ในกราฟรวม • เพิ่มชนิดข้อมูลสถานะ แหล่งข้อมูลและไฟล์ที่หาย • เพิ่มบันทึกตรวจสอบ P3
@@ -122,7 +128,7 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
 - web/src/App.tsx — บรรทัด 1–526
 - web/src/api.ts — บรรทัด 1–195
 - Cargo.toml — บรรทัด 1–133
-- notes/START.md — บรรทัด 1–69
+- notes/START.md — บรรทัด 1–70
 
 ## ความเชื่อมโยง
 
@@ -184,15 +190,15 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
     },
     {
       "path": "Cargo.toml",
-      "hash": "b468696c09f679280d6099d8de52978531a0815ee0a24d4f46c7785f22c8f77a",
+      "hash": "f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde",
       "start_line": 1,
       "end_line": 133
     },
     {
       "path": "notes/START.md",
-      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
+      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
       "start_line": 1,
-      "end_line": 69
+      "end_line": 70
     }
   ]
 }

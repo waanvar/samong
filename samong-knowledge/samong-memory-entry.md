@@ -1,5 +1,11 @@
 # START และทางเข้าองค์ความรู้ข้าม session
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+เพิ่มบันทึก P4
+
+## บันทึกก่อน P4
+
 ## 18 ธ.ค. 2026 · [[samong-p3-verification]]
 
 เพิ่มบันทึกตรวจสอบ P3
@@ -22,7 +28,7 @@ notes/START.md เป็นจุดเริ่มสำหรับagentทุ
 
 ## ไฟล์ที่อ่าน
 
-- notes/START.md — บรรทัด 1–69
+- notes/START.md — บรรทัด 1–70
 
 ## ความเชื่อมโยง
 
@@ -42,9 +48,9 @@ notes/START.md เป็นจุดเริ่มสำหรับagentทุ
   "sources": [
     {
       "path": "notes/START.md",
-      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
+      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
       "start_line": 1,
-      "end_line": 69
+      "end_line": 70
     }
   ]
 }

@@ -1,8 +1,8 @@
 # บัญชีไฟล์และหลักฐานส่วน 2
 
-ตรวจ hash กับ MCP ในสำเนาโครงการวันที่ 18 ธ.ค. 2026
+ตรวจ hash กับ MCP ในสำเนาโครงการวันที่ 19 ธ.ค. 2026
 
-บัญชีหลักฐานวันที่ 18 ธ.ค. 2026 ส่วน 2 จาก2. hashเป็นBLAKE3ของsourceที่MCPอ่าน; อ่านครบช่วง1–total_lines. ชื่อโน้ตในตารางเป็นสรุปรายส่วนที่มีบทวิเคราะห์ ส่วนJSONท้ายโน้ตเป็นcheckpointที่เครื่องตรวจได้. ไม่รวมไฟล์generatedknowledgeเองเพื่อไม่ให้สำรวจวนไม่สิ้นสุด.
+บัญชีหลักฐานวันที่ 19 ธ.ค. 2026 ส่วน 2 จาก2. hashเป็นBLAKE3ของsourceที่MCPอ่าน; อ่านครบช่วง1–total_lines. ชื่อโน้ตในตารางเป็นสรุปรายส่วนที่มีบทวิเคราะห์ ส่วนJSONท้ายโน้ตเป็นcheckpointที่เครื่องตรวจได้. ไม่รวมไฟล์generatedknowledgeเองเพื่อไม่ให้สำรวจวนไม่สิ้นสุด.
 
 | source path | lines | hash | บทวิเคราะห์ |
 |---|---:|---|---|
@@ -32,7 +32,7 @@
 | src/semantic.rs | 523 | 1159272bf16ba34e377ff5de61f8d53f852af45e6888b2cfb8b507f34cbd9db4 | [[samong-module-semantic]] |
 | src/server.rs | 1259 | a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761 | [[samong-live-mcp-validation]], [[samong-module-server]], [[samong-web-search-flow]] |
 | src/thai.rs | 526 | ee28e983a3ba65a696974d7eeff5ed3e9deac584520c4dd02e986963d5e39751 | [[samong-module-thai]] |
-| src/update.rs | 262 | 3ac9a0319a66cc827aafcfc3060421c7afcb705c880cd6010039464b0daceb4f | [[samong-module-update]] |
+| src/update.rs | 278 | 7dda26f096185bbbd98cd5d15543776a81184b65d6beb4245f6b80dae19b2645 | [[samong-module-update]] |
 | src/vault.rs | 592 | 779c183c259556d4cee8cf96f8346f484d0cc6d34ca88f1c66831ce167b329b1 | [[samong-module-vault]] |
 | src/vectors.rs | 447 | 4238aea5536556e5ec39de07af818650e57830e05517427cc09a857f6ab54014 | [[samong-module-vectors]] |
 | src/verify.rs | 328 | 3ef0a74637074441d2b0b3451c26d86e9fc428509079b4091e684de4c22bca17 | [[samong-module-verify]] |
@@ -62,7 +62,7 @@
 | tests/save_note_preconditions.rs | 216 | 99e25b069548081e381c2dc5957546117ede5efe7713e60d155e188b6107968a | [[samong-tests-mcp]] |
 | vercel.json | 34 | ee89bd18a630545f9a1d1c4d11b074380298d571bce248452c57db0747845660 | [[samong-site-brand]] |
 | web/index.html | 32 | 9e67615975f35598fafc5a94ee1f2d6d4bf6de6c96ea9730b94e2809c7a6fbbd | [[samong-ui-design-build]] |
-| web/package-lock.json | 1933 | 13e91a1b1ebb7ece07ab86649b8a43b2a26dfd877bce9843b76b4a22ab03bb4c | [[samong-data-manifests]] |
+| web/package-lock.json | 1933 | a812059679f794ab40fa55251af21f0c294eb9c64286864dff4f5a4cdb257182 | [[samong-data-manifests]] |
 | web/package.json | 30 | 606ab517a28f1bf271cf99c2d43d20ef60ac65052da8875d8ebd7fd6298b3384 | [[samong-ui-design-build]] |
 | web/src/App.tsx | 526 | acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8 | [[samong-live-mcp-validation]], [[samong-note-opening-responsive]], [[samong-ui-app]] |
 | web/src/api.ts | 195 | 0fb94d37c88a7a913ffdfaa49fedf70076efc69d0b3fbe9716425e14f9563d71 | [[samong-live-mcp-validation]], [[samong-web-search-flow]] |
@@ -119,7 +119,7 @@
 - src/semantic.rs — บรรทัด 1–523
 - src/server.rs — บรรทัด 1–1259
 - src/thai.rs — บรรทัด 1–526
-- src/update.rs — บรรทัด 1–262
+- src/update.rs — บรรทัด 1–278
 - src/vault.rs — บรรทัด 1–592
 - src/vectors.rs — บรรทัด 1–447
 - src/verify.rs — บรรทัด 1–328
@@ -351,9 +351,9 @@
     },
     {
       "path": "src/update.rs",
-      "hash": "3ac9a0319a66cc827aafcfc3060421c7afcb705c880cd6010039464b0daceb4f",
+      "hash": "7dda26f096185bbbd98cd5d15543776a81184b65d6beb4245f6b80dae19b2645",
       "start_line": 1,
-      "end_line": 262
+      "end_line": 278
     },
     {
       "path": "src/vault.rs",
@@ -531,7 +531,7 @@
     },
     {
       "path": "web/package-lock.json",
-      "hash": "13e91a1b1ebb7ece07ab86649b8a43b2a26dfd877bce9843b76b4a22ab03bb4c",
+      "hash": "a812059679f794ab40fa55251af21f0c294eb9c64286864dff4f5a4cdb257182",
       "start_line": 1,
       "end_line": 1933
     },

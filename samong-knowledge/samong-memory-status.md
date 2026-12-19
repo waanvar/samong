@@ -1,5 +1,11 @@
 # การตัดสินใจ งานส่งต่อ และข้อมูลที่อาจล้าสมัย
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+ตรวจสถานะงานเดิมด้วยสำเนาไบนารีสองรุ่นแล้ว
+
+## บันทึกก่อน P4
+
 ## 18 ธ.ค. 2026 · [[samong-p3-verification]]
 
 ทำข้อเสนอ 1–3 แล้วใน branch งาน
@@ -23,7 +29,7 @@ provider-neutral-memory active อธิบายAGENTSสำเนาเดี�
 - notes/findings/tokenizer-beyond-thai.md — บรรทัด 1–71
 - notes/handoff/flaky-phase12.md — บรรทัด 1–44
 - notes/handoff/next-features.md — บรรทัด 1–52
-- notes/handoff/open-prs.md — บรรทัด 1–65
+- notes/handoff/open-prs.md — บรรทัด 1–70
 - notes/handoff/unmerged-branches.md — บรรทัด 1–65
 
 ## ความเชื่อมโยง
@@ -75,9 +81,9 @@ provider-neutral-memory active อธิบายAGENTSสำเนาเดี�
     },
     {
       "path": "notes/handoff/open-prs.md",
-      "hash": "b1cab1f9fb56ef06b658e3c381210c8c050e9b5972c8aea56efd241987ca39b4",
+      "hash": "c968e6bd2f9feb99d8a721960cfeba5133a6f564f03906635675ec8614946464",
       "start_line": 1,
-      "end_line": 65
+      "end_line": 70
     },
     {
       "path": "notes/handoff/unmerged-branches.md",

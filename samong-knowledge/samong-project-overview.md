@@ -1,5 +1,11 @@
 # ภาพรวมโครงการ Samong — project overview architecture
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+ใช้ Tantivy 0.27 และคง Rust 1.88
+
+## บันทึกก่อน P4
+
 ## 18 ธ.ค. 2026 · [[samong-p3-verification]]
 
 เพิ่มโมดูล guidance
@@ -49,7 +55,7 @@ semantic เป็น optional feature และ default features ว่าง �
     },
     {
       "path": "Cargo.toml",
-      "hash": "b468696c09f679280d6099d8de52978531a0815ee0a24d4f46c7785f22c8f77a",
+      "hash": "f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde",
       "start_line": 1,
       "end_line": 133
     }

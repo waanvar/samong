@@ -1,5 +1,11 @@
 # คู่มือ ประวัติ และสถานะความรู้
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+แก้ขอบเขต updater และ WinGet พร้อมขั้นตอนสำรองและกู้คืน vault • บันทึกการเปลี่ยน updater และ dependency ใน Unreleased
+
+## บันทึกก่อน P4
+
 ## 18 ธ.ค. 2026 · [[samong-p3-verification]]
 
 P3 อยู่ใน Unreleased • เพิ่มขอบเขตการตรวจ secret และการตรวจแหล่งข้อมูล
@@ -25,8 +31,8 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
 ## ไฟล์ที่อ่าน
 
 - CONTRIBUTING.md — บรรทัด 1–83
-- README.md — บรรทัด 1–743
-- CHANGELOG.md — บรรทัด 1–817
+- README.md — บรรทัด 1–755
+- CHANGELOG.md — บรรทัด 1–822
 - PLAN.md — บรรทัด 1–1339
 - docs/AI-AGENT.md — บรรทัด 1–383
 - docs/RELEASE-LESSONS.md — บรรทัด 1–243
@@ -56,15 +62,15 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
     },
     {
       "path": "README.md",
-      "hash": "29095a1a28b652cb759f1312354284717a3e9e4e60887e93a39fc122f695817e",
+      "hash": "7a928826791b3bf2bc2ab066dc32ccc48e2fc4360bf38d542aa4d3d55e3294ac",
       "start_line": 1,
-      "end_line": 743
+      "end_line": 755
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "c6585f70f5b5b1636fda2ce9ef4c19eb227efdd195c8fbadf5b6faf89ee5987a",
+      "hash": "2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e",
       "start_line": 1,
-      "end_line": 817
+      "end_line": 822
     },
     {
       "path": "PLAN.md",

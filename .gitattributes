@@ -12,6 +12,9 @@
 # core.autocrlf setting.
 packaging/aur/.SRCINFO  text eol=lf
 packaging/aur/PKGBUILD  text eol=lf
+# The stage verifier checks the Icon line exactly, including in a Windows
+# checkout copied into WSL.
+packaging/linux/samong.desktop text eol=lf
 *.sh                    text eol=lf
 
 # Rasterised brand assets and the share card: binary, never touched by eol rules.

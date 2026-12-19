@@ -36,14 +36,15 @@ font at all.
 
 ## Rust dependencies
 
-Resolved versions and their license texts are in `Cargo.lock`; the direct
-dependencies are:
+Resolved versions are in `Cargo.lock`. License texts are distributed with the
+individual crates. Direct dependencies include:
 
 | Crate | Purpose | License |
 |---|---|---|
 | [nlpo3](https://github.com/PyThaiNLP/nlpo3) | Thai word segmentation (newmm) | Apache-2.0 |
 | [tempfile](https://github.com/Stebalien/tempfile) | Staging vault migrations | Apache-2.0 / MIT |
 | [tantivy](https://github.com/quickwit-oss/tantivy) | Full-text search index | MIT |
+| [fastembed](https://github.com/Anush008/fastembed-rs) | Optional local embeddings (`semantic` feature) | Apache-2.0 |
 | [redb](https://github.com/cberner/redb) | Embedded key-value store (link graph) | Apache-2.0 / MIT |
 | [axum](https://github.com/tokio-rs/axum) | HTTP + WebSocket server | MIT |
 | [tokio](https://github.com/tokio-rs/tokio) | Async runtime | MIT |

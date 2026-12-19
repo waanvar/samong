@@ -1,5 +1,11 @@
 # CI และเส้นทาง release
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+เพิ่ม Windows และ macOS ใน CI พร้อม build เว็บก่อนทดสอบ Rust
+
+## บันทึกก่อน P4
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 CI รัน npm test สำหรับการบันทึกร่าง
@@ -12,7 +18,7 @@ CI แยก stable test/clippy/fmt, MSRV จาก Cargo.toml, semantic feature
 
 ## ไฟล์ที่อ่าน
 
-- .github/workflows/ci.yml — บรรทัด 1–445
+- .github/workflows/ci.yml — บรรทัด 1–460
 - .github/workflows/release.yml — บรรทัด 1–538
 - .github/workflows/audit.yml — บรรทัด 1–103
 - .github/workflows/tag-release.yml — บรรทัด 1–76
@@ -36,9 +42,9 @@ CI แยก stable test/clippy/fmt, MSRV จาก Cargo.toml, semantic feature
   "sources": [
     {
       "path": ".github/workflows/ci.yml",
-      "hash": "98f814e7deb210b18bedf41f3ec0d4631b55d1a66a8bf76e9c7bdaaeca1d3418",
+      "hash": "e1850b87fc029b2427bf969b243c0dc1470ffff07ac423425d7d8fa6301162da",
       "start_line": 1,
-      "end_line": 445
+      "end_line": 460
     },
     {
       "path": ".github/workflows/release.yml",

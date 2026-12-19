@@ -1,5 +1,11 @@
 # แพ็กเกจ Windows Linux และ macOS
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+ยืนยันว่า Icon=samong ผ่าน verify-stage เมื่อคง LF
+
+## บันทึกก่อน P4
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 AUR generator ดึง tag/digest แล้วแก้ pkgver/archive/checksum พร้อม reset pkgrel=1; --check เปรียบเทียบ LF-normalized แต่ .SRCINFO ต้องสร้างบน Arch. PKGBUILD x86_64 ลง 4 binaries, desktop, hicolor 8 sizes, license/notices/docs และไม่ strip/debug. Winget generator สร้าง 3 YAML ตาม version, digest uppercase, release date จาก tag พร้อม fallback วันที่ committed; checksum ยังต้อง fetch แม้ date fallback. Manifest 0.7.0 เป็น Windows x64 ZIP portable aliases 4 ตัว. GH token ส่งเฉพาะ api.github.com. macOS make-app คัด launcher เข้า bundle, plist version/icon/minOS11/LSUIElement; Linux desktop ใช้ PATH และ theme icon. README ระบุ unsigned binaries และสถานะ publishing แบบมีเงื่อนไข; ไม่ใช้เอกสารเก่ายืนยันสถานะ store ปัจจุบัน.
@@ -29,6 +35,7 @@ AUR generator ดึง tag/digest แล้วแก้ pkgver/archive/checksum
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -103,7 +110,7 @@ AUR generator ดึง tag/digest แล้วแก้ pkgver/archive/checksum
     },
     {
       "path": "packaging/linux/samong.desktop",
-      "hash": "f4bbfa75777c6ecb660b936207a5aa818f812ebe39b0cc9a4629fcdcf701482e",
+      "hash": "98e4a81546f6c3a24a955e0b10a7f982ea187645f834ee67dde37af908708279",
       "start_line": 1,
       "end_line": 16
     },

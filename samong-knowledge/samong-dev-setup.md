@@ -1,5 +1,11 @@
 # สภาพแวดล้อมพัฒนาและสัญญาการทำงาน
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+กำหนด samong.desktop เป็น LF แม้ checkout บน Windows
+
+## บันทึกก่อน P4
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - กันรายการไฟล์ packaging ชั่วคราวออกจาก Git
@@ -14,7 +20,7 @@ AGENTS เป็นกฎกลางและ CLAUDE import กฎเดีย�
 - .claude/settings.json — บรรทัด 1–43
 - .devcontainer/devcontainer.json — บรรทัด 1–23
 - .devcontainer/setup.sh — บรรทัด 1–62
-- .gitattributes — บรรทัด 1–19
+- .gitattributes — บรรทัด 1–22
 - .gitignore — บรรทัด 1–23
 - .mcp.json — บรรทัด 1–7
 - AGENTS.md — บรรทัด 1–86
@@ -65,9 +71,9 @@ AGENTS เป็นกฎกลางและ CLAUDE import กฎเดีย�
     },
     {
       "path": ".gitattributes",
-      "hash": "1ebcf8be4544a14183d492326af169704cadf8b85261d5a3739c2ed9e6e07dd0",
+      "hash": "6698d6e908f4ca6d323a093e6bae29f0e8545eb6ea26c347898c78fdd069e1f0",
       "start_line": 1,
-      "end_line": 19
+      "end_line": 22
     },
     {
       "path": ".gitignore",

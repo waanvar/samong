@@ -1,5 +1,11 @@
 # P2.1 และ P2.2 บน Windows · 18 ธ.ค. 2026
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+เพิ่ม Windows และ macOS ใน CI พร้อม build เว็บก่อนทดสอบ Rust • บันทึกการเปลี่ยน updater และ dependency ใน Unreleased • แก้ขอบเขต updater และ WinGet พร้อมขั้นตอนสำรองและกู้คืน vault • เพิ่มบันทึก P4
+
+## บันทึกก่อน P4
+
 ## 18 ธ.ค. 2026 · [[samong-p3-verification]]
 
 P3 อยู่ใน Unreleased • เพิ่มบันทึกตรวจสอบ P3 • ทำข้อเสนอ 1–3 แล้วใน branch งาน • INDEX_VERSION เป็น 5 เพื่อสร้างดัชนีใหม่สำหรับการค้นหลายภาษา • MCP เตือนสถานะและหลักฐานในผลค้น พร้อมปฏิเสธการบันทึก credential ที่ตรวจพบ • เพิ่มข้อมูลสถานะและหลักฐานหลังจัดอันดับ • SearchHit เพิ่ม superseded_by กับ stale_sources • REST ส่งคำเตือนและ missing_paths พร้อมเชื่อมกราฟข้าม vault ไปที่ไฟล์ • ใช้ตำแหน่งอักขระกับ Han, kana, ลาว เขมร พม่า และเก็บเครื่องหมายประกอบในคำ • ทดสอบกราฟข้าม vault และ doctor ผ่าน REST • ใช้ชื่อ vault ร่วมกับ path ในกราฟรวม • เพิ่มชนิดข้อมูลสถานะ แหล่งข้อมูลและไฟล์ที่หาย
@@ -24,10 +30,10 @@ P3 อยู่ใน Unreleased • เพิ่มบันทึกตรว�
 
 ## ไฟล์ที่เปลี่ยน
 
-- .github/workflows/ci.yml — บรรทัด 1–445
-- CHANGELOG.md — บรรทัด 1–817
-- README.md — บรรทัด 1–743
-- notes/START.md — บรรทัด 1–69
+- .github/workflows/ci.yml — บรรทัด 1–460
+- CHANGELOG.md — บรรทัด 1–822
+- README.md — บรรทัด 1–755
+- notes/START.md — บรรทัด 1–70
 - notes/handoff/flaky-phase12.md — บรรทัด 1–44
 - notes/handoff/next-features.md — บรรทัด 1–52
 - notes/handoff/unmerged-branches.md — บรรทัด 1–65
@@ -60,27 +66,27 @@ P3 อยู่ใน Unreleased • เพิ่มบันทึกตรว�
   "sources": [
     {
       "path": ".github/workflows/ci.yml",
-      "hash": "98f814e7deb210b18bedf41f3ec0d4631b55d1a66a8bf76e9c7bdaaeca1d3418",
+      "hash": "e1850b87fc029b2427bf969b243c0dc1470ffff07ac423425d7d8fa6301162da",
       "start_line": 1,
-      "end_line": 445
+      "end_line": 460
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "c6585f70f5b5b1636fda2ce9ef4c19eb227efdd195c8fbadf5b6faf89ee5987a",
+      "hash": "2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e",
       "start_line": 1,
-      "end_line": 817
+      "end_line": 822
     },
     {
       "path": "README.md",
-      "hash": "29095a1a28b652cb759f1312354284717a3e9e4e60887e93a39fc122f695817e",
+      "hash": "7a928826791b3bf2bc2ab066dc32ccc48e2fc4360bf38d542aa4d3d55e3294ac",
       "start_line": 1,
-      "end_line": 743
+      "end_line": 755
     },
     {
       "path": "notes/START.md",
-      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
+      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
       "start_line": 1,
-      "end_line": 69
+      "end_line": 70
     },
     {
       "path": "notes/handoff/flaky-phase12.md",

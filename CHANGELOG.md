@@ -8,6 +8,11 @@ lineage rather than pretending this is the first shape the project took.
 
 ## Unreleased
 
+- Update the desktop launcher with the CLI, server and MCP binaries. The
+  updater stops on the first failure and replaces the CLI last for retries.
+  Previously updated files are not rolled back.
+- Update Tantivy to 0.27 and refresh the web build dependencies.
+
 - Search flags superseded decisions and changed or unverifiable source evidence
   without changing the ranking. Checking evidence can add a project walk.
 - Doctor lists missing inline source paths. MCP rejects likely credentials on

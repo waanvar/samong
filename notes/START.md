@@ -31,6 +31,7 @@ Samong: knowledge base แบบ local-first สำหรับโน้ต Mark
 - [[samong-p2-verification]] — ผลตรวจการบันทึก การสร้างดัชนีและงานสาม branch วันที่ 18 ธ.ค. 2026
 - [[unmerged-branches]] — รวมทั้งสาม branch ใน codex/storage-handoff แล้ว
 - [[samong-p3-verification]] — สถานะโน้ต หลักฐาน doctor การค้นหลายภาษา กราฟ และผลทดสอบ P3
+- [[samong-p4-verification]] — ตรวจ dependency, updater, package และการทดสอบข้ามระบบก่อนย้ายข้อมูลหรือออกเวอร์ชัน
 - [[next-features]] — ข้อเสนอและสถานะการพัฒนา
 - [[flaky-phase12]] — แยก registry แล้วและติดตามผล
 

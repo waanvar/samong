@@ -1,5 +1,11 @@
 # รายงานสำรวจครบและตรวจ checkpoint ข้าม session
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+เพิ่มบันทึก P4
+
+## บันทึกก่อน P4
+
 ## 18 ธ.ค. 2026 · [[samong-p3-verification]]
 
 ตรวจหลักฐานในผลค้นโดยสำรวจหนึ่งรอบและอ่านไฟล์ต้นทางที่อ้างถึง • MCP เตือนสถานะและหลักฐานในผลค้น พร้อมปฏิเสธการบันทึก credential ที่ตรวจพบ • ตรวจคำเตือนเมื่อไฟล์ที่อ้างในโน้ตถูกแก้ • เพิ่มบันทึกตรวจสอบ P3
@@ -123,9 +129,9 @@ Vault root; UTF-8 text up to 1 MiB. Gitignore and .samongignore apply. Dependenc
     },
     {
       "path": "notes/START.md",
-      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
+      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
       "start_line": 1,
-      "end_line": 69
+      "end_line": 70
     }
   ]
 }

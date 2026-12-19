@@ -75,10 +75,10 @@ scoop bucket add samong https://github.com/waanvar/scoop-samong
 scoop install samong
 ```
 
-Once the winget submission is accepted this becomes `winget install Waanvar.Samong`
-with nothing to add first, since winget ships with Windows. The manifests are in
-`packaging/winget/`, CI installs from them on every push, and each release opens the
-pull request to Microsoft on its own; what is left is Microsoft accepting it.
+Check availability with `winget show --id Waanvar.Samong --exact --source winget`.
+If there is no match, use Scoop above. CI checks the local manifests in
+`packaging/winget/`. A successful local check does not mean the package has
+been accepted into Microsoft's public catalog.
 **If you are on Windows and want to avoid the SmartScreen warning below, this
 section is the answer** — not the download links.
 
@@ -403,9 +403,16 @@ its own provenance, and a record kept elsewhere could only drift away from it.
 
 ### Updating
 
-`samong update` downloads the latest GitHub release and replaces all three
-binaries (samong / samong-server / samong-mcp) in place — including the embedded
-web UI. `samong update --check` reports whether a newer version exists without
+`samong update` downloads the latest GitHub release. Through 0.7.0 it replaces
+the CLI, server and MCP binaries only. To refresh the desktop launcher too,
+replace the whole extracted distribution with the new archive.
+
+The unreleased updater also replaces `samong-app` and an existing Windows
+`Open Samong.exe` beside the CLI. Close running programs first. If an update
+fails partway, earlier files may already have changed. The CLI is replaced
+last so the same command can retry. Replace the macOS app bundle separately.
+
+`samong update --check` reports whether a newer version exists without
 installing, and `samong-server start` prints a one-line notice when an update is
 available (best-effort; never blocks, never fails offline).
 
@@ -650,18 +657,23 @@ Embeddings require a semantic build and a separate `samong embed`.
 
 New vaults use `.samong/`. Existing vaults with `.brain/`, `samong.toml` or
 `samong-knowledge/` keep their layout until migration. Stop writers and
-watchers, then run these commands in the vault root with the updated CLI.
+watchers. Back up the complete vault outside the project, including ignored
+files, and verify that the backup can be read. Test on a disposable copy
+first. With the updated CLI, preview the changes from the vault root.
 
 ```sh
 samong migrate --dry-run
-samong migrate
 ```
 
-The preview reads the source files without writing. Migration copies the
+The preview reads the source files without writing. Only after reviewing it,
+run `samong migrate` to change the layout. Migration copies the
 manifest and the entire configured `<notes_dir>/samong-knowledge/` tree,
 checks the copies, archives originals including `.brain/` in `.samong/backup/`
 and rebuilds search and links. Retry the same command after interruption.
-Conflicts stop migration. Keep the backup until you have checked the result.
+Conflicts stop migration. Run `samong doctor`, compare note contents and
+check representative searches and links. Keep both backups until verified.
+To roll back, stop writers and restore the entire external backup into a
+separate directory. Preserve any post-migration edits before switching back.
 Ordinary notes stay in place. Update explicit paths in external tools and
 Markdown links to moved files. Title-based wikilinks retain their targets.
 Run `samong embed` again for changed note keys if using semantic search.

@@ -1,5 +1,11 @@
 # อัปเดต executable จาก release — update module
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+อัปเดต launcher ด้วย หยุดเมื่อเกิดข้อผิดพลาดและเปลี่ยน CLI ท้ายสุดเพื่อให้ลองซ้ำได้
+
+## บันทึกก่อน P4
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## การตรวจและดาวน์โหลด
@@ -16,7 +22,7 @@ latest_version อ่าน GitHub ReleaseList ของ waanvar/samong; notify_
 
 ## ไฟล์ที่อ่าน
 
-- src/update.rs — บรรทัด 1–262
+- src/update.rs — บรรทัด 1–278
 
 ## ความเชื่อมโยง
 
@@ -27,6 +33,7 @@ latest_version อ่าน GitHub ReleaseList ของ waanvar/samong; notify_
 ## ส่วนที่ยังไม่ทราบและข้อจำกัด
 
 เป็นการวิเคราะห์ source แบบ static; ไม่ได้ยืนยันทุก branch ขณะรัน และไม่ถือว่าการสรุปครบไฟล์พิสูจน์พฤติกรรมครบทุก environment
+
 ## Source evidence
 
 ```json
@@ -35,9 +42,9 @@ latest_version อ่าน GitHub ReleaseList ของ waanvar/samong; notify_
   "sources": [
     {
       "path": "src/update.rs",
-      "hash": "3ac9a0319a66cc827aafcfc3060421c7afcb705c880cd6010039464b0daceb4f",
+      "hash": "7dda26f096185bbbd98cd5d15543776a81184b65d6beb4245f6b80dae19b2645",
       "start_line": 1,
-      "end_line": 262
+      "end_line": 278
     }
   ]
 }

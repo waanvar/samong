@@ -1,5 +1,11 @@
 # การรายงานปัญหาและขอบเขตสิทธิ์ไฟล์
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+ระบุ fastembed เป็น dependency ทางเลือก
+
+## บันทึกก่อน P4
+
 ## ตรวจโค้ดวันที่ 17 ธ.ค. 2026
 
 - รายการ dependency ระบุ tempfile ที่ใช้ในขั้นตอนเตรียมย้ายข้อมูล
@@ -14,7 +20,7 @@ CODE_OF_CONDUCT ครอบคลุมพื้นที่โครงกา�
 - SECURITY.md — บรรทัด 1–60
 - LICENSE — บรรทัด 1–202
 - NOTICE — บรรทัด 1–19
-- THIRD-PARTY.md — บรรทัด 1–78
+- THIRD-PARTY.md — บรรทัด 1–79
 - site/brand/LICENSE — บรรทัด 1–59
 - site/fonts/LICENSE-Bai-Jamjuree.txt — บรรทัด 1–93
 - site/fonts/LICENSE-IBM-Plex-Mono.txt — บรรทัด 1–93
@@ -61,9 +67,9 @@ CODE_OF_CONDUCT ครอบคลุมพื้นที่โครงกา�
     },
     {
       "path": "THIRD-PARTY.md",
-      "hash": "d4411065c52377e91cac44e5d7b2edcb59de846d40745d42c450304e1a2f5567",
+      "hash": "b5427d268665bc006d7594c9ae359a41dec69a5dd669b480c9e339c8360130fa",
       "start_line": 1,
-      "end_line": 78
+      "end_line": 79
     },
     {
       "path": "site/brand/LICENSE",

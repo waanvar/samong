@@ -1,5 +1,11 @@
 # P3 · ความน่าเชื่อถือของความจำและการค้นหา
 
+## 19 ธ.ค. 2026 · [[samong-p4-verification]]
+
+บันทึกการเปลี่ยน updater และ dependency ใน Unreleased • เพิ่มบันทึก P4
+
+## บันทึกก่อน P4
+
 ตรวจบน Windows วันที่ 18 ธ.ค. 2026 ใน branch codex/storage-handoff ใช้ registry และ vault ชั่วคราว ไม่ย้ายข้อมูลจริงหรือออก release ดู [[samong-p2-verification]] สำหรับงานก่อนหน้านี้
 
 ## พฤติกรรมที่เปลี่ยน
@@ -71,9 +77,9 @@ MCP survey_project ในสำเนาโครงการตรวจ 186 �
 
 ## ไฟล์ที่เปลี่ยน
 
-- CHANGELOG.md — บรรทัด 1–817
+- CHANGELOG.md — บรรทัด 1–822
 - docs/AI-AGENT.md — บรรทัด 1–383
-- notes/START.md — บรรทัด 1–69
+- notes/START.md — บรรทัด 1–70
 - notes/handoff/next-features.md — บรรทัด 1–52
 - src/cli.rs — บรรทัด 1–1613
 - src/exploration.rs — บรรทัด 1–656
@@ -105,9 +111,9 @@ MCP survey_project ในสำเนาโครงการตรวจ 186 �
   "sources": [
     {
       "path": "CHANGELOG.md",
-      "hash": "c6585f70f5b5b1636fda2ce9ef4c19eb227efdd195c8fbadf5b6faf89ee5987a",
+      "hash": "2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e",
       "start_line": 1,
-      "end_line": 817
+      "end_line": 822
     },
     {
       "path": "docs/AI-AGENT.md",
@@ -117,9 +123,9 @@ MCP survey_project ในสำเนาโครงการตรวจ 186 �
     },
     {
       "path": "notes/START.md",
-      "hash": "d30ec97ce5051ceca9bb4b97edfc8407cd1e52b36a5b149d0d956f8ac802fd43",
+      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
       "start_line": 1,
-      "end_line": 69
+      "end_line": 70
     },
     {
       "path": "notes/handoff/next-features.md",
