@@ -1,5 +1,9 @@
 # ปฏิบัติการร่วมของ CLI เว็บ และ AI — ops module
 
+## Review PR #17
+
+resolve_key ปฏิเสธ .brain และ .samong-stage-* ที่ระดับราก รวมถึง .samong นอก memory โดยตรวจชื่อพื้นที่สงวนแบบไม่แยกตัวพิมพ์ ASCII
+
 ## 18 ธ.ค. 2026 · [[samong-p3-verification]]
 
 เพิ่มข้อมูลสถานะและหลักฐานหลังจัดอันดับ
@@ -36,7 +40,7 @@ Inline tests ตรวจ failedwriteไม่ทำลายของเดิ�
 
 ## ไฟล์ที่อ่าน
 
-- src/ops.rs — บรรทัด 1–704
+- src/ops.rs — บรรทัด 1–703
 
 ## ความเชื่อมโยง
 
@@ -59,9 +63,9 @@ Inline tests ตรวจ failedwriteไม่ทำลายของเดิ�
   "sources": [
     {
       "path": "src/ops.rs",
-      "hash": "dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c",
+      "hash": "26c80bdab5b5e559bfeac7cdceea78c783be4498ec981135dbaf878c61532633",
       "start_line": 1,
-      "end_line": 704
+      "end_line": 703
     }
   ]
 }

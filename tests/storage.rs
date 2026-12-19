@@ -97,6 +97,8 @@ fn reserved_storage_is_case_insensitive_and_cannot_be_indexed_as_notes() {
     .unwrap();
     assert!(Scope::load(root).is_err());
     assert!(samong::ops::resolve_key(root, ".SAMONG/backup/a.md").is_err());
+    assert!(samong::ops::resolve_key(root, ".SAMONG-stage-old/a.md").is_err());
+    assert!(samong::ops::resolve_key(root, ".BRAIN/a.md").is_err());
 }
 
 #[test]
@@ -145,6 +147,40 @@ fn retry_after_archiving_checks_config_before_moving_the_old_index() {
 }
 
 #[test]
+fn ignore_negations_cannot_publish_backups_or_staging_copies() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = &dir.path().join("vault");
+    for folder in [
+        ".samong/backup",
+        ".samong-stage-test/memory",
+        ".samong/memory",
+    ] {
+        fs::create_dir_all(root.join(folder)).unwrap();
+        fs::write(root.join(folder).join("Note.md"), folder).unwrap();
+    }
+    fs::write(root.join(".samong/config.toml"), "[vault]\nlicense='MIT'").unwrap();
+    fs::write(root.join(".samongignore"), "!*/\n!**/*.md\n").unwrap();
+    let packed = dir.path().join("packed");
+    run(root, &["pack", packed.to_str().unwrap()], true);
+    assert!(packed.join(".samong/memory/Note.md").is_file());
+    assert!(!packed.join(".samong/backup").exists());
+    assert!(!packed.join(".samong-stage-test").exists());
+}
+
+#[test]
+fn migration_does_not_archive_reference_directories() {
+    let dir = tempfile::tempdir().unwrap();
+    let root = &dir.path().join("vault");
+    fs::create_dir_all(root.join(".brain/docs")).unwrap();
+    fs::write(root.join(".brain/docs/Manual.md"), "reference").unwrap();
+    fs::write(root.join("samong.toml"), "[scope]\ninclude=['.brain/docs']").unwrap();
+    run(root, &["migrate", "--dry-run"], false);
+    run(root, &["migrate"], false);
+    assert!(root.join(".brain/docs/Manual.md").is_file());
+    assert!(!root.join(".samong").exists());
+}
+
+#[test]
 fn migrated_references_cannot_be_edited_or_packed_by_default() {
     let dir = tempfile::tempdir().unwrap();
     let root = &dir.path().join("vault");
@@ -152,12 +188,15 @@ fn migrated_references_cannot_be_edited_or_packed_by_default() {
     fs::create_dir_all(root.join("samong-knowledge")).unwrap();
     fs::write(
         root.join("samong.toml"),
-        "[vault]\nlicense='MIT'\n[scope]\ninclude=['vendor/tools']",
+        "[vault]\nlicense='MIT'\n[scope]\ninclude=['vendor//./tools/']",
     )
     .unwrap();
     fs::write(root.join("vendor/tools/Manual.md"), "reference").unwrap();
     fs::write(root.join("samong-knowledge/Own.md"), "local").unwrap();
     run(root, &["migrate"], true);
+    assert!(Scope::load(root)
+        .unwrap()
+        .is_reference("vendor/tools/Manual.md"));
     let output = Command::new(env!("CARGO_BIN_EXE_samong"))
         .current_dir(root)
         .env("SAMONG_CONFIG_DIR", dir.path().join("registry"))

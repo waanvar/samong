@@ -1,5 +1,9 @@
 # ขอบเขตโน้ตและ dependency reference — scope module
 
+## Review PR #17
+
+คำนวณ prefix ของ scope.include จากส่วนประกอบพาธเหมือน note key เพื่อให้ vendor//./tools/ ยังเป็น reference กฎเปิดโฟลเดอร์ซ่อนใน .samongignore จะไม่ทำให้ไฟล์สำรองหรือสำเนาระหว่างย้ายถูกนำไป pack
+
 ## 18 ธ.ค. 2026 · [[samong-p2-verification]]
 
 อ่าน [search] words และตรวจชื่อโฟลเดอร์อ้างอิงแบบไม่แยกตัวพิมพ์ ASCII บน Windows และ macOS
@@ -30,7 +34,7 @@ audit เดิน tree อีกชุดนับ Markdown ที่ถูก�
 
 ## ไฟล์ที่อ่าน
 
-- src/scope.rs — บรรทัด 1–1143
+- src/scope.rs — บรรทัด 1–1156
 
 ## ความเชื่อมโยง
 
@@ -52,9 +56,9 @@ audit เดิน tree อีกชุดนับ Markdown ที่ถูก�
   "sources": [
     {
       "path": "src/scope.rs",
-      "hash": "8def69b4420a19121c7440cc670f43259a6f6a0d9862374bb2cac73a81d1e4f4",
+      "hash": "2d6493714dac029128b9bb62594520bfbda131cc804f8d94f56f51c2b0ff47d7",
       "start_line": 1,
-      "end_line": 1143
+      "end_line": 1156
     }
   ]
 }

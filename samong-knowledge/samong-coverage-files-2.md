@@ -24,10 +24,10 @@
 | src/lib.rs | 34 | a7a5c7572e45ad0694912cf440cc41c1a0d9b426d60c30412ed71278c6c78e16 | [[samong-entrypoints]], [[samong-project-overview]] |
 | src/main.rs | 3 | 08dc429964f10a601e38f9ec0476cfd3c2f5f7da0555210ed95cd3dd0570e56f | [[samong-entrypoints]] |
 | src/mcp.rs | 856 | bb8aebcfdb65e7deaef653526ead4d7bcbfffee5834a5660a5cf7cb46ff35fea | [[samong-live-mcp-validation]], [[samong-module-mcp]], [[samong-project-discovery]], [[samong-web-search-flow]] |
-| src/ops.rs | 704 | dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c | [[samong-module-ops]] |
+| src/ops.rs | 703 | 26c80bdab5b5e559bfeac7cdceea78c783be4498ec981135dbaf878c61532633 | [[samong-module-ops]] |
 | src/provenance.rs | 181 | d5cb552752b9e07b00201e40e22c4da9bc0b44ab65a8bb26902d33b279b9b9d3 | [[samong-module-provenance]] |
 | src/registry.rs | 178 | 9e22cac5101df1107ab1d7d3b34fb3aa896f23e256e738f931ace6ee50564721 | [[samong-module-registry]] |
-| src/scope.rs | 1143 | 8def69b4420a19121c7440cc670f43259a6f6a0d9862374bb2cac73a81d1e4f4 | [[samong-module-scope]] |
+| src/scope.rs | 1156 | 2d6493714dac029128b9bb62594520bfbda131cc804f8d94f56f51c2b0ff47d7 | [[samong-module-scope]] |
 | src/search.rs | 1068 | f09221e3fa2720c01a19541ff6ef37bb9dea5cb3b1586429a6cf99a7da7537a8 | [[samong-module-search]] |
 | src/semantic.rs | 523 | 1159272bf16ba34e377ff5de61f8d53f852af45e6888b2cfb8b507f34cbd9db4 | [[samong-module-semantic]] |
 | src/server.rs | 1259 | a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761 | [[samong-live-mcp-validation]], [[samong-module-server]], [[samong-web-search-flow]] |
@@ -83,7 +83,7 @@
 | web/tsconfig.json | 20 | ae581aa6cf65763effb3060cb2c7bfddc7e1506a652ec783de7fcf4aa2f21caf | [[samong-ui-design-build]] |
 | web/vite.config.ts | 13 | ce658b7a4b0d5ad8838bbdc6c404d5c72d545ae0e22d4fdf273e49c74c209ae3 | [[samong-ui-design-build]] |
 | src/storage.rs | 278 | 0530155a6b8d7ea800aefa6b282e0d00a96a05a2a295fc7ddc31dae465cd1f4e | [[samong-module-storage]] |
-| tests/storage.rs | 212 | b32b7df2c04cb97922c0c4e3e980073b6fbd0df4ceb91cf956bdb521b3487da8 | [[samong-module-storage]] |
+| tests/storage.rs | 251 | 059ff992f4e9f3f5d88138cae04e0cdfc5e846ef0c5e045ebe836a0fc7006853 | [[samong-module-storage]] |
 | tests/read_section.rs | 202 | 18cfa86ff740bf64ec44f9b1b43dd1737765906263a0c55102db67638bf3c101 | [[samong-p2-verification]] |
 | tests/vault_dictionary.rs | 133 | 42f3eee2d297c74d09838d31ee620da3d454d7a3e41d4d4b90e8043ade0523d0 | [[samong-p2-verification]] |
 | web/draft.test.mjs | 36 | 2973334f346ba063217fe7190a6a8770403434a2df4050ab4e6df2aa0c2a20ea | [[samong-p2-verification]] |
@@ -111,10 +111,10 @@
 - src/lib.rs — บรรทัด 1–34
 - src/main.rs — บรรทัด 1–3
 - src/mcp.rs — บรรทัด 1–856
-- src/ops.rs — บรรทัด 1–704
+- src/ops.rs — บรรทัด 1–703
 - src/provenance.rs — บรรทัด 1–181
 - src/registry.rs — บรรทัด 1–178
-- src/scope.rs — บรรทัด 1–1143
+- src/scope.rs — บรรทัด 1–1156
 - src/search.rs — บรรทัด 1–1068
 - src/semantic.rs — บรรทัด 1–523
 - src/server.rs — บรรทัด 1–1259
@@ -170,7 +170,7 @@
 - web/tsconfig.json — บรรทัด 1–20
 - web/vite.config.ts — บรรทัด 1–13
 - src/storage.rs — บรรทัด 1–278
-- tests/storage.rs — บรรทัด 1–212
+- tests/storage.rs — บรรทัด 1–251
 - tests/read_section.rs — บรรทัด 1–202
 - tests/vault_dictionary.rs — บรรทัด 1–133
 - web/draft.test.mjs — บรรทัด 1–36
@@ -303,9 +303,9 @@
     },
     {
       "path": "src/ops.rs",
-      "hash": "dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c",
+      "hash": "26c80bdab5b5e559bfeac7cdceea78c783be4498ec981135dbaf878c61532633",
       "start_line": 1,
-      "end_line": 704
+      "end_line": 703
     },
     {
       "path": "src/provenance.rs",
@@ -321,9 +321,9 @@
     },
     {
       "path": "src/scope.rs",
-      "hash": "8def69b4420a19121c7440cc670f43259a6f6a0d9862374bb2cac73a81d1e4f4",
+      "hash": "2d6493714dac029128b9bb62594520bfbda131cc804f8d94f56f51c2b0ff47d7",
       "start_line": 1,
-      "end_line": 1143
+      "end_line": 1156
     },
     {
       "path": "src/search.rs",
@@ -657,9 +657,9 @@
     },
     {
       "path": "tests/storage.rs",
-      "hash": "b32b7df2c04cb97922c0c4e3e980073b6fbd0df4ceb91cf956bdb521b3487da8",
+      "hash": "059ff992f4e9f3f5d88138cae04e0cdfc5e846ef0c5e045ebe836a0fc7006853",
       "start_line": 1,
-      "end_line": 212
+      "end_line": 251
     },
     {
       "path": "tests/read_section.rs",

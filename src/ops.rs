@@ -467,10 +467,9 @@ pub fn resolve_key(
 ) -> std::result::Result<std::path::PathBuf, String> {
     validate_key(key)?;
     let mut parts = key.split('/');
-    if parts
-        .next()
-        .is_some_and(|name| name.eq_ignore_ascii_case(".samong"))
-        && parts.next() != Some("memory")
+    let first = parts.next().unwrap_or_default();
+    if crate::scope::is_storage_dir(first)
+        && !(first.eq_ignore_ascii_case(".samong") && parts.next() == Some("memory"))
     {
         return Err("only .samong/memory is note storage".into());
     }

@@ -1,5 +1,9 @@
 # การย้ายข้อมูลและการกู้คืน vault
 
+## Review PR #17
+
+tests/storage.rs ตรวจว่า pack ไม่รวม backup หรือโฟลเดอร์ staging แม้เปิดด้วย .samongignore และ migrate ปฏิเสธ scope.include ที่ชี้เข้า .brain ตั้งแต่ขั้น preview
+
 ตรวจในสำเนาแยกบน Windows วันที่ 17 ธ.ค. 2026 งานนี้ยังอยู่ใน Unreleased โครงการต้นทางยังใช้ layout เดิม
 
 ## การเลือกตำแหน่ง
@@ -36,9 +40,9 @@ tests/storage.rs ครอบคลุม dry-run การเก็บไฟล
     },
     {
       "path": "tests/storage.rs",
-      "hash": "b32b7df2c04cb97922c0c4e3e980073b6fbd0df4ceb91cf956bdb521b3487da8",
+      "hash": "059ff992f4e9f3f5d88138cae04e0cdfc5e846ef0c5e045ebe836a0fc7006853",
       "start_line": 1,
-      "end_line": 212
+      "end_line": 251
     }
   ]
 }

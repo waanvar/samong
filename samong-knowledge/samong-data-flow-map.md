@@ -78,12 +78,12 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
 - web/src/components/SearchPanel.tsx — บรรทัด 1–196
 - src/server.rs — บรรทัด 1–1259
 - src/mcp.rs — บรรทัด 1–856
-- src/ops.rs — บรรทัด 1–704
+- src/ops.rs — บรรทัด 1–703
 - src/graph.rs — บรรทัด 1–609
 - src/indexer.rs — บรรทัด 1–419
 - src/search.rs — บรรทัด 1–1068
 - src/registry.rs — บรรทัด 1–178
-- src/scope.rs — บรรทัด 1–1143
+- src/scope.rs — บรรทัด 1–1156
 - src/exploration.rs — บรรทัด 1–656
 
 ## ความเชื่อมโยง
@@ -141,9 +141,9 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
     },
     {
       "path": "src/ops.rs",
-      "hash": "dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c",
+      "hash": "26c80bdab5b5e559bfeac7cdceea78c783be4498ec981135dbaf878c61532633",
       "start_line": 1,
-      "end_line": 704
+      "end_line": 703
     },
     {
       "path": "src/graph.rs",
@@ -171,9 +171,9 @@ MCP search default8 และ limit รวมทุก vault พร้อม ran
     },
     {
       "path": "src/scope.rs",
-      "hash": "8def69b4420a19121c7440cc670f43259a6f6a0d9862374bb2cac73a81d1e4f4",
+      "hash": "2d6493714dac029128b9bb62594520bfbda131cc804f8d94f56f51c2b0ff47d7",
       "start_line": 1,
-      "end_line": 1143
+      "end_line": 1156
     },
     {
       "path": "src/exploration.rs",

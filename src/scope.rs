@@ -627,7 +627,17 @@ fn is_always_excluded(entry: &ignore::DirEntry) -> bool {
     let Some(name) = entry.file_name().to_str() else {
         return false;
     };
-    name == BRAIN_DIR || ALWAYS_EXCLUDE.contains(&name)
+    // A negated ignore pattern can reopen a hidden directory. Only the
+    // separate memory walk may enter the vault's private storage.
+    (entry.depth() == 1 && is_storage_dir(name))
+        || name == BRAIN_DIR
+        || ALWAYS_EXCLUDE.contains(&name)
+}
+
+pub(crate) fn is_storage_dir(name: &str) -> bool {
+    name.eq_ignore_ascii_case(BRAIN_DIR)
+        || name.eq_ignore_ascii_case(".samong")
+        || name.to_ascii_lowercase().starts_with(".samong-stage-")
 }
 
 /// Validate a configured path as relative and contained: a vault must never be
@@ -649,11 +659,14 @@ fn relative_inside_vault(raw: &str, field: &str) -> Result<PathBuf> {
     if candidate
         .iter()
         .next()
-        .is_some_and(|part| part.eq_ignore_ascii_case(".samong"))
+        .and_then(|part| part.to_str())
+        .is_some_and(is_storage_dir)
     {
-        bail!("{field} cannot target .samong storage; memory is scanned separately");
+        bail!("{field} cannot target Samong storage ({raw}); memory is scanned separately");
     }
-    Ok(candidate.to_path_buf())
+    // Match the component-based keys used by vault::relative_key, even
+    // when an include has redundant separators, internal '.' or a final '/'.
+    Ok(candidate.components().collect())
 }
 
 /// Resolve `scope.notes_dir` against the vault root.

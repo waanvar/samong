@@ -87,7 +87,7 @@ MCP survey_project ในสำเนาโครงการตรวจ 186 �
 - src/indexer.rs — บรรทัด 1–419
 - src/lib.rs — บรรทัด 1–34
 - src/mcp.rs — บรรทัด 1–856
-- src/ops.rs — บรรทัด 1–704
+- src/ops.rs — บรรทัด 1–703
 - src/search.rs — บรรทัด 1–1068
 - src/server.rs — บรรทัด 1–1259
 - src/thai.rs — บรรทัด 1–526
@@ -171,9 +171,9 @@ MCP survey_project ในสำเนาโครงการตรวจ 186 �
     },
     {
       "path": "src/ops.rs",
-      "hash": "dfa602c6b1cdacf48472418f5ba603aec78fa2df2c5686c4455c160dfea1ab3c",
+      "hash": "26c80bdab5b5e559bfeac7cdceea78c783be4498ec981135dbaf878c61532633",
       "start_line": 1,
-      "end_line": 704
+      "end_line": 703
     },
     {
       "path": "src/search.rs",
