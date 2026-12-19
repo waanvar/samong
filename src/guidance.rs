@@ -90,8 +90,9 @@ pub fn missing_paths(scope: &crate::scope::Scope) -> Result<Vec<MissingPath>> {
             if fence.is_some() {
                 continue;
             }
-            for pair in line.split('`').skip(1).collect::<Vec<_>>().chunks_exact(2) {
-                let path = pair[0].strip_prefix("./").unwrap_or(pair[0]);
+            let mut spans = line.split('`').skip(1);
+            while let (Some(inline), Some(_)) = (spans.next(), spans.next()) {
+                let path = inline.strip_prefix("./").unwrap_or(inline);
                 if !path.contains('/')
                     || std::path::Path::new(path).extension().is_none()
                     || !path
@@ -162,7 +163,12 @@ mod tests {
         let root = d.path();
         std::fs::create_dir(root.join("src")).unwrap();
         std::fs::write(root.join("src/ok.rs"), "ok").unwrap();
-        std::fs::write(root.join("a.md"),"`src/ok.rs` `src/old.rs` `src/old.rs` `../out.rs` `https://site/a.rs`\n```\n`src/example.rs`\n```").unwrap();
+        std::fs::write(
+            root.join("a.md"),
+            "`src/ok.rs` `src/old.rs` `src/old.rs` `../out.rs` `https://site/a.rs`\n\
+             `src/unclosed.rs\n```\n`src/example.rs`\n```",
+        )
+        .unwrap();
         let scope = crate::scope::Scope::load(root).unwrap();
         assert_eq!(
             missing_paths(&scope).unwrap(),

@@ -88,7 +88,7 @@
 | tests/vault_dictionary.rs | 133 | 42f3eee2d297c74d09838d31ee620da3d454d7a3e41d4d4b90e8043ade0523d0 | [[samong-p2-verification]] |
 | web/draft.test.mjs | 36 | 2973334f346ba063217fe7190a6a8770403434a2df4050ab4e6df2aa0c2a20ea | [[samong-p2-verification]] |
 | web/src/draft.ts | 36 | 60f29258f30e89aa910212a3e9b67bed4ca9e46fb911920adf7f0e197d70db79 | [[samong-p2-verification]] |
-| src/guidance.rs | 175 | 2cf0f6fb533347b42b555f63c809f01c64617b1d606f9df79c1629f1a985db3d | [[samong-p3-verification]] |
+| src/guidance.rs | 181 | 8c4cd129d801972323956866686fda736343dc21f9e2c3cda5bd9f0dc688e6a4 | [[samong-p3-verification]] |
 | tests/reliability.rs | 127 | 290b475bb8dd1c14dd09b2daaa53ccd6c8b07801420604878cc396a3f89d3648 | [[samong-p3-verification]] |
 
 ## ไฟล์ที่อ่าน
@@ -175,7 +175,7 @@
 - tests/vault_dictionary.rs — บรรทัด 1–133
 - web/draft.test.mjs — บรรทัด 1–36
 - web/src/draft.ts — บรรทัด 1–36
-- src/guidance.rs — บรรทัด 1–175
+- src/guidance.rs — บรรทัด 1–181
 - tests/reliability.rs — บรรทัด 1–127
 
 ## ความเชื่อมโยง
@@ -687,9 +687,9 @@
     },
     {
       "path": "src/guidance.rs",
-      "hash": "2cf0f6fb533347b42b555f63c809f01c64617b1d606f9df79c1629f1a985db3d",
+      "hash": "8c4cd129d801972323956866686fda736343dc21f9e2c3cda5bd9f0dc688e6a4",
       "start_line": 1,
-      "end_line": 175
+      "end_line": 181
     },
     {
       "path": "tests/reliability.rs",
