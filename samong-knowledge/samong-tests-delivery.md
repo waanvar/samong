@@ -1,5 +1,9 @@
 # เทสต์แบ่งปัน ติดตั้ง ลายเซ็น และ launcher
 
+## ตรวจรับ PR #17
+
+phase28 ทดสอบ pack ผ่าน Git ในเครื่องแล้วติดตั้งด้วย vault install ตรวจว่าโน้ตใน memory ค้นเจอ ลบไม่ได้ และไฟล์ใน backup ไม่ถูกนับเป็นโน้ต
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## ขอบเขต
@@ -53,7 +57,7 @@ phase30spawnsamong-appจริง ใช้fakehomeและconfig/portชั�
 ## ไฟล์ที่อ่าน
 
 - tests/phase27.rs — บรรทัด 1–271
-- tests/phase28.rs — บรรทัด 1–213
+- tests/phase28.rs — บรรทัด 1–267
 - tests/phase29.rs — บรรทัด 1–367
 - tests/phase30.rs — บรรทัด 1–199
 - tests/phase5.rs — บรรทัด 1–59
@@ -84,9 +88,9 @@ phase30spawnsamong-appจริง ใช้fakehomeและconfig/portชั�
     },
     {
       "path": "tests/phase28.rs",
-      "hash": "13655cda5e7293554ce6b263978d7d36b5eeae8cf59df3c11353e08c3babac04",
+      "hash": "baedd32f8e1d0a89da4763a0eba886a23ab01f79787721cf557a6a77cf85adec",
       "start_line": 1,
-      "end_line": 213
+      "end_line": 267
     },
     {
       "path": "tests/phase29.rs",

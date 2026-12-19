@@ -1,5 +1,9 @@
 # คำสั่งผู้ใช้และเงื่อนไขงาน — CLI module
 
+## ตรวจรับ PR #17
+
+pack สำหรับ layout ใหม่สร้าง .samong/.gitignore จากกฎมาตรฐาน โดยไม่คัดลอกกฎเฉพาะเครื่องของเจ้าของ
+
 ## 18 ธ.ค. 2026 · [[samong-p3-verification]]
 
 CLI แสดงสถานะโน้ตและไฟล์ที่หาไม่พบ กราฟคงโฟลเดอร์ต้นทาง
@@ -44,7 +48,7 @@ CLIหลายคำสั่งใช้titleและเลือกfirstpath
 
 ## ไฟล์ที่อ่าน
 
-- src/cli.rs — บรรทัด 1–1613
+- src/cli.rs — บรรทัด 1–1618
 
 ## ความเชื่อมโยง
 
@@ -68,9 +72,9 @@ CLIหลายคำสั่งใช้titleและเลือกfirstpath
   "sources": [
     {
       "path": "src/cli.rs",
-      "hash": "bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d",
+      "hash": "431387d2ef61593c63660c0827aca84bc7458cdf7c51527e83ea311e5e53a3d9",
       "start_line": 1,
-      "end_line": 1613
+      "end_line": 1618
     }
   ]
 }

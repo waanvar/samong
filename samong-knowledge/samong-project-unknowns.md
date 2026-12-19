@@ -63,7 +63,7 @@
 - web/src/components/VaultHealth.tsx — บรรทัด 1–232
 - web/src/markdown.ts — บรรทัด 1–32
 - src/server.rs — บรรทัด 1–1259
-- src/cli.rs — บรรทัด 1–1613
+- src/cli.rs — บรรทัด 1–1618
 - src/ops.rs — บรรทัด 1–703
 - src/indexer.rs — บรรทัด 1–419
 - src/update.rs — บรรทัด 1–278
@@ -136,9 +136,9 @@
     },
     {
       "path": "src/cli.rs",
-      "hash": "bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d",
+      "hash": "431387d2ef61593c63660c0827aca84bc7458cdf7c51527e83ea311e5e53a3d9",
       "start_line": 1,
-      "end_line": 1613
+      "end_line": 1618
     },
     {
       "path": "src/ops.rs",

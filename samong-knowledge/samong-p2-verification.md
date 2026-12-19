@@ -43,7 +43,7 @@ P3 อยู่ใน Unreleased • เพิ่มบันทึกตรว�
 - src/mcp.rs — บรรทัด 1–856
 - src/ops.rs — บรรทัด 1–703
 - src/registry.rs — บรรทัด 1–178
-- src/scope.rs — บรรทัด 1–1156
+- src/scope.rs — บรรทัด 1–1163
 - src/search.rs — บรรทัด 1–1068
 - src/server.rs — บรรทัด 1–1259
 - src/thai.rs — บรรทัด 1–526
@@ -144,9 +144,9 @@ P3 อยู่ใน Unreleased • เพิ่มบันทึกตรว�
     },
     {
       "path": "src/scope.rs",
-      "hash": "2d6493714dac029128b9bb62594520bfbda131cc804f8d94f56f51c2b0ff47d7",
+      "hash": "f86a759d5f273aa884b2a6e223fce833ed1966baf2284ead2fa9965b83297af7",
       "start_line": 1,
-      "end_line": 1156
+      "end_line": 1163
     },
     {
       "path": "src/search.rs",

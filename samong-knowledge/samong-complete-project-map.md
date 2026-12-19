@@ -124,7 +124,7 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
 - src/exploration.rs — บรรทัด 1–656
 - src/mcp.rs — บรรทัด 1–856
 - src/server.rs — บรรทัด 1–1259
-- src/cli.rs — บรรทัด 1–1613
+- src/cli.rs — บรรทัด 1–1618
 - web/src/App.tsx — บรรทัด 1–526
 - web/src/api.ts — บรรทัด 1–195
 - Cargo.toml — บรรทัด 1–133
@@ -172,9 +172,9 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
     },
     {
       "path": "src/cli.rs",
-      "hash": "bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d",
+      "hash": "431387d2ef61593c63660c0827aca84bc7458cdf7c51527e83ea311e5e53a3d9",
       "start_line": 1,
-      "end_line": 1613
+      "end_line": 1618
     },
     {
       "path": "web/src/App.tsx",

@@ -1,5 +1,9 @@
 # ขอบเขตโน้ตและ dependency reference — scope module
 
+## ตรวจรับ PR #17
+
+เมื่อ scope.include ชี้ไปที่ vault ที่ติดตั้ง ระบบจะอ่าน .samong/memory แยกจากการเดินโฟลเดอร์ปกติและจัดเป็น reference เหมือนโน้ตอื่นใน include
+
 ## Review PR #17
 
 คำนวณ prefix ของ scope.include จากส่วนประกอบพาธเหมือน note key เพื่อให้ vendor//./tools/ ยังเป็น reference กฎเปิดโฟลเดอร์ซ่อนใน .samongignore จะไม่ทำให้ไฟล์สำรองหรือสำเนาระหว่างย้ายถูกนำไป pack
@@ -34,7 +38,7 @@ audit เดิน tree อีกชุดนับ Markdown ที่ถูก�
 
 ## ไฟล์ที่อ่าน
 
-- src/scope.rs — บรรทัด 1–1156
+- src/scope.rs — บรรทัด 1–1163
 
 ## ความเชื่อมโยง
 
@@ -56,9 +60,9 @@ audit เดิน tree อีกชุดนับ Markdown ที่ถูก�
   "sources": [
     {
       "path": "src/scope.rs",
-      "hash": "2d6493714dac029128b9bb62594520bfbda131cc804f8d94f56f51c2b0ff47d7",
+      "hash": "f86a759d5f273aa884b2a6e223fce833ed1966baf2284ead2fa9965b83297af7",
       "start_line": 1,
-      "end_line": 1156
+      "end_line": 1163
     }
   ]
 }

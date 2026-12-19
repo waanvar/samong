@@ -363,6 +363,13 @@ impl Scope {
         }
         for root in self.include_roots.iter().filter(|root| root.present) {
             self.collect(self.include_walker(&root.path).build(), &mut out)?;
+            // Installed vaults keep their published notes under a hidden root.
+            // Only open memory, never the sibling index or local backups.
+            if root.path.join(".samong/config.toml").is_file() {
+                if let Some(memory) = crate::storage::memory(&root.path)?.filter(|p| p.is_dir()) {
+                    self.collect(self.include_walker(&memory).build(), &mut out)?;
+                }
+            }
         }
         out.sort();
         // An include root inside the main scan would otherwise appear twice.

@@ -770,6 +770,11 @@ fn cmd_pack(vault: &Path, dest: &Path, include_reference: bool) -> Result<()> {
         let target = dest.join(manifest);
         fs::create_dir_all(target.parent().unwrap())?;
         fs::copy(&config, target).context("copying the vault manifest")?;
+        if scope.memory().is_some() {
+            // A published copy may be indexed before its first git commit.
+            // Generate the standard rules without copying local customizations.
+            crate::storage::write_storage_ignore(&dest.join(".samong"))?;
+        }
     }
 
     println!(

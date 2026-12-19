@@ -1,5 +1,9 @@
 # การย้ายข้อมูลและการกู้คืน vault
 
+## ตรวจรับ PR #17
+
+ใช้กฎ .gitignore ชุดเดียวกันทั้งตอนสร้าง .samong และตอน pack เพื่อกัน index, backup, cache และสถานะการย้ายติดไปกับ Git
+
 ## Review PR #17
 
 tests/storage.rs ตรวจว่า pack ไม่รวม backup หรือโฟลเดอร์ staging แม้เปิดด้วย .samongignore และ migrate ปฏิเสธ scope.include ที่ชี้เข้า .brain ตั้งแต่ขั้น preview
@@ -34,9 +38,9 @@ tests/storage.rs ครอบคลุม dry-run การเก็บไฟล
   "sources": [
     {
       "path": "src/storage.rs",
-      "hash": "0530155a6b8d7ea800aefa6b282e0d00a96a05a2a295fc7ddc31dae465cd1f4e",
+      "hash": "1f3d0a7894cfa0d302d8fe81ffb4fe9c2a2bbe1bd09715704cc0030f326c2540",
       "start_line": 1,
-      "end_line": 278
+      "end_line": 283
     },
     {
       "path": "tests/storage.rs",

@@ -14,7 +14,7 @@
 | src/bin/samong-app.rs | 120 | e267bec72b41626406ff11bfc6c3d2ebb9239610b1cac7168a4b9244f356c89d | [[samong-entrypoints]] |
 | src/bin/samong-mcp.rs | 23 | 086615532bed5e2a9c9444d9bb5bacdb4f5b4e0dcd993fb5372bdd7980cdc95b | [[samong-entrypoints]] |
 | src/bin/samong-server.rs | 91 | 81cf4249c169eafc4af79ccad3b53425a45e23132f5cb1105445295d62c575ab | [[samong-entrypoints]] |
-| src/cli.rs | 1613 | bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d | [[samong-module-cli]] |
+| src/cli.rs | 1618 | 431387d2ef61593c63660c0827aca84bc7458cdf7c51527e83ea311e5e53a3d9 | [[samong-module-cli]] |
 | src/eval.rs | 501 | 9603222928717048c689a6ae6c1be925eff087ddce7108a5784aaaa9817c4889 | [[samong-module-eval]] |
 | src/exploration.rs | 656 | cb31ecf56dae2d419091d42e73d94067b2a516f38e8e25da8eb674e299acf851 | [[samong-project-discovery]] |
 | src/git.rs | 65 | 918e9aac8210825c01e3a7b63927be96d5b3d18d142a21884cd1bd951c42d080 | [[samong-module-git]] |
@@ -27,7 +27,7 @@
 | src/ops.rs | 703 | 26c80bdab5b5e559bfeac7cdceea78c783be4498ec981135dbaf878c61532633 | [[samong-module-ops]] |
 | src/provenance.rs | 181 | d5cb552752b9e07b00201e40e22c4da9bc0b44ab65a8bb26902d33b279b9b9d3 | [[samong-module-provenance]] |
 | src/registry.rs | 178 | 9e22cac5101df1107ab1d7d3b34fb3aa896f23e256e738f931ace6ee50564721 | [[samong-module-registry]] |
-| src/scope.rs | 1156 | 2d6493714dac029128b9bb62594520bfbda131cc804f8d94f56f51c2b0ff47d7 | [[samong-module-scope]] |
+| src/scope.rs | 1163 | f86a759d5f273aa884b2a6e223fce833ed1966baf2284ead2fa9965b83297af7 | [[samong-module-scope]] |
 | src/search.rs | 1068 | f09221e3fa2720c01a19541ff6ef37bb9dea5cb3b1586429a6cf99a7da7537a8 | [[samong-module-search]] |
 | src/semantic.rs | 523 | 1159272bf16ba34e377ff5de61f8d53f852af45e6888b2cfb8b507f34cbd9db4 | [[samong-module-semantic]] |
 | src/server.rs | 1259 | a302c5e257ceb3e73b3451e379f351bd987c8e5398cce083d396a8f5d160c761 | [[samong-live-mcp-validation]], [[samong-module-server]], [[samong-web-search-flow]] |
@@ -51,7 +51,7 @@
 | tests/phase24.rs | 118 | 0035278fe84a18693e54ff89f0cbe71b490cf0f3808323ad474d67ea2454133d | [[samong-tests-search]] |
 | tests/phase25.rs | 94 | 6333d9810c7a914fe6caa79fa3860a4045d8b6321c9b6e5c8de0eec374a39849 | [[samong-tests-search]] |
 | tests/phase27.rs | 271 | 3377325320dae807f0a4034b75b9f116f9ed6ee72e50890fcb5fb51e30f400f6 | [[samong-tests-delivery]] |
-| tests/phase28.rs | 213 | 13655cda5e7293554ce6b263978d7d36b5eeae8cf59df3c11353e08c3babac04 | [[samong-tests-delivery]] |
+| tests/phase28.rs | 267 | baedd32f8e1d0a89da4763a0eba886a23ab01f79787721cf557a6a77cf85adec | [[samong-tests-delivery]] |
 | tests/phase29.rs | 367 | 8234aacef2a38da3d8dfa9a45643329be3d286c57e15e1e315a56947925077df | [[samong-tests-delivery]] |
 | tests/phase3.rs | 121 | 48881588f58e34f37e428003005c3d2d2d3455e39471a153f259b4e074d40459 | [[samong-tests-search]] |
 | tests/phase30.rs | 199 | b4b124c07f926a5d7e35d9a520b048e1b2413aae9901a4de5d8ca96839b53552 | [[samong-tests-delivery]] |
@@ -82,7 +82,7 @@
 | web/src/ws.ts | 38 | a507bb83991d6b0d1d4d9bda63bd1c32d5f387ed4338cd003ef956862293e0d9 | [[samong-ui-support]] |
 | web/tsconfig.json | 20 | ae581aa6cf65763effb3060cb2c7bfddc7e1506a652ec783de7fcf4aa2f21caf | [[samong-ui-design-build]] |
 | web/vite.config.ts | 13 | ce658b7a4b0d5ad8838bbdc6c404d5c72d545ae0e22d4fdf273e49c74c209ae3 | [[samong-ui-design-build]] |
-| src/storage.rs | 278 | 0530155a6b8d7ea800aefa6b282e0d00a96a05a2a295fc7ddc31dae465cd1f4e | [[samong-module-storage]] |
+| src/storage.rs | 283 | 1f3d0a7894cfa0d302d8fe81ffb4fe9c2a2bbe1bd09715704cc0030f326c2540 | [[samong-module-storage]] |
 | tests/storage.rs | 251 | 059ff992f4e9f3f5d88138cae04e0cdfc5e846ef0c5e045ebe836a0fc7006853 | [[samong-module-storage]] |
 | tests/read_section.rs | 202 | 18cfa86ff740bf64ec44f9b1b43dd1737765906263a0c55102db67638bf3c101 | [[samong-p2-verification]] |
 | tests/vault_dictionary.rs | 133 | 42f3eee2d297c74d09838d31ee620da3d454d7a3e41d4d4b90e8043ade0523d0 | [[samong-p2-verification]] |
@@ -101,7 +101,7 @@
 - src/bin/samong-app.rs — บรรทัด 1–120
 - src/bin/samong-mcp.rs — บรรทัด 1–23
 - src/bin/samong-server.rs — บรรทัด 1–91
-- src/cli.rs — บรรทัด 1–1613
+- src/cli.rs — บรรทัด 1–1618
 - src/eval.rs — บรรทัด 1–501
 - src/exploration.rs — บรรทัด 1–656
 - src/git.rs — บรรทัด 1–65
@@ -114,7 +114,7 @@
 - src/ops.rs — บรรทัด 1–703
 - src/provenance.rs — บรรทัด 1–181
 - src/registry.rs — บรรทัด 1–178
-- src/scope.rs — บรรทัด 1–1156
+- src/scope.rs — บรรทัด 1–1163
 - src/search.rs — บรรทัด 1–1068
 - src/semantic.rs — บรรทัด 1–523
 - src/server.rs — บรรทัด 1–1259
@@ -138,7 +138,7 @@
 - tests/phase24.rs — บรรทัด 1–118
 - tests/phase25.rs — บรรทัด 1–94
 - tests/phase27.rs — บรรทัด 1–271
-- tests/phase28.rs — บรรทัด 1–213
+- tests/phase28.rs — บรรทัด 1–267
 - tests/phase29.rs — บรรทัด 1–367
 - tests/phase3.rs — บรรทัด 1–121
 - tests/phase30.rs — บรรทัด 1–199
@@ -169,7 +169,7 @@
 - web/src/ws.ts — บรรทัด 1–38
 - web/tsconfig.json — บรรทัด 1–20
 - web/vite.config.ts — บรรทัด 1–13
-- src/storage.rs — บรรทัด 1–278
+- src/storage.rs — บรรทัด 1–283
 - tests/storage.rs — บรรทัด 1–251
 - tests/read_section.rs — บรรทัด 1–202
 - tests/vault_dictionary.rs — บรรทัด 1–133
@@ -243,9 +243,9 @@
     },
     {
       "path": "src/cli.rs",
-      "hash": "bfcfb863feb1861749ca6fe251e2e9bc55eff423a383f493028af59d89fbc38d",
+      "hash": "431387d2ef61593c63660c0827aca84bc7458cdf7c51527e83ea311e5e53a3d9",
       "start_line": 1,
-      "end_line": 1613
+      "end_line": 1618
     },
     {
       "path": "src/eval.rs",
@@ -321,9 +321,9 @@
     },
     {
       "path": "src/scope.rs",
-      "hash": "2d6493714dac029128b9bb62594520bfbda131cc804f8d94f56f51c2b0ff47d7",
+      "hash": "f86a759d5f273aa884b2a6e223fce833ed1966baf2284ead2fa9965b83297af7",
       "start_line": 1,
-      "end_line": 1156
+      "end_line": 1163
     },
     {
       "path": "src/search.rs",
@@ -465,9 +465,9 @@
     },
     {
       "path": "tests/phase28.rs",
-      "hash": "13655cda5e7293554ce6b263978d7d36b5eeae8cf59df3c11353e08c3babac04",
+      "hash": "baedd32f8e1d0a89da4763a0eba886a23ab01f79787721cf557a6a77cf85adec",
       "start_line": 1,
-      "end_line": 213
+      "end_line": 267
     },
     {
       "path": "tests/phase29.rs",
@@ -651,9 +651,9 @@
     },
     {
       "path": "src/storage.rs",
-      "hash": "0530155a6b8d7ea800aefa6b282e0d00a96a05a2a295fc7ddc31dae465cd1f4e",
+      "hash": "1f3d0a7894cfa0d302d8fe81ffb4fe9c2a2bbe1bd09715704cc0030f326c2540",
       "start_line": 1,
-      "end_line": 278
+      "end_line": 283
     },
     {
       "path": "tests/storage.rs",

@@ -52,15 +52,20 @@ pub fn index(root: &Path) -> Result<PathBuf> {
     Ok(path)
 }
 
+pub(crate) fn write_storage_ignore(storage: &Path) -> Result<()> {
+    fs::write(
+        storage.join(".gitignore"),
+        "/index/\n/cache/\n/backup/\n/migrating\n",
+    )?;
+    Ok(())
+}
+
 fn stage(root: &Path) -> Result<tempfile::TempDir> {
     let temp = tempfile::Builder::new()
         .prefix(".samong-stage-")
         .tempdir_in(root)?;
     fs::create_dir_all(temp.path().join("memory/knowledge"))?;
-    fs::write(
-        temp.path().join(".gitignore"),
-        "/index/\n/cache/\n/backup/\n/migrating\n",
-    )?;
+    write_storage_ignore(temp.path())?;
     fs::write(temp.path().join("config.toml"), "")?;
     Ok(temp)
 }
