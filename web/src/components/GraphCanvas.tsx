@@ -122,12 +122,12 @@ export function GraphCanvas({
       const s = edge.source as Node;
       const t = edge.target as Node;
       if (!s || !t) continue;
-      if (s.key === selectedKey) set.add(t.key);
-      if (t.key === selectedKey) set.add(s.key);
+      if (s.id === selectedKey) set.add(t.id);
+      if (t.id === selectedKey) set.add(s.id);
     }
     return set;
     // Recomputed on every paint-relevant change; edges live in a ref.
-  }, [selectedKey, counts.edges]);
+  }, [selectedKey, counts]);
 
   const paint = useCallback(() => {
     const canvas = canvasRef.current;
@@ -155,8 +155,8 @@ export function GraphCanvas({
     ctx.scale(cam.k, cam.k);
 
     const alphaOf = (node: Node) => {
-      if (matched && !matched.has(node.key)) return DIMMED;
-      if (selectedKey && node.key !== selectedKey && !neighbours.has(node.key)) return 0.35;
+      if (matched && !matched.has(node.id)) return DIMMED;
+      if (selectedKey && node.id !== selectedKey && !neighbours.has(node.id)) return 0.35;
       // When reference notes are shown they are ground, not figure: they still
       // outnumber your own notes by a lot, and at equal weight they are all you
       // see. A match or a selection overrides this — being found outranks being
@@ -187,8 +187,8 @@ export function GraphCanvas({
     for (const node of nodesRef.current) {
       if (node.x === undefined || node.y === undefined) continue;
       const alpha = alphaOf(node);
-      const isMatch = !!matched?.has(node.key);
-      const isSelected = node.key === selectedKey;
+      const isMatch = !!matched?.has(node.id);
+      const isSelected = node.id === selectedKey;
       // Size carries the connection count: a hub looks like a hub. Reference
       // notes are drawn smaller as well as fainter — two channels saying the same
       // thing, because one was not enough at a ratio of 85 to 1.
@@ -478,8 +478,8 @@ export function GraphCanvas({
   /** Bring a node to the middle — used when a search result is chosen. */
   const flyTo = useCallback(
     (key: string) => {
-      const node = nodesRef.current.find((n) => n.key === key);
-      if (!node?.x) return;
+      const node = nodesRef.current.find((n) => n.id === key);
+      if (node?.x == null || node.y == null) return;
       const cam = cameraRef.current;
       const target = { x: -node.x * cam.k, y: -node.y! * cam.k };
       const from = { x: cam.x, y: cam.y };
@@ -639,7 +639,7 @@ export function GraphCanvas({
           aria-hidden
         >
           <b>{hovered.node.label}</b>
-          <span className="path">{hovered.node.key}</span>
+          <span className="path">{hovered.node.id}</span>
           <span className="graph-tip-meta">
             {hovered.node.missing
               ? t("graph.missing")

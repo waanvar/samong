@@ -44,29 +44,36 @@ export function SearchPanel({ vault, allVaults, onMatches, onOpen, onCreate }: P
   useEffect(() => {
     const text = query.trim();
     if (!text) {
+      setBusy(false);
       setHits([]);
       setOpen(false);
       onMatches(null);
       return;
     }
     setBusy(true);
+    let current = true;
     const timer = window.setTimeout(() => {
       api.search(text, allVaults ? undefined : vault, 30).then(
         (results) => {
+          if (!current) return;
           setHits(results);
           setOpen(true);
           setSelected(0);
           setBusy(false);
-          onMatches(new Set(results.map((h) => h.path)));
+          onMatches(new Set(results.map((h) => allVaults ? `${h.vault}/${h.path}` : h.path)));
         },
         () => {
+          if (!current) return;
           setHits([]);
           setBusy(false);
           onMatches(new Set());
         },
       );
     }, 220);
-    return () => window.clearTimeout(timer);
+    return () => {
+      current = false;
+      window.clearTimeout(timer);
+    };
     // onMatches is stable in the parent.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, vault, allVaults]);
@@ -151,9 +158,15 @@ export function SearchPanel({ vault, allVaults, onMatches, onOpen, onCreate }: P
             >
               <span className="hit-head">
                 <span className="hit-title">{hit.title}</span>
-                <span className="path">{hit.path}</span>
+                <span className="path">{allVaults ? `${hit.vault}/${hit.path}` : hit.path}</span>
                 <SourceBadge source={hit.source} />
               </span>
+              {hit.superseded_by != null && (
+                <span className="path">{t("search.superseded")} {hit.superseded_by}</span>
+              )}
+              {!!hit.stale_sources?.length && (
+                <span className="path">{t("search.stale")} {hit.stale_sources.join(", ")}</span>
+              )}
               <span
                 className="snippet"
                 // Snippets arrive with <b> around each matched token; the

@@ -26,7 +26,11 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -35,6 +39,17 @@ jobs:
           # naming a ref. Without it the input would be decorative: a run
           # dispatched for a specific SHA would silently check out the branch.
           ref: ${{ inputs.ref }}
+
+      # Test the UI the binary actually embeds, including on case-insensitive
+      # filesystems. A separate web job does not populate this checkout.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build the embedded UI
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
@@ -54,7 +69,7 @@ jobs:
         run: cargo test --all --locked --verbose
 
       - name: Clippy
-        run: cargo clippy --all --locked -- -D warnings
+        run: cargo clippy --all --all-targets --locked -- -D warnings
 
       - name: Format check
         run: cargo fmt --all -- --check
@@ -427,6 +442,10 @@ jobs:
       - name: Install
         working-directory: web
         run: npm ci
+
+      - name: Check editor save ordering and recovery
+        working-directory: web
+        run: npm test
 
       - name: Build (includes type-check)
         working-directory: web

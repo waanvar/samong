@@ -30,11 +30,14 @@ export interface NoteSource {
 }
 
 export interface NoteContent extends NoteInfo {
+  base_hash: string;
   content: string;
   source: NoteSource | null;
 }
 
 export interface SearchHit {
+  superseded_by: string | null;
+  stale_sources: string[];
   vault: string;
   title: string;
   path: string;
@@ -74,6 +77,7 @@ export interface GraphData {
 }
 
 export interface DoctorReport {
+  missing_paths: { note: string; path: string }[];
   vault: string;
   /// What the vault says about itself — set when it came from someone else.
   manifest: {
@@ -155,11 +159,13 @@ export const api = {
     vault: string,
     key: string,
     content: string,
-  ): Promise<{ saved: boolean; indexed: boolean }> =>
+    hash?: string,
+  ): Promise<{ saved: boolean; indexed: boolean; base_hash: string }> =>
     fetch(`/api/notes/${enc(vault)}/${path(key)}`, {
       method: "PUT",
+      headers: hash ? { "If-Match": `"${hash}"` } : { "If-None-Match": "*" },
       body: content,
-    }).then(json<{ saved: boolean; indexed: boolean }>),
+    }).then(json<{ saved: boolean; indexed: boolean; base_hash: string }>),
 
   remove: (vault: string, key: string): Promise<{ dangling_backlinks: string[] }> =>
     fetch(`/api/notes/${enc(vault)}/${path(key)}`, { method: "DELETE" }).then(

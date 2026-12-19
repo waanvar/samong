@@ -18,7 +18,9 @@ use std::path::{Path, PathBuf};
 use anyhow::{bail, Context, Result};
 
 use crate::git;
-use crate::scope::{Scope, CONFIG_FILE};
+use crate::scope::Scope;
+#[cfg(test)]
+use crate::scope::CONFIG_FILE;
 
 /// Marker written into `.gitignore` so the block can be recognised later.
 const GITIGNORE_MARKER: &str = "# installed vaults (samong vault install)";
@@ -82,8 +84,13 @@ pub fn install(vault: &Path, url: &str, into: &str, name: Option<&str>) -> Resul
 /// by hand and comment, and a round-trip through a plain deserialiser would hand
 /// it back stripped of both.
 pub fn add_to_scope_include(vault: &Path, relative: &str) -> Result<bool> {
-    let path = vault.join(CONFIG_FILE);
-    let existing = std::fs::read_to_string(&path).unwrap_or_default();
+    let manifest = crate::storage::config_name(vault)?;
+    let path = vault.join(manifest);
+    let existing = match std::fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(error) => return Err(error).with_context(|| format!("reading {}", path.display())),
+    };
     let mut doc: toml_edit::DocumentMut = existing
         .parse()
         .with_context(|| format!("parsing {}", path.display()))?;
@@ -92,13 +99,13 @@ pub fn add_to_scope_include(vault: &Path, relative: &str) -> Result<bool> {
         .entry("scope")
         .or_insert(toml_edit::Item::Table(toml_edit::Table::new()));
     let Some(table) = scope.as_table_mut() else {
-        bail!("[scope] in {CONFIG_FILE} is not a table");
+        bail!("[scope] in {manifest} is not a table");
     };
     let include = table
         .entry("include")
         .or_insert(toml_edit::value(toml_edit::Array::new()));
     let Some(array) = include.as_array_mut() else {
-        bail!("scope.include in {CONFIG_FILE} is not an array");
+        bail!("scope.include in {manifest} is not an array");
     };
     if array
         .iter()

@@ -55,7 +55,12 @@ branch:
   หัวข้อซ้ำสองชุดจากการ merge อัตโนมัติที่ไม่มี conflict — หลัง merge `main` เข้า
   branch ให้นับหัวข้อซ้ำเสมอ ไม่ใช่ดูแค่ว่ามี conflict marker ไหม
 
-## ขั้นต่อไป
+## ขั้นต่อไปที่บันทึกไว้หลัง v0.7.0
+
+ตรวจสอบซ้ำใน [[samong-p4-verification]] แล้ว ทดสอบตัวอัปเดต v0.6.1 ในสำเนา
+และพบว่า launcher ค้างอยู่ที่รุ่นเดิม ส่วนคำเตือน lru แก้ด้วย Tantivy 0.27
+และ paste มาจาก tokenizers ที่ใช้เมื่อเปิด semantic เท่านั้น ยังไม่ได้ส่ง WinGet PR
+หรือเรียก workflow เพื่อออกเวอร์ชัน
 
 - sync fork ของ winget-pkgs แล้ว re-run job winget ของ release v0.7.0
 - ลอง `samong update` จาก 0.6.1 ด้วยมือครั้งหนึ่ง

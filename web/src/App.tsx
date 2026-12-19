@@ -8,6 +8,7 @@ import {
   type NoteSource,
   type VaultInfo,
 } from "./api";
+import { Draft } from "./draft";
 import { listenChanges } from "./ws";
 import { LOCALES, setLocale, useLocale, useT } from "./i18n";
 import { GraphCanvas } from "./components/GraphCanvas";
@@ -54,12 +55,11 @@ export function App() {
   const title = noteKey ? titleFromKey(noteKey) : "";
   const notes = useMemo(() => notesByVault[vault] ?? [], [notesByVault, vault]);
 
-  const dirtyRef = useRef(dirty);
-  dirtyRef.current = dirty;
+  const draft = useRef(new Draft());
+  const navigation = useRef(0);
+  const [busy, setBusy] = useState(false);
   const activeRef = useRef({ vault, noteKey, readOnly });
   activeRef.current = { vault, noteKey, readOnly };
-  const contentRef = useRef(content);
-  contentRef.current = content;
   const saveTimer = useRef(0);
 
   const flash = useCallback((message: string) => {
@@ -81,65 +81,80 @@ export function App() {
     }
   }, []);
 
-  const saveNow = useCallback(
-    async (name: string, key: string, body: string) => {
-      if (!name || !key) return;
-      if (activeRef.current.noteKey === key && activeRef.current.readOnly) return;
-      try {
-        const result = await api.save(name, key, body);
-        setDirty(false);
-        flash(t(result.indexed ? "saved" : "saved.outOfScope"));
-        void refreshNotes(name);
-        void refreshLinks(name, key);
-        setRevision((r) => r + 1);
-      } catch (err) {
-        flash(t("save.failed", { error: (err as Error).message }));
-      }
-    },
-    [flash, refreshLinks, refreshNotes, t],
-  );
+  const saveNow = useCallback(async () => {
+    window.clearTimeout(saveTimer.current);
+    const current = draft.current;
+    const { vault: name, noteKey: key } = activeRef.current;
+    if (!current.dirty) return true;
+    const ok = await current.flush(async (body, hash) => {
+      const result = await api.save(name, key, body, hash);
+      flash(t(result.indexed ? "saved" : "saved.outOfScope"));
+      void refreshNotes(name);
+      void refreshLinks(name, key);
+      setRevision((r) => r + 1);
+      return result.base_hash;
+    }, err => flash(t("save.failed", { error: (err as Error).message })));
+    if (draft.current !== current || current.dirty) return false;
+    setDirty(false);
+    return ok;
+  }, [flash, refreshLinks, refreshNotes, t]);
 
-  const scheduleSave = useCallback(
-    (body: string) => {
-      setContent(body);
-      setDirty(true);
-      window.clearTimeout(saveTimer.current);
-      const { vault: v, noteKey: k } = activeRef.current;
-      saveTimer.current = window.setTimeout(() => void saveNow(v, k, body), 900);
-    },
-    [saveNow],
-  );
+  const scheduleSave = useCallback((body: string) => {
+    draft.current.edit(body);
+    navigation.current++;
+    setContent(body);
+    setDirty(true);
+    window.clearTimeout(saveTimer.current);
+    saveTimer.current = window.setTimeout(() => void saveNow(), 900);
+  }, [saveNow]);
+
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (draft.current.dirty) {
+        event.preventDefault();
+        event.returnValue = true;
+      }
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, []);
 
   const openNote = useCallback(
     async (name: string, key: string) => {
-      window.clearTimeout(saveTimer.current);
-      const previous = activeRef.current;
-      if (dirtyRef.current && previous.noteKey) {
-        await saveNow(previous.vault, previous.noteKey, contentRef.current);
-      }
+      const request = ++navigation.current;
+      if (busy || !(await saveNow()) || request !== navigation.current) return false;
       try {
         const note = await api.note(name, key);
+        if (request !== navigation.current) return false;
+        draft.current = new Draft();
+        draft.current.hash = note.base_hash;
         setVault(name);
         setNoteKey(note.key);
         setReadOnly(note.reference);
         setSource(note.source);
         setContent(note.content);
         setDirty(false);
+        // At this breakpoint the detail column is hidden. Every entry point
+        // (search, tree, graph, links) must open the existing reader instead of
+        // selecting a note whose contents the user cannot see.
+        if (window.matchMedia("(max-width: 900px)").matches) setReading(true);
         void refreshLinks(name, note.key);
+        return true;
       } catch (err) {
         flash(t("open.failed", { error: (err as Error).message }));
       }
     },
-    [flash, refreshLinks, saveNow, t],
+    [busy, flash, refreshLinks, saveNow, t],
   );
 
   const createNote = useCallback(
     async (name: string, noteTitle: string) => {
+      if (busy || !(await saveNow())) return;
       const key = keyForTitle(noteTitle);
       try {
         await api.save(name, key, `# ${noteTitle}\n\n`);
         await refreshNotes(name);
-        await openNote(name, key);
+        if (!(await openNote(name, key))) return;
         setReading(true);
         setRevision((r) => r + 1);
         flash(t("create.done", { title: noteTitle }));
@@ -147,14 +162,18 @@ export function App() {
         flash(t("create.failed", { error: (err as Error).message }));
       }
     },
-    [flash, openNote, refreshNotes, t],
+    [busy, flash, openNote, refreshNotes, saveNow, t],
   );
 
   const deleteNote = useCallback(async () => {
     const { vault: v, noteKey: k } = activeRef.current;
     if (!k || !window.confirm(t("delete.confirm", { key: k }))) return;
     try {
+      setBusy(true);
+      navigation.current++;
+      if (!(await saveNow())) return;
       const result = await api.remove(v, k);
+      draft.current = new Draft();
       await refreshNotes(v);
       const dangling = result.dangling_backlinks.length;
       flash(
@@ -169,8 +188,10 @@ export function App() {
       setRevision((r) => r + 1);
     } catch (err) {
       flash(t("delete.failed", { error: (err as Error).message }));
+    } finally {
+      setBusy(false);
     }
-  }, [flash, refreshNotes, t]);
+  }, [flash, refreshNotes, saveNow, t]);
 
   /** A [[target]] names a title; resolve it to a path, creating the note if it
    *  does not exist yet (Obsidian behaviour). */
@@ -197,6 +218,9 @@ export function App() {
 
   const switchVault = useCallback(
     async (name: string) => {
+      const request = ++navigation.current;
+      if (busy || !(await saveNow()) || request !== navigation.current) return false;
+      draft.current = new Draft();
       setVault(name);
       setNoteKey("");
       setContent("");
@@ -204,8 +228,9 @@ export function App() {
       setReading(false);
       await refreshNotes(name);
       setRevision((r) => r + 1);
+      return true;
     },
-    [refreshNotes],
+    [busy, refreshNotes, saveNow],
   );
 
   const addVault = useCallback(async () => {
@@ -217,7 +242,7 @@ export function App() {
     try {
       const added = await api.addVault(name.trim(), path.trim());
       setVaults((prev) => [...prev, added].sort((a, b) => a.name.localeCompare(b.name)));
-      await switchVault(added.name);
+      if (!(await switchVault(added.name))) return;
       flash(t("vault.added", { name: added.name }));
     } catch (err) {
       flash(t("vault.addFailed", { error: (err as Error).message }));
@@ -227,14 +252,19 @@ export function App() {
   const quit = useCallback(async () => {
     if (!window.confirm(t("quit.confirm"))) return;
     try {
+      setBusy(true);
+      navigation.current++;
+      if (!(await saveNow())) return;
       await api.shutdown();
       // Set after the call resolves, so a server that refused to stop leaves the
       // UI working rather than showing a farewell for something still running.
       setStopped(true);
     } catch (err) {
       flash(t("quit.failed", { error: (err as Error).message }));
+    } finally {
+      setBusy(false);
     }
-  }, [flash, t]);
+  }, [flash, saveNow, t]);
 
   const toggleTheme = useCallback(() => {
     const next = theme === "dark" ? "light" : "dark";
@@ -266,9 +296,16 @@ export function App() {
         const { vault: v, noteKey: k } = activeRef.current;
         if (event.vault === v && k) {
           void refreshLinks(v, k);
-          if (!dirtyRef.current) {
+          const current = draft.current;
+          if (!current.dirty) {
+            const revision = current.revision;
             void api.note(v, k).then(
-              (note) => setContent(note.content),
+              (note) => {
+                if (current !== draft.current || current.revision !== revision) return;
+                current.revision++;
+                current.hash = note.base_hash;
+                setContent(note.content);
+              },
               () => undefined,
             );
           }
@@ -281,9 +318,7 @@ export function App() {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
         e.preventDefault();
-        const { vault: v, noteKey: k } = activeRef.current;
-        window.clearTimeout(saveTimer.current);
-        void saveNow(v, k, contentRef.current);
+        void saveNow();
       }
       if (e.key === "Escape" && reading) setReading(false);
     };
@@ -427,7 +462,7 @@ export function App() {
             vaults={vaultNames}
             allVaults={allVaults}
             matched={matched}
-            selectedKey={noteKey}
+            selectedKey={allVaults && noteKey ? `${vault}/${noteKey}` : noteKey}
             onSelect={(v, k) => void openNote(v, k)}
             revision={revision}
           />
@@ -466,7 +501,7 @@ export function App() {
             title={title}
             noteKey={noteKey}
             content={content}
-            readOnly={readOnly}
+            readOnly={readOnly || busy}
             allTitles={allNotes}
             vault={vault}
             onChange={scheduleSave}

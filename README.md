@@ -48,8 +48,8 @@ already work with. Plain Markdown,
   see below.
 - ⚡ **Fast, and yours.** Link graph in [redb](https://github.com/cberner/redb),
   search in [tantivy](https://github.com/quickwit-oss/tantivy), incremental
-  reindexing that only touches changed files. Every index lives in
-  `<vault>/.brain/` and can be rebuilt from the `.md` files at any time — there
+  reindexing that checks file hashes and updates changed documents. Every index lives in
+  `<vault>/.samong/index/` and can be rebuilt from the `.md` files at any time — there
   is nothing to lock you in.
 
 ## Install
@@ -61,9 +61,12 @@ Four ways in, in the order that costs you least trouble.
 **macOS and Linux** — [waanvar/homebrew-samong](https://github.com/waanvar/homebrew-samong):
 
 ```sh
+brew trust --tap waanvar/samong
 brew tap waanvar/samong
 brew install samong
 ```
+
+Homebrew 6 requires explicit trust for third-party taps. Review the linked repository before granting trust. To trust only this formula, use `brew trust --formula waanvar/samong/samong`.
 
 **Windows** — [waanvar/scoop-samong](https://github.com/waanvar/scoop-samong):
 
@@ -72,10 +75,10 @@ scoop bucket add samong https://github.com/waanvar/scoop-samong
 scoop install samong
 ```
 
-Once the winget submission is accepted this becomes `winget install Waanvar.Samong`
-with nothing to add first, since winget ships with Windows. The manifests are in
-`packaging/winget/`, CI installs from them on every push, and each release opens the
-pull request to Microsoft on its own; what is left is Microsoft accepting it.
+Check availability with `winget show --id Waanvar.Samong --exact --source winget`.
+If there is no match, use Scoop above. CI checks the local manifests in
+`packaging/winget/`. A successful local check does not mean the package has
+been accepted into Microsoft's public catalog.
 **If you are on Windows and want to avoid the SmartScreen warning below, this
 section is the answer** — not the download links.
 
@@ -245,7 +248,7 @@ straight at a project root — no configuration needed. Samong will:
 - respect `.gitignore`, so `node_modules/`, `dist/` and `target/` never get indexed
 - always skip dependency directories even when they are not gitignored
   (`node_modules`, `vendor`, `site-packages`, `__pycache__`, `Pods`, `bower_components`)
-- skip every dot-directory (`.git`, `.obsidian`, `.brain`)
+- skip dot-directories outside the dedicated memory scan (`.git`, `.obsidian`, `.brain`)
 
 `samong doctor` shows what that adds up to:
 
@@ -257,7 +260,7 @@ samong doctor
 # skipped 90 .md file(s) not tracked as notes (web 90)
 ```
 
-To adjust it, add `samong.toml` at the vault root — **commit it**, so every
+To adjust it, edit `.samong/config.toml` (legacy vaults use `samong.toml`) — **commit it**, so every
 machine and any central server reads the same rules. Every field is optional:
 
 ```toml
@@ -302,7 +305,7 @@ from your own note resolves. One project, one brain; no second vault.
 
 **Two things to know:**
 
-1. **Reference notes are machine-local.** `samong.toml` travels with git;
+1. **Reference notes are machine-local.** the scope configuration travels with git;
    `node_modules` does not. A machine that has not installed dependencies — or a
    server holding only git history — will not find them. That is *not* an error:
    Samong skips them and prints one warning line, and `samong doctor` reports
@@ -400,9 +403,16 @@ its own provenance, and a record kept elsewhere could only drift away from it.
 
 ### Updating
 
-`samong update` downloads the latest GitHub release and replaces all three
-binaries (samong / samong-server / samong-mcp) in place — including the embedded
-web UI. `samong update --check` reports whether a newer version exists without
+`samong update` downloads the latest GitHub release. Through 0.7.0 it replaces
+the CLI, server and MCP binaries only. To refresh the desktop launcher too,
+replace the whole extracted distribution with the new archive.
+
+The unreleased updater also replaces `samong-app` and an existing Windows
+`Open Samong.exe` beside the CLI. Close running programs first. If an update
+fails partway, earlier files may already have changed. The CLI is replaced
+last so the same command can retry. Replace the macOS app bundle separately.
+
+`samong update --check` reports whether a newer version exists without
 installing, and `samong-server start` prints a one-line notice when an update is
 available (best-effort; never blocks, never fails offline).
 
@@ -455,6 +465,25 @@ unmeasured: nobody has run both over the same vault, and until somebody has,
 neither of us should say. (Checked against Basic Memory in September 2026;
 defaults move.)
 
+**Words your team made up.** The bundled dictionary knows Thai; it does not know
+`LHVendor`, your project codename, or the Thai compound your team writes as one
+word. Two things address that. Words are now also split at case and letter/digit
+boundaries, so `LHVendor` is found by `vendor`, `JDBCDriver` by `driver`, and
+`LH2291` by `2291` — the whole word still matches too, since the pieces are added
+rather than substituted. And a vault can declare its own vocabulary:
+
+```toml
+# .samong/config.toml (legacy vaults use samong.toml)
+[search]
+words = ["LHVendor", "สมองกลอัจฉริยะ"]
+```
+
+Those words go to the Thai segmenter, so a compound it would otherwise cut into
+unrelated pieces stays one term. They live in the vault manifest so `samong pack` carries them with a published vault. **Changing the
+list rebuilds the index automatically** — it has to, because every note already
+indexed was cut into terms by the old list, and a search answered from those
+would return the wrong notes without saying so.
+
 **Judging a ranking change.** `samong eval questions.toml` scores search against
 questions somebody actually asked, paired with the notes that answer them, and
 reports hit@k, MRR, and how often a question the vault *cannot* answer gets
@@ -475,7 +504,7 @@ places.
 
 Notes are chunked (~900 characters, split at paragraph breaks) so a long document
 is matched by its relevant section rather than its first page, and each note
-scores as its best chunk. Vectors live in `<vault>/.brain/vectors.redb`, stamped
+scores as its best chunk. Vectors live in `<vault>/.samong/index/vectors.redb`, stamped
 with the same content hash the reindexer uses, so re-embedding skips unchanged
 notes. Delete that file and the vault is exactly what it was.
 
@@ -530,6 +559,16 @@ Binds to `127.0.0.1` only (local-first, no auth).
 `search_notes`, `read_note`, `save_note`, `get_links`,
 `list_notes`, `list_vaults` — deliberately no delete tool; erasing knowledge
 stays a human action.
+
+**An agent can read one section instead of the whole file.** `read_note` takes an
+optional `section` — a heading, with or without its `#`s, matched exactly but
+ignoring case — and returns that heading and its body, subsections included. A
+runbook's "วิธีแก้" is a fraction of the file, and usually the whole answer. A
+name that is not there comes back as an error listing the note's real headings,
+so an agent can correct itself without reading the file to find out. A section
+read deliberately carries **no `base_hash`**: `save_note` replaces the whole file,
+so an agent holding a hash from a partial read could send the section back as the
+note's new content and delete the rest. Editing requires reading the whole note.
 
 **An agent cannot overwrite a note it has not read.** No delete tool was never
 enough on its own: `save_note` writes the whole file, so an agent that had not
@@ -600,16 +639,46 @@ agent reads, and note templates for decisions and handoffs:
 ```
 <vault>/
   *.md            ← source of truth (Obsidian-compatible)
-  .brain/
-    graph.redb    ← forward/backlinks + mtimes + index version (redb)
-    tantivy/      ← full-text index (tantivy), dictionary-segmented
+  .samong/
+    config.toml   ← vault manifest and scope
+    memory/       ← writable Markdown, scanned independently of scope.notes_dir
+      knowledge/  ← project summaries and source checkpoints
+    index/        ← graph.redb, tantivy/ and optional vectors.redb
+    backup/       ← local originals after migration
 ~/.config/samong/
   registry.redb   ← vault name -> path, for cross-vault links
 ```
 
-Delete `.brain/` any time — `samong reindex` rebuilds everything from the
-Markdown files. When the schema/tokenizer version changes, stale indexes are
-rebuilt automatically.
+Keep `.samong/memory/` and `.samong/config.toml` with your notes. Only the
+index is disposable. `samong reindex --full` rebuilds text search and links.
+Embeddings require a semantic build and a separate `samong embed`.
+
+### Migrating an existing vault (unreleased)
+
+New vaults use `.samong/`. Existing vaults with `.brain/`, `samong.toml` or
+`samong-knowledge/` keep their layout until migration. Stop writers and
+watchers. Back up the complete vault outside the project, including ignored
+files, and verify that the backup can be read. Test on a disposable copy
+first. With the updated CLI, preview the changes from the vault root.
+
+```sh
+samong migrate --dry-run
+```
+
+The preview reads the source files without writing. Only after reviewing it,
+run `samong migrate` to change the layout. Migration copies the
+manifest and the entire configured `<notes_dir>/samong-knowledge/` tree,
+checks the copies, archives originals including `.brain/` in `.samong/backup/`
+and rebuilds search and links. Retry the same command after interruption.
+Conflicts stop migration. Run `samong doctor`, compare note contents and
+check representative searches and links. Keep both backups until verified.
+To roll back, stop writers and restore the entire external backup into a
+separate directory. Preserve any post-migration edits before switching back.
+Ordinary notes stay in place. Update explicit paths in external tools and
+Markdown links to moved files. Title-based wikilinks retain their targets.
+Run `samong embed` again for changed note keys if using semantic search.
+The generated `.samong/.gitignore` excludes local indexes, cache and backups.
+Review memory files before committing or packing a vault.
 
 ## Development
 

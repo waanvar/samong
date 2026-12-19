@@ -98,6 +98,60 @@ fn install_clones_wires_scope_and_protects_the_buyer_from_committing_it() {
 /// The installed notes have to be part of the same brain — findable and linkable
 /// — while staying somebody else's.
 #[test]
+fn packed_memory_is_searchable_and_read_only_after_install() {
+    let source = tempfile::tempdir().unwrap();
+    let memory = source.path().join(".samong/memory/knowledge");
+    fs::create_dir_all(&memory).unwrap();
+    fs::write(
+        source.path().join(".samong/config.toml"),
+        "[vault]\nlicense='MIT'",
+    )
+    .unwrap();
+    fs::write(memory.join("Recovery.md"), "restorepoint").unwrap();
+    let seller = tempfile::tempdir().unwrap();
+    samong(source.path())
+        .arg("pack")
+        .arg(seller.path())
+        .assert()
+        .success();
+    git(seller.path(), &["init", "--quiet", "-b", "main"]);
+    git(seller.path(), &["check-ignore", ".samong/index/graph.redb"]);
+    git(seller.path(), &["check-ignore", ".samong/backup/Old.md"]);
+    git(seller.path(), &["add", "-A"]);
+    git(seller.path(), &["commit", "--quiet", "-m", "publish"]);
+
+    let buyer = tempfile::tempdir().unwrap();
+    samong(buyer.path())
+        .args(["vault", "install"])
+        .arg(seller.path())
+        .args(["--name", "manual"])
+        .assert()
+        .success();
+    samong(buyer.path())
+        .args(["search", "restorepoint"])
+        .assert()
+        .success()
+        .stdout(predicate::str::contains(
+            "vendor/manual/.samong/memory/knowledge/Recovery.md",
+        ));
+    samong(buyer.path())
+        .args(["delete", "Recovery"])
+        .assert()
+        .failure()
+        .stderr(predicate::str::contains("read-only reference note"));
+    let backup = buyer.path().join("vendor/manual/.samong/backup");
+    fs::create_dir_all(&backup).unwrap();
+    fs::write(backup.join("Old.md"), "archived").unwrap();
+    let scope = samong::scope::Scope::load(buyer.path()).unwrap();
+    assert_eq!(
+        scope.notes().unwrap(),
+        [buyer
+            .path()
+            .join("vendor/manual/.samong/memory/knowledge/Recovery.md")]
+    );
+}
+
+#[test]
 fn installed_notes_are_searchable_linkable_and_refuse_to_be_edited() {
     let seller = tempfile::tempdir().unwrap();
     published_vault(seller.path());

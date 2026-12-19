@@ -8,9 +8,6 @@ use self_update::backends::github;
 const REPO_OWNER: &str = "waanvar";
 const REPO_NAME: &str = "samong";
 
-/// The three binaries this project ships; `samong update` refreshes all of them.
-const BINARIES: [&str; 3] = ["samong", "samong-server", "samong-mcp"];
-
 /// Where each binary sits inside a release archive.
 ///
 /// Every archive unpacks into one directory named after the release —
@@ -117,58 +114,48 @@ pub fn run(check_only: bool) -> Result<()> {
         .and_then(|exe| exe.parent().map(std::path::Path::to_path_buf))
         .context("cannot tell where the installed binaries are")?;
 
-    let mut replaced = 0usize;
-    let mut skipped = Vec::new();
-    for bin in BINARIES {
-        print!("updating {bin} … ");
-        let install_path = install_dir.join(format!("{bin}{}", std::env::consts::EXE_SUFFIX));
-        let status = github::Update::configure()
-            .repo_owner(REPO_OWNER)
-            .repo_name(REPO_NAME)
-            .bin_name(bin)
-            .bin_install_path(&install_path)
-            .bin_path_in_archive(BIN_PATH_IN_ARCHIVE)
-            // Pin to the versioned archive. Each release also publishes an
-            // unversioned copy so the website can link to a file directly, and
-            // without this the choice between them comes down to which name sorts
-            // first — a detail that must not decide what gets installed.
-            .asset_identifier(format!("v{latest}"))
-            .target(target)
-            .current_version(current)
-            .no_confirm(true)
-            .show_download_progress(false)
-            .build()
-            .and_then(|u| u.update());
-        match status {
-            Ok(s) => {
-                replaced += 1;
-                println!("done ({})", s.version());
+    update_components(
+        cfg!(windows) && install_dir.join("Open Samong.exe").is_file(),
+        |bin| {
+            let install_path = install_dir.join(format!("{bin}{}", std::env::consts::EXE_SUFFIX));
+            let status = github::Update::configure()
+                .repo_owner(REPO_OWNER)
+                .repo_name(REPO_NAME)
+                .bin_name(bin)
+                .bin_install_path(&install_path)
+                .bin_path_in_archive(BIN_PATH_IN_ARCHIVE)
+                .asset_identifier(format!("v{latest}"))
+                .target(target)
+                .current_version(current)
+                .no_confirm(true)
+                .show_download_progress(false)
+                .build()?
+                .update()?;
+            if !status.is_updated() || status.version() != latest {
+                anyhow::bail!("expected {latest}, got {status}");
             }
-            // A locked binary (e.g. samong-server still running) shouldn't abort
-            // the others — report and continue.
-            Err(e) => {
-                println!("skipped: {e}");
-                skipped.push(bin);
-            }
-        }
-    }
+            Ok(())
+        },
+    )?;
+    println!("updated to {latest}");
+    Ok(())
+}
 
-    // Say what actually happened. Claiming success while nothing was replaced is
-    // how a broken updater survives several releases unnoticed.
-    if replaced == 0 {
-        anyhow::bail!(
-            "nothing was updated — every binary failed above.
-             Download {latest} by hand instead:              https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/latest"
-        );
-    }
-    if skipped.is_empty() {
-        println!("updated to {latest}");
-    } else {
-        println!(
-            "updated {replaced} of {} to {latest} — still on the old version: {}",
-            BINARIES.len(),
-            skipped.join(", ")
-        );
+// The CLI supplies current_version on the next invocation. Replacing it
+// before a locked sibling would make a retry report "already up to date".
+fn update_components(
+    portable_launcher: bool,
+    mut replace: impl FnMut(&str) -> Result<()>,
+) -> Result<()> {
+    let siblings = ["samong-server", "samong-mcp", "samong-app"];
+    for bin in siblings
+        .into_iter()
+        .chain(portable_launcher.then_some("Open Samong"))
+        .chain(["samong"])
+    {
+        print!("updating {bin} … ");
+        replace(bin).with_context(||format!("could not update {bin}. Close running Samong programs and retry. Earlier components may already have been replaced"))?;
+        println!("done");
     }
     Ok(())
 }
@@ -176,6 +163,35 @@ pub fn run(check_only: bool) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn failed_component_leaves_the_cli_available_for_retry() {
+        let mut attempted = Vec::new();
+        let failure = update_components(true, |name| {
+            attempted.push(name.to_owned());
+            if name == "samong-app" {
+                anyhow::bail!("locked")
+            }
+            Ok(())
+        })
+        .unwrap_err();
+        assert!(failure.to_string().contains("samong-app"));
+        assert!(!attempted.iter().any(|n| n == "samong"));
+        for portable in [false, true] {
+            attempted.clear();
+            update_components(portable, |name| {
+                attempted.push(name.to_ascii_lowercase());
+                Ok(())
+            })
+            .unwrap();
+            let mut expected = vec!["samong-server", "samong-mcp", "samong-app"];
+            if portable {
+                expected.push("open samong");
+            }
+            expected.push("samong");
+            assert_eq!(attempted, expected);
+        }
+    }
 
     #[test]
     fn is_newer_compares_semver() {

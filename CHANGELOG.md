@@ -8,7 +8,59 @@ lineage rather than pretending this is the first shape the project took.
 
 ## Unreleased
 
-_Nothing yet._
+- Update the desktop launcher with the CLI, server and MCP binaries. The
+  updater stops on the first failure and replaces the CLI last for retries.
+  Previously updated files are not rolled back.
+- Update Tantivy to 0.27 and refresh the web build dependencies.
+
+- Search flags superseded decisions and changed or unverifiable source evidence
+  without changing the ranking. Checking evidence can add a project walk.
+- Doctor lists missing inline source paths. MCP rejects likely credentials on
+  note saves. Pattern matching can miss secrets and flag examples.
+- Search uses character positions for Han, kana, Lao, Khmer and Myanmar text.
+  This is substring matching. The next reindex rebuilds older indexes.
+- The combined graph connects cross-vault links to files and keeps selections
+  and search highlights distinct when paths repeat across vaults.
+
+- Web autosave keeps pending edits on failure and checks for intervening changes
+  before replacing a note. Clients that omit conditional headers still use
+  unconditional PUT. The server watches vaults added through the web API.
+- Reindex checks content even when timestamps are preserved and rebuilds after
+  an interrupted graph or search update. This requires reading unchanged files.
+
+- MCP read_note accepts a section heading. Only full reads of editable notes include the base hash required to replace a note.
+
+- Vaults can add Thai terms in [search] words. Search also indexes parts of mixed-case identifiers and numbers. The next reindex rebuilds existing indexes once.
+
+- Document the trust step for the Homebrew tap.
+
+- The CLI checks for read-only reference notes before launching an editor.
+  Watch mode includes memory even on the first run after a fresh checkout.
+- Updated the embedded UI's DOMPurify to 3.5.1.
+
+- New vaults store config, searchable memory and indexes under `.samong/`.
+  Existing layouts remain readable. Run `samong migrate --dry-run` in a vault
+  to preview migration, then `samong migrate` to keep a local backup and reindex.
+
+- MCP connection instructions ask agents to verify project answers against
+  source, cite file and line numbers for technical answers, and state what
+  remains unverified. Flow overviews keep source locations on request.
+
+- Thai questions in search use their topic words and nearby phrases for ranking.
+  Explicit query operators and quoted phrases keep their existing behavior.
+
+- Opening a note from search, the tree or graph now opens the reader at widths
+  up to 900px, where the detail column is hidden. Previously the selection
+  changed without showing the note.
+- Project exploration through MCP: `survey_project` inventories source files,
+  language hints, recorded coverage and changed sources; `read_project_file`
+  returns bounded source lines with content hashes; `save_project_knowledge`
+  saves AI-written summaries and evidence as searchable Markdown notes. Progress
+  survives MCP restarts and index rebuilds. A connected AI must perform the
+  analysis; Samong neither runs a model nor starts an agent when a vault is added.
+  Coverage records summarised lines, not verified runtime behaviour. Source files
+  up to 1 MiB can use UTF-8, or TIS-620/Windows-874 for recognised text extensions.
+  Evidence hashes the original bytes, so existing UTF-8 checkpoints still apply.
 
 ## 0.7.0
 

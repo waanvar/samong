@@ -43,7 +43,12 @@ async fn rest_endpoints_and_websocket_events() {
         "# Source\n\ncross [[ideas/Target]] and local [[Local]]\n",
     )
     .unwrap();
-    fs::write(work.join("Local.md"), "# Local\n\nplain content\n").unwrap();
+    fs::write(
+        work.join("Local.md"),
+        "# Local\n\nplain content `src/gone.rs`\n",
+    )
+    .unwrap();
+    fs::write(ideas.join("Local.md"), "same key in a different vault").unwrap();
     fs::write(
         ideas.join("Target.md"),
         "# Target\n\nโน้ตปลายทางมีคำว่าตลาดหลักทรัพย์อยู่กลางประโยค\n",
@@ -131,6 +136,33 @@ async fn rest_endpoints_and_websocket_events() {
     assert!(status.is_success());
     assert!(body["content"].as_str().unwrap().contains("saved through"));
 
+    let url = format!("{base}/api/notes/work/notes/FromApi.md");
+    let version = body["base_hash"].as_str().unwrap();
+    let first = client
+        .put(&url)
+        .header("If-Match", format!("\"{version}\""))
+        .body("Latest saved through the api with [[Local]]")
+        .send()
+        .await
+        .unwrap();
+    assert!(first.status().is_success());
+    for (header, value) in [
+        ("If-Match", format!("\"{version}\"")),
+        ("If-None-Match", "*".into()),
+    ] {
+        let stale = client
+            .put(&url)
+            .header(header, value)
+            .body("stale")
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(stale.status(), reqwest::StatusCode::PRECONDITION_FAILED);
+    }
+    assert!(fs::read_to_string(work.join("notes/FromApi.md"))
+        .unwrap()
+        .starts_with("Latest"));
+
     // Every way out of the vault is refused, and so is a non-.md path.
     for bad in [
         "..%2Fevil.md",
@@ -181,6 +213,10 @@ async fn rest_endpoints_and_websocket_events() {
     // ---- GET /api/vaults/{vault}/doctor ----
     let (status, body) = get_json(&client, &format!("{base}/api/vaults/work/doctor")).await;
     assert!(status.is_success(), "doctor failed: {body}");
+    assert_eq!(
+        body["missing_paths"],
+        serde_json::json!([{"note":"Local.md","path":"src/gone.rs"}])
+    );
     assert_eq!(body["project_notes"], 3, "Source, Local, notes/FromApi");
     assert_eq!(body["reference_notes"], 0);
     assert_eq!(body["follow_gitignore"], true);
@@ -230,8 +266,8 @@ async fn rest_endpoints_and_websocket_events() {
     assert!(
         edges
             .iter()
-            .any(|e| e["from"] == "work/Source.md" && e["to"] == "ideas/Target"),
-        "cross-vault edge keeps the vault-qualified target: {edges:?}"
+            .any(|e| e["from"] == "work/Source.md" && e["to"] == "ideas/Target.md"),
+        "cross-vault edge reaches the existing target file: {edges:?}"
     );
     assert!(body["nodes"]
         .as_array()
@@ -239,6 +275,14 @@ async fn rest_endpoints_and_websocket_events() {
         .iter()
         .any(|n| n["id"] == "ideas/Target.md"));
 
+    let nodes = body["nodes"].as_array().unwrap();
+    for id in ["ideas/Local.md", "work/Local.md"] {
+        assert!(nodes.iter().any(|n| n["id"] == id && n["missing"] == false));
+    }
+    assert!(!nodes.iter().any(|n| n["id"] == "ideas/Target"));
+    assert!(!edges
+        .iter()
+        .any(|e| e["from"] == "work/Source.md" && e["to"] == "ideas/Local.md"));
     // ---- POST /api/vaults: register a vault without touching a terminal ----
     let fresh = root.path().join("fresh");
     fs::create_dir_all(&fresh).unwrap();
@@ -311,4 +355,33 @@ async fn rest_endpoints_and_websocket_events() {
         .unwrap()
         .iter()
         .any(|v| v["path"] == "Fresh.md"));
+    // An added vault has no watcher at startup. A search request itself can
+    // reindex, so require the independent WebSocket notification first.
+    let later = root.path().join("later");
+    fs::create_dir(&later).unwrap();
+    let add = client
+        .post(format!("{base}/api/vaults"))
+        .header("Content-Type", "application/json")
+        .body(serde_json::json!({"name":"later","path":later}).to_string())
+        .send()
+        .await
+        .unwrap();
+    assert!(add.status().is_success(), "{:?}", add.text().await);
+    fs::write(
+        later.join(".samong/memory/knowledge/New.md"),
+        "externaledit",
+    )
+    .unwrap();
+    let event = tokio::time::timeout(Duration::from_secs(15), ws.next())
+        .await
+        .expect("added vault never notified the client")
+        .unwrap()
+        .unwrap();
+    let update: Value = serde_json::from_str(event.to_text().unwrap()).unwrap();
+    assert_eq!(update["vault"], "later");
+    assert_eq!(update["indexed"], 1);
+    assert_eq!(
+        samong::search::query(&later, "externaledit").unwrap().len(),
+        1
+    );
 }

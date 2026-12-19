@@ -71,6 +71,26 @@ pub struct Config {
     pub vault: VaultConfig,
     #[serde(default)]
     pub scope: ScopeConfig,
+    #[serde(default)]
+    pub search: SearchConfig,
+}
+
+/// What this vault adds to how its own text is read.
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SearchConfig {
+    /// Words the bundled segmentation dictionary has never heard of: system
+    /// names, project codenames, abbreviations, the Thai compound your team
+    /// writes as one word.
+    ///
+    /// Kept in the vault manifest so it travels with
+    /// the vault — `samong pack` copies the config, so a published vault arrives
+    /// knowing its own vocabulary.
+    ///
+    /// Changing this list invalidates the index: see
+    /// [`crate::thai::dictionary_hash`].
+    #[serde(default)]
+    pub words: Vec<String>,
 }
 
 /// Who this vault is, as declared by the vault itself.
@@ -163,7 +183,7 @@ impl Config {
     /// widened the scope back to the whole repo is exactly the failure this
     /// module exists to prevent.
     pub fn load(vault: &Path) -> Result<Self> {
-        let path = vault.join(CONFIG_FILE);
+        let path = vault.join(crate::storage::config_name(vault)?);
         let raw = match fs::read_to_string(&path) {
             Ok(raw) => raw,
             Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(Self::default()),
@@ -209,12 +229,18 @@ pub struct IncludeRoot {
 pub struct Scope {
     root: PathBuf,
     notes_root: PathBuf,
+    memory: Option<PathBuf>,
     config: Config,
     overrides: Override,
     include_roots: Vec<IncludeRoot>,
 }
 
 impl Scope {
+    /// Extra dictionary words this vault declares, for segmenting its own text.
+    pub fn search_words(&self) -> &[String] {
+        &self.config.search.words
+    }
+
     /// Compile the scope rules for `vault`, reading its committed config.
     pub fn load(vault: &Path) -> Result<Self> {
         Self::with_config(vault, Config::load(vault)?)
@@ -257,6 +283,7 @@ impl Scope {
         Ok(Self {
             root: vault.to_path_buf(),
             notes_root,
+            memory: crate::storage::memory(vault)?,
             config,
             overrides,
             include_roots,
@@ -277,6 +304,10 @@ impl Scope {
     /// `scope.notes_dir` narrows it.
     pub fn notes_root(&self) -> &Path {
         &self.notes_root
+    }
+
+    pub fn memory(&self) -> Option<&Path> {
+        self.memory.as_deref()
     }
 
     pub fn include_roots(&self) -> &[IncludeRoot] {
@@ -305,9 +336,14 @@ impl Scope {
     /// would be erased by the next install) and do not travel with the repo.
     pub fn is_reference(&self, key: &str) -> bool {
         self.include_roots.iter().any(|root| {
-            key == root.prefix
-                || (key.starts_with(&root.prefix)
-                    && key.as_bytes().get(root.prefix.len()) == Some(&b'/'))
+            let len = root.prefix.len();
+            key.get(..len).is_some_and(|part| {
+                if cfg!(windows) || cfg!(target_os = "macos") {
+                    part.eq_ignore_ascii_case(&root.prefix)
+                } else {
+                    part == root.prefix
+                }
+            }) && (key.len() == len || key.as_bytes().get(len) == Some(&b'/'))
         })
     }
 
@@ -322,8 +358,18 @@ impl Scope {
     pub fn notes(&self) -> Result<Vec<PathBuf>> {
         let mut out = Vec::new();
         self.collect(self.walker().build(), &mut out)?;
+        if let Some(memory) = self.memory().filter(|path| path.is_dir()) {
+            self.collect(self.include_walker(memory).build(), &mut out)?;
+        }
         for root in self.include_roots.iter().filter(|root| root.present) {
             self.collect(self.include_walker(&root.path).build(), &mut out)?;
+            // Installed vaults keep their published notes under a hidden root.
+            // Only open memory, never the sibling index or local backups.
+            if root.path.join(".samong/config.toml").is_file() {
+                if let Some(memory) = crate::storage::memory(&root.path)?.filter(|p| p.is_dir()) {
+                    self.collect(self.include_walker(&memory).build(), &mut out)?;
+                }
+            }
         }
         out.sort();
         // An include root inside the main scan would otherwise appear twice.
@@ -366,8 +412,17 @@ impl Scope {
                 .filter(|root| root.present)
                 .map(|root| root.path.clone()),
         );
+        out.extend(
+            self.memory()
+                .filter(|path| path.is_dir())
+                .map(Path::to_owned),
+        );
         out.sort();
         out.dedup();
+        // The first target is watched non-recursively.
+        if let Some(position) = out.iter().position(|path| path == self.notes_root()) {
+            out.swap(0, position);
+        }
         Ok(out)
     }
 
@@ -382,6 +437,9 @@ impl Scope {
     pub fn may_include(&self, path: &Path) -> bool {
         if !is_markdown(path) {
             return false;
+        }
+        if self.memory().is_some_and(|memory| path.starts_with(memory)) {
+            return true;
         }
         // Reference notes live under directories the main rules prune, so they
         // have to be checked first or every rule below would reject them.
@@ -576,7 +634,17 @@ fn is_always_excluded(entry: &ignore::DirEntry) -> bool {
     let Some(name) = entry.file_name().to_str() else {
         return false;
     };
-    name == BRAIN_DIR || ALWAYS_EXCLUDE.contains(&name)
+    // A negated ignore pattern can reopen a hidden directory. Only the
+    // separate memory walk may enter the vault's private storage.
+    (entry.depth() == 1 && is_storage_dir(name))
+        || name == BRAIN_DIR
+        || ALWAYS_EXCLUDE.contains(&name)
+}
+
+pub(crate) fn is_storage_dir(name: &str) -> bool {
+    name.eq_ignore_ascii_case(BRAIN_DIR)
+        || name.eq_ignore_ascii_case(".samong")
+        || name.to_ascii_lowercase().starts_with(".samong-stage-")
 }
 
 /// Validate a configured path as relative and contained: a vault must never be
@@ -595,7 +663,17 @@ fn relative_inside_vault(raw: &str, field: &str) -> Result<PathBuf> {
              (no \"..\", no absolute paths)"
         );
     }
-    Ok(candidate.to_path_buf())
+    if candidate
+        .iter()
+        .next()
+        .and_then(|part| part.to_str())
+        .is_some_and(is_storage_dir)
+    {
+        bail!("{field} cannot target Samong storage ({raw}); memory is scanned separately");
+    }
+    // Match the component-based keys used by vault::relative_key, even
+    // when an include has redundant separators, internal '.' or a final '/'.
+    Ok(candidate.components().collect())
 }
 
 /// Resolve `scope.notes_dir` against the vault root.

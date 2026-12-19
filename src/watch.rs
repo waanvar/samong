@@ -50,7 +50,7 @@ fn unwatch_all(watcher: &mut dyn Watcher, targets: &[PathBuf]) {
 /// Watch the vault and incrementally reindex whenever notes change.
 /// Runs until the process is interrupted (Ctrl+C).
 pub fn run(vault: &Path) -> Result<()> {
-    let mut scope = Scope::load(vault)?;
+    let mut scope = starting_scope(vault)?;
 
     // Start from a consistent state.
     let report = indexer::reindex_in(&scope, false)?;
@@ -108,6 +108,13 @@ pub fn run(vault: &Path) -> Result<()> {
     }
 }
 
+// The first reindex can initialize the vault. Resolve the layout before taking
+// the scope snapshot, otherwise a fresh watch misses its own memory directory.
+fn starting_scope(vault: &Path) -> Result<Scope> {
+    crate::storage::initialize(vault)?;
+    Scope::load(vault)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -118,6 +125,37 @@ mod tests {
             kind: EventKind::Create(CreateKind::File),
             paths,
             attrs: Default::default(),
+        }
+    }
+
+    #[test]
+    fn fresh_and_cloned_vaults_watch_memory_recursively_without_archives() {
+        for cloned in [false, true] {
+            let dir = tempfile::tempdir().unwrap();
+            let root = dir.path();
+            if cloned {
+                std::fs::create_dir(root.join(".samong")).unwrap();
+                std::fs::create_dir(root.join("docs")).unwrap();
+                std::fs::write(
+                    root.join(".samong/config.toml"),
+                    "[scope]\nnotes_dir='docs'",
+                )
+                .unwrap();
+            }
+            let scope = starting_scope(root).unwrap();
+            let targets = scope.watch_targets().unwrap();
+            assert_eq!(targets[0], scope.notes_root());
+            assert!(targets[1..].contains(&root.join(".samong/memory")));
+            assert!(is_relevant(
+                &event(vec![root.join(".samong/memory/knowledge/new.md")]),
+                &scope
+            ));
+            for subdir in ["index", "backup"] {
+                assert!(!is_relevant(
+                    &event(vec![root.join(".samong").join(subdir).join("old.md")]),
+                    &scope
+                ));
+            }
         }
     }
 

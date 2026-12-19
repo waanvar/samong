@@ -1,9 +1,13 @@
 ---
-status: active
+status: monitoring
 date: 2026-11-05
 branch:
 ---
 # ส่งต่อ: เทสต์ phase12 ที่ล้มเป็นบางครั้ง (flaky test)
+
+18 ธ.ค. 2026 เปลี่ยน tests/phase12.rs ให้ใช้ Registry::open_in กับโฟลเดอร์ชั่วคราวเฉพาะแต่ละเทสต์และส่ง SAMONG_CONFIG_DIR ให้โปรเซสลูก ทดสอบ 10 รอบด้วย --test-threads=8 ผ่านครบทั้งสามเทสต์ทุกรอบ ยังยืนยันไม่ได้ว่าต้นเหตุในอดีตคือการใช้ environment ร่วมกัน
+
+## บันทึกเดิม 5 พ.ย. 2026
 
 **เทสต์** `tests/phase12.rs` → `search_limit_is_a_total_across_vaults_not_per_vault`
 

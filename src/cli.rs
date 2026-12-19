@@ -27,6 +27,12 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Move this vault's Samong data into .samong and keep a local backup
+    Migrate {
+        /// Check paths and show the plan without writing
+        #[arg(long)]
+        dry_run: bool,
+    },
     /// Create a new, empty note and index it
     New { title: String },
     /// Open a note in $EDITOR, then reindex it
@@ -59,9 +65,9 @@ enum Command {
     },
     /// Copy the shareable part of this vault into a directory, ready to publish
     ///
-    /// Copies the notes you wrote and `samong.toml`, and nothing else. It exists
+    /// Copies the notes you wrote and the vault manifest. It exists
     /// because handing someone your vault folder hands them more than you think:
-    /// `.brain/` holds a second copy of every note's text, and the titles of
+    /// The index holds a second copy of every note's text, and the titles of
     /// notes you deleted linger in the index file until their pages are reused.
     Pack {
         /// Directory to write the publishable copy into (must not already hold files)
@@ -244,6 +250,7 @@ fn require_note(vault: &Path, title: &str) -> Result<vault::Note> {
 
 fn cmd_edit(vault: &Path, title: &str) -> Result<()> {
     let note = require_note(vault, title)?;
+    crate::ops::reject_reference_write(&Scope::load(vault)?, &note.key, "edit")?;
     let (program, args) = editor_command();
     let status = process::Command::new(&program)
         .args(&args)
@@ -455,10 +462,10 @@ fn cmd_links(vault: &Path, title: &str, all_vaults: bool) -> Result<()> {
     Ok(())
 }
 
-/// Edges are stored as `(note key, raw target)`; the target names a title, so
-/// the source is shown as a title too and the dump stays in one namespace.
+/// Keep parent directories to distinguish duplicate source titles while
+/// preserving the extensionless spelling of top-level notes.
 fn edge_source_title(key: String) -> String {
-    crate::graph::title_from_key(&key).unwrap_or(key)
+    key.strip_suffix(".md").unwrap_or(&key).to_owned()
 }
 
 fn cmd_graph(vault: &Path, all_vaults: bool) -> Result<()> {
@@ -516,7 +523,7 @@ fn cmd_vault_install(url: &str, into: &str, name: Option<&str>) -> Result<()> {
                 ),
             }
         }
-        Err(error) => println!("  (no readable {}: {error})", crate::scope::CONFIG_FILE),
+        Err(error) => println!("  (unreadable vault manifest: {error:#})"),
     }
 
     // Who published this, at the moment the reader decides to trust it — and
@@ -721,7 +728,7 @@ fn cmd_pack(vault: &Path, dest: &Path, include_reference: bool) -> Result<()> {
              Say what people may do with these notes — for example:\n\
              \n    [vault]\n    license = \"CC-BY-4.0\"\n\
              \nUse \"All rights reserved\" if that is what you mean.",
-            crate::scope::CONFIG_FILE
+            crate::storage::config_name(vault)?
         );
     }
 
@@ -757,14 +764,21 @@ fn cmd_pack(vault: &Path, dest: &Path, include_reference: bool) -> Result<()> {
         copied += 1;
     }
 
-    let config = scope.root().join(crate::scope::CONFIG_FILE);
+    let manifest = crate::storage::config_name(scope.root())?;
+    let config = scope.root().join(manifest);
     if config.exists() {
-        fs::copy(&config, dest.join(crate::scope::CONFIG_FILE))
-            .context("copying the vault manifest")?;
+        let target = dest.join(manifest);
+        fs::create_dir_all(target.parent().unwrap())?;
+        fs::copy(&config, target).context("copying the vault manifest")?;
+        if scope.memory().is_some() {
+            // A published copy may be indexed before its first git commit.
+            // Generate the standard rules without copying local customizations.
+            crate::storage::write_storage_ignore(&dest.join(".samong"))?;
+        }
     }
 
     println!(
-        "packed {copied} note(s) into {} — no index, no .brain/",
+        "packed {copied} note(s) into {} — no index or backups",
         display_path(dest)
     );
     if skipped_reference > 0 {
@@ -893,6 +907,10 @@ fn print_hit(hit: &crate::search::SearchHit, prefix: Option<&str>) {
     match prefix {
         Some(name) => println!("{name}/{}: {}", hit.key, hit.snippet),
         None => println!("{}: {}", hit.key, hit.snippet),
+    }
+    let warning = hit.warning();
+    if !warning.is_empty() {
+        println!("  ↳ {}", warning.trim_end());
     }
     if let Some(source) = &hit.source {
         println!("  ↳ from {}", source.label());
@@ -1150,14 +1168,14 @@ fn print_scope_summary(scope: &Scope) -> Result<()> {
                 "  of those, {} are inside dependency directories — add the ones you want \
                  to learn from to scope.include in {}",
                 audit.skipped_dependency,
-                crate::scope::CONFIG_FILE
+                crate::storage::config_name(scope.root())?
             );
         }
     }
     if audit.included == 0 {
         println!(
             "warning: no notes found — check scope.notes_dir in {}, or whether .gitignore excludes them",
-            crate::scope::CONFIG_FILE
+            crate::storage::config_name(scope.root())?
         );
     }
     Ok(())
@@ -1338,9 +1356,15 @@ fn cmd_doctor(vault: &Path) -> Result<()> {
     let scope = Scope::load(vault)?;
     println!("vault: {}", display_path(scope.root()));
     if let Some(name) = &scope.config().vault.name {
-        println!("name (from {}): {name}", crate::scope::CONFIG_FILE);
+        println!(
+            "name (from {}): {name}",
+            crate::storage::config_name(vault)?
+        );
     }
     print_manifest(&scope);
+    for item in crate::guidance::missing_paths(&scope)? {
+        println!("missing source path: {} -> {}", item.note, item.path);
+    }
     if scope.notes_root() != scope.root() {
         println!("notes dir: {}", display_path(scope.notes_root()));
     }
@@ -1514,6 +1538,7 @@ pub fn run() -> Result<()> {
     let vault = vault_root()?;
 
     match cli.command {
+        Command::Migrate { dry_run } => crate::storage::migrate(&vault, dry_run)?,
         Command::New { title } => {
             vault::create_note(&vault, &title)?;
             indexer::reindex(&vault, false)?;

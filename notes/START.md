@@ -13,7 +13,8 @@ Samong: knowledge base แบบ local-first สำหรับโน้ต Mark
   สิ่งที่จะถูกปฏิเสธ (`CLAUDE.md` แค่ import ไฟล์นี้)
 - `CONTRIBUTING.md` — สัญญาว่าอะไรถึงจะถูก merge
 - `docs/DESIGN.md` — ระบบดีไซน์ของ web UI อ่านก่อนแตะหน้าจอทุกครั้ง
-- `docs/AI-AGENT.md` — วิธีต่อ MCP และ template โน้ต (decision / handoff / START)
+- `docs/AI-AGENT.md` — วิธีต่อ MCP, สำรวจ source หลายภาษาและทำต่อข้าม session,
+  และ template โน้ต (decision / handoff / START)
 
 ## ประวัติและเหตุผล
 
@@ -24,10 +25,15 @@ Samong: knowledge base แบบ local-first สำหรับโน้ต Mark
 
 ## งานค้าง (handoff)
 
-- [[open-prs]] — PR ชุด 5 พ.ย. ที่ merge แล้ว และสิ่งที่เจอระหว่างทาง (ยังไม่ได้ปล่อย release)
-- [[unmerged-branches]] — branch ที่มีงานแต่ยังไม่มี PR
-- [[next-features]] — ฟีเจอร์ที่เสนอแล้วยังไม่ได้ทำ พร้อมเหตุผล
-- [[flaky-phase12]] — เทสต์ที่ล้มเป็นบางครั้ง
+- [[samong-module-storage]] — งานย้ายเครื่อง 17 ธ.ค. 2026 ตรวจ layout ใหม่ใน vault จำลองเท่านั้น ยังไม่ได้ย้ายข้อมูลจริงหรือปล่อยรุ่น
+
+- [[open-prs]] — PR ชุด 5 พ.ย. ที่ merge แล้ว และสิ่งที่เจอระหว่างทาง (บันทึกการปล่อย v0.7.0 และงานค้างหลังปล่อย)
+- [[samong-p2-verification]] — ผลตรวจการบันทึก การสร้างดัชนีและงานสาม branch วันที่ 18 ธ.ค. 2026
+- [[unmerged-branches]] — รวมทั้งสาม branch ใน codex/storage-handoff แล้ว
+- [[samong-p3-verification]] — สถานะโน้ต หลักฐาน doctor การค้นหลายภาษา กราฟ และผลทดสอบ P3
+- [[samong-p4-verification]] — ตรวจ dependency, updater, package และการทดสอบข้ามระบบก่อนย้ายข้อมูลหรือออกเวอร์ชัน
+- [[next-features]] — ข้อเสนอและสถานะการพัฒนา
+- [[flaky-phase12]] — แยก registry แล้วและติดตามผล
 
 ## การตัดสินใจ (decisions)
 
@@ -38,6 +44,19 @@ Samong: knowledge base แบบ local-first สำหรับโน้ต Mark
 
 - [[tokenizer-beyond-thai]] — tokenizer กับภาษาอื่นนอกจากไทย
   (CJK, Hindi, Lao, Khmer, Burmese, Vietnamese) ผลวัดจริงและทางแก้ที่เสนอ
+
+## ความรู้จากการสำรวจโครงการผ่าน MCP
+
+- [[samong-complete-project-map]] — แผนที่ครบทุกไฟล์ที่ MCP อ่านได้: โมดูล เมนู เส้นทางข้อมูล และสิ่งที่ยังไม่ทราบ
+- [[samong-coverage-report]] — ขอบเขตไฟล์ หลักฐาน และผลตรวจ checkpoint ล่าสุด
+
+โน้ต overview และ live validation ด้านล่างเป็นผลสำรวจช่วงแรก; ใช้แผนที่และรายงาน coverage ล่าสุดสำหรับสถานะปัจจุบัน
+
+- [[samong-project-overview]] — ภาพรวมภาษา โมดูล และขอบเขตที่ยังต้องอ่าน
+- [[samong-project-discovery]] — การสำรวจ source และ checkpoint ข้าม session
+- [[samong-web-search-flow]] — ช่องค้นหา TypeScript → REST/MCP → ชั้นค้นของ Rust
+- [[samong-note-opening-responsive]] — bug เปิดโน้ตบนจอแคบที่พบและแก้ระหว่างทดสอบ
+- [[samong-live-mcp-validation]] — ผลทดลอง installed binary, MCP และเว็บจริง 28 พ.ย. 2026
 
 ## ร่างที่รอเจ้าของนำไปใช้ (drafts)
 

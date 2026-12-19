@@ -58,6 +58,13 @@ export function VaultHealth({ vault, onClose, onOpen }: Props) {
 
         {report && (
           <div className="sheet-body">
+            {!!report.missing_paths?.length && (
+              <section>
+                <h3>{t("health.missingPaths")}</h3>
+                {report.missing_paths.map(({note, path}) =>
+                  <p key={JSON.stringify([note, path])} className="path">{note} → {path}</p>)}
+              </section>
+            )}
             <div className="stat-row">
               <div className="stat">
                 <span className="stat-num">{report.project_notes}</span>

@@ -1,6 +1,6 @@
 //! Storage for note embeddings, used by semantic search.
 //!
-//! Deliberately its own redb file at `<vault>/.brain/vectors.redb` rather than a
+//! Deliberately its own redb file at `vectors.redb in the vault index` rather than a
 //! table inside the link graph. Semantic search is an opt-in feature that not
 //! everyone compiles in, and a separate file means turning it on or off never
 //! migrates, locks or risks the index everything else depends on: delete the file
@@ -17,6 +17,7 @@ use std::path::Path;
 use anyhow::{bail, Context, Result};
 use redb::{Database, ReadableTable, TableDefinition};
 
+#[cfg(test)]
 use crate::vault::BRAIN_DIR;
 
 /// note key -> (content hash, chunk vectors packed as little-endian f32).
@@ -42,14 +43,14 @@ pub struct Entry {
     pub chunks: Vec<Vec<f32>>,
 }
 
-fn store_path(vault: &Path) -> std::path::PathBuf {
-    vault.join(BRAIN_DIR).join("vectors.redb")
+fn store_path(vault: &Path) -> Result<std::path::PathBuf> {
+    Ok(crate::storage::index(vault)?.join("vectors.redb"))
 }
 
 /// True when this vault has an embedding store at all. Search checks this before
 /// paying for anything: a vault nobody ran `samong embed` on stays purely lexical.
 pub fn exists(vault: &Path) -> bool {
-    store_path(vault).exists()
+    store_path(vault).is_ok_and(|path| path.exists())
 }
 
 fn pack(chunks: &[Vec<f32>]) -> Vec<u8> {
@@ -89,7 +90,8 @@ fn unpack(bytes: &[u8], dim: usize) -> Vec<Vec<f32>> {
 impl Store {
     /// Open (or create) the store for a vault.
     pub fn open(vault: &Path) -> Result<Self> {
-        let path = store_path(vault);
+        crate::storage::initialize(vault)?;
+        let path = store_path(vault)?;
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent)
                 .with_context(|| format!("creating {}", parent.display()))?;
@@ -109,7 +111,7 @@ impl Store {
                 bail!(
                     "this vault's embeddings were built with {existing_model} ({existing_dim}d) \
                      and cannot be mixed with {model} ({dim}d) — delete \
-                     <vault>/.brain/vectors.redb and embed again"
+                     vectors.redb in the vault index and embed again"
                 );
             }
             return Ok(());

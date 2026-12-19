@@ -1,9 +1,13 @@
 ---
-status: active
+status: integrated-locally
 date: 2026-11-05
 branch: claude/sleepy-cray-dza0jb, claude/user-dictionary, claude/read-section
 ---
-# ส่งต่อ: branch ที่มีงานแต่ยังไม่มี PR (unmerged branches)
+# งานจาก branch เดิม (unmerged branches)
+
+18 ธ.ค. 2026 รวมทั้งสาม branch เข้า codex/storage-handoff ในเครื่องแล้ว ดู [[samong-p2-verification]] ยังไม่ได้รวมเข้า main หรือปล่อยรุ่น
+
+## ประวัติก่อนรวมงาน
 
 สาม branch มีงานที่ทำเสร็จแล้วแต่ไม่เคยเปิด PR ทั้งหมดถูกทดลอง merge กับ `main`
 (ที่ `ad7e98b`) แบบไม่เขียนจริง: ชนกันเฉพาะ `CHANGELOG.md` หัวข้อ Unreleased
