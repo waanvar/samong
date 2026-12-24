@@ -8,6 +8,26 @@ lineage rather than pretending this is the first shape the project took.
 
 ## Unreleased
 
+_Nothing yet._
+
+## 0.8.0
+
+Samong can keep project knowledge in `.samong/` and resume source exploration
+across sessions. Existing vaults can stay in their current layout.
+
+### Upgrading from 0.7.0
+
+Back up the entire vault before opening it with a new build. The first
+reindex rebuilds older search indexes. Changing the storage layout is a
+separate, optional step. Read **MIGRATION.md** in the archive for a rehearsal,
+verification and rollback procedure. Stop older clients before moving files.
+
+The 0.7.0 updater leaves the desktop launcher behind. Replace the complete
+distribution when upgrading from that version. Binaries are unsigned.
+Semantic search remains off by default and requires a separate build.
+
+### Changes
+
 - Update the desktop launcher with the CLI, server and MCP binaries. The
   updater stops on the first failure and replaces the CLI last for retries.
   Previously updated files are not rolled back.
@@ -28,9 +48,11 @@ lineage rather than pretending this is the first shape the project took.
 - Reindex checks content even when timestamps are preserved and rebuilds after
   an interrupted graph or search update. This requires reading unchanged files.
 
-- MCP read_note accepts a section heading. Only full reads of editable notes include the base hash required to replace a note.
+- MCP `read_note` accepts a section heading. Only full reads of editable notes
+  include the base hash required to replace a note.
 
-- Vaults can add Thai terms in [search] words. Search also indexes parts of mixed-case identifiers and numbers. The next reindex rebuilds existing indexes once.
+- Vaults can add Thai terms in `[search]` under `words`. Search also indexes
+  parts of mixed-case identifiers and numbers.
 
 - Document the trust step for the Homebrew tap.
 

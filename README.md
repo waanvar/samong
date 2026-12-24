@@ -407,7 +407,7 @@ its own provenance, and a record kept elsewhere could only drift away from it.
 the CLI, server and MCP binaries only. To refresh the desktop launcher too,
 replace the whole extracted distribution with the new archive.
 
-The unreleased updater also replaces `samong-app` and an existing Windows
+The 0.8.0 updater also replaces `samong-app` and an existing Windows
 `Open Samong.exe` beside the CLI. Close running programs first. If an update
 fails partway, earlier files may already have changed. The CLI is replaced
 last so the same command can retry. Replace the macOS app bundle separately.
@@ -653,7 +653,12 @@ Keep `.samong/memory/` and `.samong/config.toml` with your notes. Only the
 index is disposable. `samong reindex --full` rebuilds text search and links.
 Embeddings require a semantic build and a separate `samong embed`.
 
-### Migrating an existing vault (unreleased)
+### Migrating an existing vault with 0.8.0
+
+Migration is optional. See [Migration and rollback](MIGRATION.md) for how
+to rehearse on a separate copy and recover if checks fail. The guide is also
+included in the binary archives. When upgrading from 0.7.0, replace the
+whole distribution so the desktop launcher and CLI use the same layout.
 
 New vaults use `.samong/`. Existing vaults with `.brain/`, `samong.toml` or
 `samong-knowledge/` keep their layout until migration. Stop writers and

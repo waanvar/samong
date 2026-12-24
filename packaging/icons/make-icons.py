@@ -127,11 +127,18 @@ MIN_OPAQUE = 0.85
 MIN_LIME = 0.02
 
 
+def pixels(image):
+    # Pillow 14 removes getdata. Older distro packages lack its replacement.
+    if hasattr(image, "get_flattened_data"):
+        return image.get_flattened_data()
+    return list(image.getdata())
+
+
 def coverage(path: pathlib.Path) -> tuple[float, float]:
     from PIL import Image
 
     im = Image.open(path).convert("RGBA")
-    px = list(im.getdata())
+    px = pixels(im)
     n = len(px) or 1
     opaque = sum(1 for _, _, _, a in px if a > 8)
     lime = sum(1 for r, g, b, a in px if a > 8 and g > 150 and g - b > 50)
@@ -287,7 +294,7 @@ def check() -> None:
             # images and one of them still be blank.
             for s in ICO_SIZES:
                 frame = im.ico.getimage((s, s)).convert("RGBA")
-                px = list(frame.getdata())
+                px = pixels(frame)
                 op = sum(1 for _, _, _, a in px if a > 8) / (len(px) or 1)
                 if op < MIN_OPAQUE:
                     problems.append("samong.ico frame %dx%d is only %.1f%% opaque"

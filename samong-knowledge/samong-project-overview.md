@@ -55,9 +55,9 @@ semantic เป็น optional feature และ default features ว่าง �
     },
     {
       "path": "Cargo.toml",
-      "hash": "f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde",
+      "hash": "45b292ed2aac70732bd83595f23fbc426715872d36f61ea90ed1961c0a9b5fce",
       "start_line": 1,
-      "end_line": 133
+      "end_line": 134
     }
   ]
 }

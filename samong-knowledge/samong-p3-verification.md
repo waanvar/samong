@@ -77,9 +77,9 @@ MCP survey_project ในสำเนาโครงการตรวจ 186 �
 
 ## ไฟล์ที่เปลี่ยน
 
-- CHANGELOG.md — บรรทัด 1–822
+- CHANGELOG.md — บรรทัด 1–844
 - docs/AI-AGENT.md — บรรทัด 1–383
-- notes/START.md — บรรทัด 1–70
+- notes/START.md — บรรทัด 1–74
 - notes/handoff/next-features.md — บรรทัด 1–52
 - src/cli.rs — บรรทัด 1–1618
 - src/exploration.rs — บรรทัด 1–656
@@ -111,9 +111,9 @@ MCP survey_project ในสำเนาโครงการตรวจ 186 �
   "sources": [
     {
       "path": "CHANGELOG.md",
-      "hash": "2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e",
+      "hash": "6e724e5e4ef2b35716ddfaccfb6543401220977a13d24a0fc53f8fa3216cc3dc",
       "start_line": 1,
-      "end_line": 822
+      "end_line": 844
     },
     {
       "path": "docs/AI-AGENT.md",
@@ -123,9 +123,9 @@ MCP survey_project ในสำเนาโครงการตรวจ 186 �
     },
     {
       "path": "notes/START.md",
-      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
+      "hash": "eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc",
       "start_line": 1,
-      "end_line": 70
+      "end_line": 74
     },
     {
       "path": "notes/handoff/next-features.md",

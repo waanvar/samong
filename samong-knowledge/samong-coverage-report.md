@@ -1,5 +1,9 @@
 # รายงานสำรวจครบและตรวจ checkpoint ข้าม session
 
+## 24 ธ.ค. 2026 · เตรียม 0.8.0
+
+เพิ่ม MIGRATION.md ในบัญชีส่วนแรก และทบทวนหลักฐานของไฟล์ที่แก้ใน P7 ดู [[samong-module-storage]] สำหรับผลซ้อม
+
 ## 19 ธ.ค. 2026 · [[samong-p4-verification]]
 
 เพิ่มบันทึก P4
@@ -129,9 +133,9 @@ Vault root; UTF-8 text up to 1 MiB. Gitignore and .samongignore apply. Dependenc
     },
     {
       "path": "notes/START.md",
-      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
+      "hash": "eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc",
       "start_line": 1,
-      "end_line": 70
+      "end_line": 74
     }
   ]
 }

@@ -1,5 +1,9 @@
 # CI และเส้นทาง release
 
+## 24 ธ.ค. 2026 · เตรียม 0.8.0
+
+CI ตรวจ MIGRATION.md ใน crate และ workflow ออกเวอร์ชันคัดลอกคู่มือเข้า archive ทุกระบบ ยังไม่ได้สร้าง tag
+
 ## 19 ธ.ค. 2026 · [[samong-p4-verification]]
 
 เพิ่ม Windows และ macOS ใน CI พร้อม build เว็บก่อนทดสอบ Rust
@@ -42,13 +46,13 @@ CI แยก stable test/clippy/fmt, MSRV จาก Cargo.toml, semantic feature
   "sources": [
     {
       "path": ".github/workflows/ci.yml",
-      "hash": "e1850b87fc029b2427bf969b243c0dc1470ffff07ac423425d7d8fa6301162da",
+      "hash": "438ffdfad7f4614b4e35bb6517fede1dcb2fdfead044d49bff5708e971cf6567",
       "start_line": 1,
       "end_line": 460
     },
     {
       "path": ".github/workflows/release.yml",
-      "hash": "0269e8e83f0c6e1c8480084516d56fdccb4c24ba2df2eb9fb213186969d38808",
+      "hash": "cbd2e13fcccebb2436bfdb7deec495d8ee7ea976a3e5dfd5dbf23a24d32078e0",
       "start_line": 1,
       "end_line": 538
     },

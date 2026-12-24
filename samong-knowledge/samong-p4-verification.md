@@ -38,19 +38,23 @@
 
 ตรวจ cargo package ในสำเนา Linux ได้ 97 ไฟล์และคอมไพล์จากแพ็กเกจผ่าน ตรวจชุดไบนารีทดสอบ Linux และค้นหาใน vault จำลองผ่านหลังแก้ .gitattributes ให้ packaging/linux/samong.desktop ใช้ LF เสมอ เพราะ CRLF จาก Windows ทำให้ตัวตรวจ Icon=samong ล้มเหลว ตรวจ SHA-256 และโครงสร้าง archive v0.7.0 ของ Windows x64, Linux x64, macOS Intel และ Apple Silicon ผ่าน การตรวจ archive รุ่นเก่าไม่ได้ยืนยันการทำงานของ P4 บน macOS
 
-## งานถัดไป
+## สถานะหลัง P4
+
+PR #17 รวมเข้า main แล้ว CI และ Audit หลัง merge ผ่านรวมถึง macOS ดูผลตรวจ P5 และข้อจำกัดของโปรแกรมใน PATH ที่ [[samong-memory-entry]] ผลด้านบนเป็นบันทึกก่อนส่ง PR
+
+## งานถัดไป ณ ตอนจบ P4
 
 ตรวจผล CI ของ branch โดยเฉพาะ macOS เมื่อนำขึ้น remote ได้ ทบทวน paste เมื่อมีรุ่นที่รองรับ toolchain ปัจจุบัน ตรวจ fork และการส่ง WinGet แยกอีกครั้ง ก่อนย้ายข้อมูลจริงต้องสำรองและตรวจว่าสามารถกู้คืนข้อมูลก่อน ตาม README.md
 
 ## ไฟล์ที่เปลี่ยน
 
 - .github/workflows/ci.yml — บรรทัด 1–460
-- CHANGELOG.md — บรรทัด 1–822
+- CHANGELOG.md — บรรทัด 1–844
 - Cargo.lock — บรรทัด 1–4445
-- Cargo.toml — บรรทัด 1–133
-- README.md — บรรทัด 1–755
+- Cargo.toml — บรรทัด 1–134
+- README.md — บรรทัด 1–760
 - THIRD-PARTY.md — บรรทัด 1–79
-- notes/START.md — บรรทัด 1–70
+- notes/START.md — บรรทัด 1–74
 - notes/handoff/open-prs.md — บรรทัด 1–70
 - src/update.rs — บรรทัด 1–278
 - web/package-lock.json — บรรทัด 1–1933
@@ -65,33 +69,33 @@
   "sources": [
     {
       "path": ".github/workflows/ci.yml",
-      "hash": "e1850b87fc029b2427bf969b243c0dc1470ffff07ac423425d7d8fa6301162da",
+      "hash": "438ffdfad7f4614b4e35bb6517fede1dcb2fdfead044d49bff5708e971cf6567",
       "start_line": 1,
       "end_line": 460
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e",
+      "hash": "6e724e5e4ef2b35716ddfaccfb6543401220977a13d24a0fc53f8fa3216cc3dc",
       "start_line": 1,
-      "end_line": 822
+      "end_line": 844
     },
     {
       "path": "Cargo.lock",
-      "hash": "e58a19b721e16f1c64fb28aaa2c60ebf139085620109dcba208e9eca6dabf850",
+      "hash": "843382d786b996d97bb71c1eb7315863ed24e710d46fd89b8c236b18c3ca9161",
       "start_line": 1,
       "end_line": 4445
     },
     {
       "path": "Cargo.toml",
-      "hash": "f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde",
+      "hash": "45b292ed2aac70732bd83595f23fbc426715872d36f61ea90ed1961c0a9b5fce",
       "start_line": 1,
-      "end_line": 133
+      "end_line": 134
     },
     {
       "path": "README.md",
-      "hash": "7a928826791b3bf2bc2ab066dc32ccc48e2fc4360bf38d542aa4d3d55e3294ac",
+      "hash": "8ad9efbcc4c58438c4ce7fe89e2b8218dddf2e5939e68f03f21830d1635f6360",
       "start_line": 1,
-      "end_line": 755
+      "end_line": 760
     },
     {
       "path": "THIRD-PARTY.md",
@@ -101,9 +105,9 @@
     },
     {
       "path": "notes/START.md",
-      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
+      "hash": "eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc",
       "start_line": 1,
-      "end_line": 70
+      "end_line": 74
     },
     {
       "path": "notes/handoff/open-prs.md",
@@ -119,7 +123,7 @@
     },
     {
       "path": "web/package-lock.json",
-      "hash": "a812059679f794ab40fa55251af21f0c294eb9c64286864dff4f5a4cdb257182",
+      "hash": "b9ca3dd61b53fbe16df00eea7e4fef8ebf2cbf13d511fb099dd07be11f36f763",
       "start_line": 1,
       "end_line": 1933
     },

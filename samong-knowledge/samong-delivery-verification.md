@@ -1,5 +1,9 @@
 # ตรวจ archive attribution และภาพที่ส่งมอบ
 
+## 24 ธ.ค. 2026 · เตรียม 0.8.0
+
+verify-stage.sh ปฏิเสธ archive ที่ขาด MIGRATION.md หรือคู่มือว่าง ตัวตรวจไอคอนใช้ get_flattened_data เมื่อ Pillow รองรับ
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 changelog-section แยก released ## semver หยุดที่หัวข้อ ## ถัดไปและปฏิเสธว่าง/placeholder; --check ไม่ถือ Unreleased เป็น release. check-publish-tree ปฏิเสธ dirty source แล้วตรวจ cargo package list ว่า untracked มีเฉพาะ web/dist และต้องมี UI จริง. verify-stage ตรวจ 4 binaries, CLI กับ app ต้อง hash ต่าง, launcher/desktop และ embedded icon ต่อ OS. PE checker เดิน resource directory ตรวจ icon sizes; version strings เป็นรายงานไม่ได้เป็น required failure. Icon generator render full1024/small512 แล้ว resize LANCZOS (small <=24), เขียน PNG/ICO/ICNS; check ตรวจ dimensions/opacity/lime/container แต่ ICO มาจาก full master1024 จึงไม่ได้ใช้ small artwork เช่น PNG16. Social-card script รอ fonts, ตรวจ1280x640/size/meta paths; --check ใช้ขนาดไฟล์ต่างไม่เกิน10% ไม่ใช่ pixel equality. demo-vault เป็นข้อมูล payments จำลองและล้างปลายทางก่อนสร้าง; screenshots ต้องใช้ demo server ระบุ port และ Edge. รอบนี้อ่านอย่างเดียว ไม่เรียกสคริปต์ลบ/ส่งมอบ/เผยแพร่.
@@ -8,8 +12,8 @@ changelog-section แยก released ## semver หยุดที่หัวข
 
 - packaging/changelog-section.py — บรรทัด 1–117
 - packaging/check-publish-tree.sh — บรรทัด 1–74
-- packaging/verify-stage.sh — บรรทัด 1–90
-- packaging/icons/make-icons.py — บรรทัด 1–343
+- packaging/verify-stage.sh — บรรทัด 1–92
+- packaging/icons/make-icons.py — บรรทัด 1–350
 - packaging/icons/check-exe-icon.py — บรรทัด 1–148
 - packaging/site/make-social-card.py — บรรทัด 1–240
 - docs/demo-vault.sh — บรรทัด 1–139
@@ -43,15 +47,15 @@ changelog-section แยก released ## semver หยุดที่หัวข
     },
     {
       "path": "packaging/verify-stage.sh",
-      "hash": "0a0d2a630cc4d857921221e0c46d3a8b6a010c01903d19d9d03b2e7b074fd2ce",
+      "hash": "ec3fe927d40e668fb2a740c8d779b579d2b9c3108e490976cf5c5a765b7b438f",
       "start_line": 1,
-      "end_line": 90
+      "end_line": 92
     },
     {
       "path": "packaging/icons/make-icons.py",
-      "hash": "dd03580110dd3498bbb5a21c172c104f2c4e992435f26ded9dc7b49050cd6cd5",
+      "hash": "5ea37f66ce20beac11a1de8c586e356d79293b486706e7a62a21f79aa17771bd",
       "start_line": 1,
-      "end_line": 343
+      "end_line": 350
     },
     {
       "path": "packaging/icons/check-exe-icon.py",

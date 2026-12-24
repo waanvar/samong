@@ -79,7 +79,7 @@ package.json ใช้tsc-b +vitebuildแล้วสร้างdist/.gitkeep t
     },
     {
       "path": "web/package.json",
-      "hash": "606ab517a28f1bf271cf99c2d43d20ef60ac65052da8875d8ebd7fd6298b3384",
+      "hash": "23829bab9a543d5baa8b4dca6f7386b73f48795f2519e1f9efbd14b4e091ff9b",
       "start_line": 1,
       "end_line": 30
     },
