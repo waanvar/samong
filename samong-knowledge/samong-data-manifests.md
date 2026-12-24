@@ -1,5 +1,9 @@
 # ขอบเขต build และ dependency ที่ล็อกไว้
 
+## 24 ธ.ค. 2026 · เตรียม 0.8.0
+
+เตรียม 0.8.0 ให้ตรงกันใน Cargo.toml, Cargo.lock, server.json และ manifest กับ lockfile ของเว็บ โดยคง dependency ชุดเดิม เพิ่ม MIGRATION.md ในรายการไฟล์ของ crate
+
 ## 19 ธ.ค. 2026 · [[samong-p4-verification]]
 
 ใช้ Tantivy 0.27 และคง Rust 1.88 • Tantivy 0.27.0 ใช้ lru 0.18.5 • แก้คำเตือน npm audit ของ semver, source-map-js และ vite
@@ -18,7 +22,7 @@ Cargo.toml version0.7.0 edition2021 MSRV1.88; defaultfeaturesว่าง semant
 
 ## ไฟล์ที่อ่าน
 
-- Cargo.toml — บรรทัด 1–133
+- Cargo.toml — บรรทัด 1–134
 - Cargo.lock — บรรทัด 1–4445
 - web/package-lock.json — บรรทัด 1–1933
 
@@ -42,19 +46,19 @@ Cargo.toml version0.7.0 edition2021 MSRV1.88; defaultfeaturesว่าง semant
   "sources": [
     {
       "path": "Cargo.toml",
-      "hash": "f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde",
+      "hash": "45b292ed2aac70732bd83595f23fbc426715872d36f61ea90ed1961c0a9b5fce",
       "start_line": 1,
-      "end_line": 133
+      "end_line": 134
     },
     {
       "path": "Cargo.lock",
-      "hash": "e58a19b721e16f1c64fb28aaa2c60ebf139085620109dcba208e9eca6dabf850",
+      "hash": "843382d786b996d97bb71c1eb7315863ed24e710d46fd89b8c236b18c3ca9161",
       "start_line": 1,
       "end_line": 4445
     },
     {
       "path": "web/package-lock.json",
-      "hash": "a812059679f794ab40fa55251af21f0c294eb9c64286864dff4f5a4cdb257182",
+      "hash": "b9ca3dd61b53fbe16df00eea7e4fef8ebf2cbf13d511fb099dd07be11f36f763",
       "start_line": 1,
       "end_line": 1933
     }

@@ -12,27 +12,28 @@
 | .devcontainer/devcontainer.json | 23 | c7d7c748fb2786b07ea2f28792c736b645957d472ce1ef10dab90f8bb7f12bdb | [[samong-dev-setup]] |
 | .devcontainer/setup.sh | 62 | 8c22e0cdedc5b91df44578586e85f095cca661f404e88b7d2409e8345ef94da5 | [[samong-dev-setup]] |
 | .gitattributes | 22 | 6698d6e908f4ca6d323a093e6bae29f0e8545eb6ea26c347898c78fdd069e1f0 | [[samong-dev-setup]] |
-| .github/ISSUE_TEMPLATE/bug_report.yml | 101 | 25482e26fc8a8d14197b9d1e02ef637a0737ccd569f2734ae06b155a8429a47f | [[samong-dev-setup]] |
+| .github/ISSUE_TEMPLATE/bug_report.yml | 101 | 2c86a0c2616b8578a2442672e1f9bbb111503b83e8e18de209f93f1fd5998340 | [[samong-dev-setup]] |
 | .github/ISSUE_TEMPLATE/change_proposal.yml | 80 | d0b4c4a3dfac27f8cca8869035ff7a961ace8bedfaa3af51bc74897dc24042f0 | [[samong-dev-setup]] |
 | .github/ISSUE_TEMPLATE/config.yml | 15 | 9e5a5d84aadddc5723396cbef35c48d0fa36a98c9c4efda4000e24d8180ca10b | [[samong-dev-setup]] |
 | .github/PULL_REQUEST_TEMPLATE.md | 39 | 0f73c30be0690c114c24ddecd0aa9561a56ad808b794f8b9902a7622a18c2340 | [[samong-dev-setup]] |
 | .github/workflows/audit.yml | 103 | 4ac214fd70d821c0d5707572b5602bb463f8de8e0eab7ca69862a7ea015c9d9c | [[samong-delivery-ci]] |
-| .github/workflows/ci.yml | 460 | e1850b87fc029b2427bf969b243c0dc1470ffff07ac423425d7d8fa6301162da | [[samong-delivery-ci]] |
-| .github/workflows/release.yml | 538 | 0269e8e83f0c6e1c8480084516d56fdccb4c24ba2df2eb9fb213186969d38808 | [[samong-delivery-ci]] |
+| .github/workflows/ci.yml | 460 | 438ffdfad7f4614b4e35bb6517fede1dcb2fdfead044d49bff5708e971cf6567 | [[samong-delivery-ci]] |
+| .github/workflows/release.yml | 538 | cbd2e13fcccebb2436bfdb7deec495d8ee7ea976a3e5dfd5dbf23a24d32078e0 | [[samong-delivery-ci]] |
 | .github/workflows/tag-release.yml | 76 | 548b3882f7951929c7fd0981ce42e9e65c67bda3f68f53eaa85b512df34e69fd | [[samong-delivery-ci]] |
 | .gitignore | 23 | 2ffbc7d275495f0c7eca19e54e1673fdf290fd6c9f91568dddbee31afac8173f | [[samong-dev-setup]] |
 | .mcp.json | 7 | d6798220886704dd29ee9fc403ab2dad7a7ad7cc9ba3e61ab6ed17607362e45b | [[samong-dev-setup]] |
 | AGENTS.md | 86 | a0a2e216aa520fd310eeef32d061599e80e99ca465ecf07804701ae405bb7ffd | [[samong-dev-setup]] |
-| CHANGELOG.md | 822 | 2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e | [[samong-docs-history]] |
+| CHANGELOG.md | 844 | 6e724e5e4ef2b35716ddfaccfb6543401220977a13d24a0fc53f8fa3216cc3dc | [[samong-docs-history]] |
 | CLAUDE.md | 7 | 0f993f44f016458af94f0d0df23cf7aa08c287e0e0d677569746b4ba3f43d71e | [[samong-dev-setup]] |
 | CODE_OF_CONDUCT.md | 59 | 8ccaa8dafefb590110f1e5d53c30dc032fee3a5f98e1608789a6f11ee908b019 | [[samong-governance-licenses]] |
 | CONTRIBUTING.md | 83 | 3a5c8d4ff0b88a3cc4bc4a38281d727da9d58224b70618f59c914f0396fa9ee3 | [[samong-docs-history]] |
-| Cargo.lock | 4445 | e58a19b721e16f1c64fb28aaa2c60ebf139085620109dcba208e9eca6dabf850 | [[samong-data-manifests]] |
-| Cargo.toml | 133 | f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde | [[samong-data-manifests]], [[samong-project-overview]] |
+| Cargo.lock | 4445 | 843382d786b996d97bb71c1eb7315863ed24e710d46fd89b8c236b18c3ca9161 | [[samong-data-manifests]] |
+| Cargo.toml | 134 | 45b292ed2aac70732bd83595f23fbc426715872d36f61ea90ed1961c0a9b5fce | [[samong-data-manifests]], [[samong-project-overview]] |
 | LICENSE | 202 | 56d01dbc3e7fd656bee3aa33048b76cf49097b326a0b1831dce9af5b9d1ce709 | [[samong-governance-licenses]] |
 | NOTICE | 19 | db95d2ecbe404a04770208175ca22b365aefb8647a89b64bbf239741bb7553ed | [[samong-governance-licenses]] |
+| MIGRATION.md | 130 | a2b5a45bfe4399978b075bd349db5e4c58d41481811874fb2a753d86ecde159f | [[samong-module-storage]] |
 | PLAN.md | 1339 | 789ecf6d63c56c37f38532a4cd29c6cad7548d85710f23f2cd4a1eb93e25336f | [[samong-docs-history]] |
-| README.md | 755 | 7a928826791b3bf2bc2ab066dc32ccc48e2fc4360bf38d542aa4d3d55e3294ac | [[samong-docs-history]] |
+| README.md | 760 | 8ad9efbcc4c58438c4ce7fe89e2b8218dddf2e5939e68f03f21830d1635f6360 | [[samong-docs-history]] |
 | SECURITY.md | 60 | b2fb0d3db2df638f767487b6983e76f196ddf55ed7a9d6e97d93e7155d981610 | [[samong-governance-licenses]] |
 | THIRD-PARTY.md | 79 | b5427d268665bc006d7594c9ae359a41dec69a5dd669b480c9e339c8360130fa | [[samong-governance-licenses]] |
 | assets/icon/samong-icon-small.svg | 34 | bba4fb61c5ed66d33cf6c58bcefe7e037eb1dc144c8e08b407e00f210b9b679d | [[samong-site-brand]] |
@@ -44,7 +45,7 @@
 | docs/RELEASE-LESSONS.md | 243 | 5a23a117beb9af0c9a24ae7e8744660cfb952884fa3ee07e2d76560b7e6d4ebf | [[samong-docs-history]] |
 | docs/demo-vault.sh | 139 | 799c362d1a77da0a8014e1cc6f01c00f91dcbbdd02098e2993cc348196032114 | [[samong-delivery-verification]] |
 | docs/screenshots.ps1 | 48 | a89c5fc030d9adb11b2b8f35607494fafcbb52983818f19a5eb84b2f28c44b32 | [[samong-delivery-verification]] |
-| notes/START.md | 70 | d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee | [[samong-memory-entry]] |
+| notes/START.md | 74 | eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc | [[samong-memory-entry]] |
 | notes/decisions/provider-neutral-memory.md | 71 | 6dde2dba2aad74b9c84890101d3284b137fd014df96a2d59c5e4cc6f48fdac59 | [[samong-memory-status]] |
 | notes/drafts/samong-context-skill-update.md | 86 | 391acc139ebe0e246db7c9e4bd28eb5aa54ef902a739a5a5a85e9bd4b1d9f051 | [[samong-memory-status]] |
 | notes/findings/tokenizer-beyond-thai.md | 71 | 1dc82465941ef38d643a35e566d8c3cbcd36ffecf1b83e9a1794cbb74830bfe1 | [[samong-memory-status]] |
@@ -60,7 +61,7 @@
 | packaging/changelog-section.py | 117 | 86700485ee51d29d684eea70924c8f71b466dd40cc47a60bceceb5f95d50322b | [[samong-delivery-verification]] |
 | packaging/check-publish-tree.sh | 74 | 01b1d0c6cbb5e5fe9564b152817419907407301efbdf9c36c729a466b58bbdab | [[samong-delivery-verification]] |
 | packaging/icons/check-exe-icon.py | 148 | 38e68c82ee48a914ea1b057fae0c73fbbdd3afe1b44555c6f16ca4aa1e2c6adb | [[samong-delivery-verification]] |
-| packaging/icons/make-icons.py | 343 | dd03580110dd3498bbb5a21c172c104f2c4e992435f26ded9dc7b49050cd6cd5 | [[samong-delivery-verification]] |
+| packaging/icons/make-icons.py | 350 | 5ea37f66ce20beac11a1de8c586e356d79293b486706e7a62a21f79aa17771bd | [[samong-delivery-verification]] |
 | packaging/linux/samong.desktop | 16 | 98e4a81546f6c3a24a955e0b10a7f982ea187645f834ee67dde37af908708279 | [[samong-delivery-platforms]] |
 | packaging/macos/make-app.sh | 56 | 9192de1bcfd8af83ad60414b3afed64c3f59ed1863eca93ee1b0d353246a75a5 | [[samong-delivery-platforms]] |
 | packaging/mcpb/README.md | 66 | 4e47675a79dda29f02c864e4414412c76cef85736a00b16524b7f30f73a0bcc7 | [[samong-delivery-platforms]] |
@@ -70,13 +71,13 @@
 | packaging/mcpb/point-server-json.py | 57 | 7136942394e4aedb44f8e6ad59ca04aa669abe619e22be344f1ecc2eae110fec | [[samong-delivery-mcpb]] |
 | packaging/mcpb/validate-server-json.py | 163 | e90ea8d4abb90b52eb78697c45ad9c8b3a3712a300461c3565b47f2e7b572a20 | [[samong-delivery-mcpb]] |
 | packaging/site/make-social-card.py | 240 | e53d21aa2d82196ee7ba8588537357319c0707348081e78d5432b519ef53f5bb | [[samong-delivery-verification]] |
-| packaging/verify-stage.sh | 90 | 0a0d2a630cc4d857921221e0c46d3a8b6a010c01903d19d9d03b2e7b074fd2ce | [[samong-delivery-verification]] |
+| packaging/verify-stage.sh | 92 | ec3fe927d40e668fb2a740c8d779b579d2b9c3108e490976cf5c5a765b7b438f | [[samong-delivery-verification]] |
 | packaging/winget/README.md | 74 | 8a179cce5a0ff98c837e9d6980bdb7b4b771d45f17038089a9dc3c872c521a4f | [[samong-delivery-platforms]] |
 | packaging/winget/generate.py | 223 | 22138bbc673a822ec0a9544875735d44958147ae11be2738c71a73d14b8047ea | [[samong-delivery-platforms]] |
 | packaging/winget/manifests/Waanvar.Samong.installer.yaml | 26 | f4f17f4a3240859f3cabfee4161c8d7a30a69b3dfb331e6c3c2d13cb401d832c | [[samong-delivery-platforms]] |
 | packaging/winget/manifests/Waanvar.Samong.locale.en-US.yaml | 35 | a7f5d9195bd0415dc5db4018bd0de5f959cf4605c08b3fdd7e5c3c96aa554738 | [[samong-delivery-platforms]] |
 | packaging/winget/manifests/Waanvar.Samong.yaml | 6 | 12aeb450df72896ed2fc70f233ec37fd99fcd735f535eb493c018a030913bc17 | [[samong-delivery-platforms]] |
-| server.json | 22 | 3490d2c29813ae7770c3733421d70b1e8e65308ec035e323474aee890ee55f9f | [[samong-delivery-mcpb]] |
+| server.json | 22 | 28317b68334248bf70241e63213b9e71fc55b041c116cd4ee74a45774b10887c | [[samong-delivery-mcpb]] |
 | site/brand.html | 290 | ae7366757349e78b348354f7c4f36a7b9af5652cca56cb7e92f44fe189147cfa | [[samong-site-brand]] |
 | site/brand/LICENSE | 59 | 0bc3da886a666f9219b359ff5f18a766a9f27fba16f10f11d412855e378efaa6 | [[samong-governance-licenses]] |
 | site/brand/samong-lockup-mono.svg | 33 | 88900f8152e4f46581ec3bb0a011012e78c5b3f1cf2f11963cb2454422688f1b | [[samong-site-brand]] |
@@ -106,16 +107,17 @@
 - .gitignore — บรรทัด 1–23
 - .mcp.json — บรรทัด 1–7
 - AGENTS.md — บรรทัด 1–86
-- CHANGELOG.md — บรรทัด 1–822
+- CHANGELOG.md — บรรทัด 1–844
 - CLAUDE.md — บรรทัด 1–7
 - CODE_OF_CONDUCT.md — บรรทัด 1–59
 - CONTRIBUTING.md — บรรทัด 1–83
 - Cargo.lock — บรรทัด 1–4445
-- Cargo.toml — บรรทัด 1–133
+- Cargo.toml — บรรทัด 1–134
 - LICENSE — บรรทัด 1–202
 - NOTICE — บรรทัด 1–19
+- MIGRATION.md — บรรทัด 1–130
 - PLAN.md — บรรทัด 1–1339
-- README.md — บรรทัด 1–755
+- README.md — บรรทัด 1–760
 - SECURITY.md — บรรทัด 1–60
 - THIRD-PARTY.md — บรรทัด 1–79
 - assets/icon/samong-icon-small.svg — บรรทัด 1–34
@@ -127,7 +129,7 @@
 - docs/RELEASE-LESSONS.md — บรรทัด 1–243
 - docs/demo-vault.sh — บรรทัด 1–139
 - docs/screenshots.ps1 — บรรทัด 1–48
-- notes/START.md — บรรทัด 1–70
+- notes/START.md — บรรทัด 1–74
 - notes/decisions/provider-neutral-memory.md — บรรทัด 1–71
 - notes/drafts/samong-context-skill-update.md — บรรทัด 1–86
 - notes/findings/tokenizer-beyond-thai.md — บรรทัด 1–71
@@ -143,7 +145,7 @@
 - packaging/changelog-section.py — บรรทัด 1–117
 - packaging/check-publish-tree.sh — บรรทัด 1–74
 - packaging/icons/check-exe-icon.py — บรรทัด 1–148
-- packaging/icons/make-icons.py — บรรทัด 1–343
+- packaging/icons/make-icons.py — บรรทัด 1–350
 - packaging/linux/samong.desktop — บรรทัด 1–16
 - packaging/macos/make-app.sh — บรรทัด 1–56
 - packaging/mcpb/README.md — บรรทัด 1–66
@@ -153,7 +155,7 @@
 - packaging/mcpb/point-server-json.py — บรรทัด 1–57
 - packaging/mcpb/validate-server-json.py — บรรทัด 1–163
 - packaging/site/make-social-card.py — บรรทัด 1–240
-- packaging/verify-stage.sh — บรรทัด 1–90
+- packaging/verify-stage.sh — บรรทัด 1–92
 - packaging/winget/README.md — บรรทัด 1–74
 - packaging/winget/generate.py — บรรทัด 1–223
 - packaging/winget/manifests/Waanvar.Samong.installer.yaml — บรรทัด 1–26
@@ -185,6 +187,12 @@
 {
   "version": 1,
   "sources": [
+    {
+      "path": "MIGRATION.md",
+      "hash": "a2b5a45bfe4399978b075bd349db5e4c58d41481811874fb2a753d86ecde159f",
+      "start_line": 1,
+      "end_line": 130
+    },
     {
       "path": ".cargo/audit.toml",
       "hash": "06bd0f982c55a6d754cce032a61f3f2f019c9e278b98e64c08ab7cfc13cf49d2",
@@ -223,7 +231,7 @@
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
-      "hash": "25482e26fc8a8d14197b9d1e02ef637a0737ccd569f2734ae06b155a8429a47f",
+      "hash": "2c86a0c2616b8578a2442672e1f9bbb111503b83e8e18de209f93f1fd5998340",
       "start_line": 1,
       "end_line": 101
     },
@@ -253,13 +261,13 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "hash": "e1850b87fc029b2427bf969b243c0dc1470ffff07ac423425d7d8fa6301162da",
+      "hash": "438ffdfad7f4614b4e35bb6517fede1dcb2fdfead044d49bff5708e971cf6567",
       "start_line": 1,
       "end_line": 460
     },
     {
       "path": ".github/workflows/release.yml",
-      "hash": "0269e8e83f0c6e1c8480084516d56fdccb4c24ba2df2eb9fb213186969d38808",
+      "hash": "cbd2e13fcccebb2436bfdb7deec495d8ee7ea976a3e5dfd5dbf23a24d32078e0",
       "start_line": 1,
       "end_line": 538
     },
@@ -289,9 +297,9 @@
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e",
+      "hash": "6e724e5e4ef2b35716ddfaccfb6543401220977a13d24a0fc53f8fa3216cc3dc",
       "start_line": 1,
-      "end_line": 822
+      "end_line": 844
     },
     {
       "path": "CLAUDE.md",
@@ -313,15 +321,15 @@
     },
     {
       "path": "Cargo.lock",
-      "hash": "e58a19b721e16f1c64fb28aaa2c60ebf139085620109dcba208e9eca6dabf850",
+      "hash": "843382d786b996d97bb71c1eb7315863ed24e710d46fd89b8c236b18c3ca9161",
       "start_line": 1,
       "end_line": 4445
     },
     {
       "path": "Cargo.toml",
-      "hash": "f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde",
+      "hash": "45b292ed2aac70732bd83595f23fbc426715872d36f61ea90ed1961c0a9b5fce",
       "start_line": 1,
-      "end_line": 133
+      "end_line": 134
     },
     {
       "path": "LICENSE",
@@ -343,9 +351,9 @@
     },
     {
       "path": "README.md",
-      "hash": "7a928826791b3bf2bc2ab066dc32ccc48e2fc4360bf38d542aa4d3d55e3294ac",
+      "hash": "8ad9efbcc4c58438c4ce7fe89e2b8218dddf2e5939e68f03f21830d1635f6360",
       "start_line": 1,
-      "end_line": 755
+      "end_line": 760
     },
     {
       "path": "SECURITY.md",
@@ -415,9 +423,9 @@
     },
     {
       "path": "notes/START.md",
-      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
+      "hash": "eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc",
       "start_line": 1,
-      "end_line": 70
+      "end_line": 74
     },
     {
       "path": "notes/decisions/provider-neutral-memory.md",
@@ -511,9 +519,9 @@
     },
     {
       "path": "packaging/icons/make-icons.py",
-      "hash": "dd03580110dd3498bbb5a21c172c104f2c4e992435f26ded9dc7b49050cd6cd5",
+      "hash": "5ea37f66ce20beac11a1de8c586e356d79293b486706e7a62a21f79aa17771bd",
       "start_line": 1,
-      "end_line": 343
+      "end_line": 350
     },
     {
       "path": "packaging/linux/samong.desktop",
@@ -571,9 +579,9 @@
     },
     {
       "path": "packaging/verify-stage.sh",
-      "hash": "0a0d2a630cc4d857921221e0c46d3a8b6a010c01903d19d9d03b2e7b074fd2ce",
+      "hash": "ec3fe927d40e668fb2a740c8d779b579d2b9c3108e490976cf5c5a765b7b438f",
       "start_line": 1,
-      "end_line": 90
+      "end_line": 92
     },
     {
       "path": "packaging/winget/README.md",
@@ -607,7 +615,7 @@
     },
     {
       "path": "server.json",
-      "hash": "3490d2c29813ae7770c3733421d70b1e8e65308ec035e323474aee890ee55f9f",
+      "hash": "28317b68334248bf70241e63213b9e71fc55b041c116cd4ee74a45774b10887c",
       "start_line": 1,
       "end_line": 22
     },

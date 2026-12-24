@@ -31,9 +31,9 @@ P3 อยู่ใน Unreleased • เพิ่มบันทึกตรว�
 ## ไฟล์ที่เปลี่ยน
 
 - .github/workflows/ci.yml — บรรทัด 1–460
-- CHANGELOG.md — บรรทัด 1–822
-- README.md — บรรทัด 1–755
-- notes/START.md — บรรทัด 1–70
+- CHANGELOG.md — บรรทัด 1–844
+- README.md — บรรทัด 1–760
+- notes/START.md — บรรทัด 1–74
 - notes/handoff/flaky-phase12.md — บรรทัด 1–44
 - notes/handoff/next-features.md — บรรทัด 1–52
 - notes/handoff/unmerged-branches.md — บรรทัด 1–65
@@ -66,27 +66,27 @@ P3 อยู่ใน Unreleased • เพิ่มบันทึกตรว�
   "sources": [
     {
       "path": ".github/workflows/ci.yml",
-      "hash": "e1850b87fc029b2427bf969b243c0dc1470ffff07ac423425d7d8fa6301162da",
+      "hash": "438ffdfad7f4614b4e35bb6517fede1dcb2fdfead044d49bff5708e971cf6567",
       "start_line": 1,
       "end_line": 460
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e",
+      "hash": "6e724e5e4ef2b35716ddfaccfb6543401220977a13d24a0fc53f8fa3216cc3dc",
       "start_line": 1,
-      "end_line": 822
+      "end_line": 844
     },
     {
       "path": "README.md",
-      "hash": "7a928826791b3bf2bc2ab066dc32ccc48e2fc4360bf38d542aa4d3d55e3294ac",
+      "hash": "8ad9efbcc4c58438c4ce7fe89e2b8218dddf2e5939e68f03f21830d1635f6360",
       "start_line": 1,
-      "end_line": 755
+      "end_line": 760
     },
     {
       "path": "notes/START.md",
-      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
+      "hash": "eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc",
       "start_line": 1,
-      "end_line": 70
+      "end_line": 74
     },
     {
       "path": "notes/handoff/flaky-phase12.md",
@@ -204,7 +204,7 @@ P3 อยู่ใน Unreleased • เพิ่มบันทึกตรว�
     },
     {
       "path": "web/package.json",
-      "hash": "606ab517a28f1bf271cf99c2d43d20ef60ac65052da8875d8ebd7fd6298b3384",
+      "hash": "23829bab9a543d5baa8b4dca6f7386b73f48795f2519e1f9efbd14b4e091ff9b",
       "start_line": 1,
       "end_line": 30
     },

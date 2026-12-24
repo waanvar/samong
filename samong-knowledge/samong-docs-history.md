@@ -1,5 +1,9 @@
 # คู่มือ ประวัติ และสถานะความรู้
 
+## 24 ธ.ค. 2026 · เตรียม 0.8.0
+
+CHANGELOG มีหัวข้อ 0.8.0 สำหรับตัวดึง release notes และ README ลิงก์คู่มือย้ายและกู้คืนใน MIGRATION.md
+
 ## 19 ธ.ค. 2026 · [[samong-p4-verification]]
 
 แก้ขอบเขต updater และ WinGet พร้อมขั้นตอนสำรองและกู้คืน vault • บันทึกการเปลี่ยน updater และ dependency ใน Unreleased
@@ -31,8 +35,8 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
 ## ไฟล์ที่อ่าน
 
 - CONTRIBUTING.md — บรรทัด 1–83
-- README.md — บรรทัด 1–755
-- CHANGELOG.md — บรรทัด 1–822
+- README.md — บรรทัด 1–760
+- CHANGELOG.md — บรรทัด 1–844
 - PLAN.md — บรรทัด 1–1339
 - docs/AI-AGENT.md — บรรทัด 1–383
 - docs/RELEASE-LESSONS.md — บรรทัด 1–243
@@ -62,15 +66,15 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
     },
     {
       "path": "README.md",
-      "hash": "7a928826791b3bf2bc2ab066dc32ccc48e2fc4360bf38d542aa4d3d55e3294ac",
+      "hash": "8ad9efbcc4c58438c4ce7fe89e2b8218dddf2e5939e68f03f21830d1635f6360",
       "start_line": 1,
-      "end_line": 755
+      "end_line": 760
     },
     {
       "path": "CHANGELOG.md",
-      "hash": "2cda5b032c3d6dc090ffcf82466d9d52365557a515a9231c5d72d3a08352689e",
+      "hash": "6e724e5e4ef2b35716ddfaccfb6543401220977a13d24a0fc53f8fa3216cc3dc",
       "start_line": 1,
-      "end_line": 822
+      "end_line": 844
     },
     {
       "path": "PLAN.md",

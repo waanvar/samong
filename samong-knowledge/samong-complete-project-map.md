@@ -127,8 +127,8 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
 - src/cli.rs — บรรทัด 1–1618
 - web/src/App.tsx — บรรทัด 1–526
 - web/src/api.ts — บรรทัด 1–195
-- Cargo.toml — บรรทัด 1–133
-- notes/START.md — บรรทัด 1–70
+- Cargo.toml — บรรทัด 1–134
+- notes/START.md — บรรทัด 1–74
 
 ## ความเชื่อมโยง
 
@@ -190,15 +190,15 @@ Appควบคุมvault/search/note/editor/reader/dialog/theme/lang/quit. Sea
     },
     {
       "path": "Cargo.toml",
-      "hash": "f964e848b7be8193fbaf7df1fdfb45173da19850c23c79b6a21a8fcd3aaeefde",
+      "hash": "45b292ed2aac70732bd83595f23fbc426715872d36f61ea90ed1961c0a9b5fce",
       "start_line": 1,
-      "end_line": 133
+      "end_line": 134
     },
     {
       "path": "notes/START.md",
-      "hash": "d75df43d1fd3e1785ab7071f234ee5ace7ed8daae1e96898ba5a5fb05dff93ee",
+      "hash": "eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc",
       "start_line": 1,
-      "end_line": 70
+      "end_line": 74
     }
   ]
 }

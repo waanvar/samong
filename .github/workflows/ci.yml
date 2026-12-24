@@ -214,7 +214,7 @@ jobs:
           cargo package --list --locked --allow-dirty > /tmp/pkg.txt
           echo "--- web/ entries in the package ---"
           grep '^web/' /tmp/pkg.txt || true
-          for required in web/dist/index.html assets/words_th.txt Cargo.toml README.md LICENSE NOTICE THIRD-PARTY.md; do
+          for required in web/dist/index.html assets/words_th.txt Cargo.toml README.md MIGRATION.md LICENSE NOTICE THIRD-PARTY.md; do
             grep -qx "$required" /tmp/pkg.txt || { echo "::error::$required is missing from the published package"; exit 1; }
           done
           # Assets are hashed filenames, so assert by count rather than by name.

@@ -1,5 +1,9 @@
 # MCP bundle และ registry metadata
 
+## 24 ธ.ค. 2026 · เตรียม 0.8.0
+
+server.json ระบุ 0.8.0 และ URL เป้าหมายของ bundle ยังไม่ได้เผยแพร่หรือกรอก digest จากไฟล์จริง
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 build.sh รับ released archives ของ Linux x86_64, Windows และ Mac สองสถาปัตยกรรม แล้วรวม Mac ด้วย lipo; local arm-only ต้องระบุเอง. manifest ประกาศ 9 tools รวม survey/read/save project พร้อม platform overrides. pack.py สร้าง ZIP เรียงไฟล์ timestamp คงที่ กำหนด executable mode และตรวจ required binaries/manifest. server.json เก็บ namespace/version/stdio bundle URL; point-server-json ตรวจ hash 64 hex และ version URL ก่อนแก้ metadata. validator ดึง schema และตรวจ subset แบบ hand-written พร้อม HEAD เมื่อ require-published; ไม่ใช่การดาวน์โหลด bundle มาตรวจ digest และไม่ใช่ full JSON Schema engine. Bundle Linux ที่ประกาศเป็น x86_64 แม้ release มี ARM Linux ด้วย.
@@ -59,7 +63,7 @@ build.sh รับ released archives ของ Linux x86_64, Windows และ M
     },
     {
       "path": "server.json",
-      "hash": "3490d2c29813ae7770c3733421d70b1e8e65308ec035e323474aee890ee55f9f",
+      "hash": "28317b68334248bf70241e63213b9e71fc55b041c116cd4ee74a45774b10887c",
       "start_line": 1,
       "end_line": 22
     }

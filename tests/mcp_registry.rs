@@ -23,6 +23,21 @@ fn manifest_version() -> String {
         .to_string()
 }
 
+#[test]
+fn embedded_web_package_and_lockfile_match_the_binary_version() {
+    let manifest: serde_json::Value =
+        serde_json::from_str(include_str!("../web/package.json")).unwrap();
+    let lock: serde_json::Value =
+        serde_json::from_str(include_str!("../web/package-lock.json")).unwrap();
+    for version in [
+        &manifest["version"],
+        &lock["version"],
+        &lock["packages"][""]["version"],
+    ] {
+        assert_eq!(version, env!("CARGO_PKG_VERSION"));
+    }
+}
+
 /// The registry name is what clients address the server by, and the namespace is
 /// what GitHub OIDC proves ownership of. Getting it wrong means the publish is
 /// rejected, or worse, succeeds under a name nobody expects.

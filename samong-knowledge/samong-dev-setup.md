@@ -101,7 +101,7 @@ AGENTS เป็นกฎกลางและ CLAUDE import กฎเดีย�
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
-      "hash": "25482e26fc8a8d14197b9d1e02ef637a0737ccd569f2734ae06b155a8429a47f",
+      "hash": "2c86a0c2616b8578a2442672e1f9bbb111503b83e8e18de209f93f1fd5998340",
       "start_line": 1,
       "end_line": 101
     },

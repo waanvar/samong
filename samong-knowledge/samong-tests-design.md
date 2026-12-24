@@ -1,5 +1,9 @@
 # เทสต์ที่ผูกเอกสาร ดีไซน์ และ manifest กับโค้ด
 
+## 24 ธ.ค. 2026 · เตรียม 0.8.0
+
+tests/mcp_registry.rs ตรวจเลขรุ่นของ web/package.json รวมทั้ง version ระดับบนและ packages[""] ใน lockfile เทียบกับ CARGO_PKG_VERSION
+
 สำรวจ source ปัจจุบันผ่าน MCP วันที่ 28 พ.ย. 2026
 
 ## สิ่งที่ป้องกัน
@@ -40,7 +44,7 @@ mcp_registryเทียบserver.json namespace/version/packageURL/schema const
 
 - tests/design_system.rs — บรรทัด 1–341
 - tests/msrv.rs — บรรทัด 1–122
-- tests/mcp_registry.rs — บรรทัด 1–155
+- tests/mcp_registry.rs — บรรทัด 1–170
 
 ## ความเชื่อมโยง
 
@@ -71,9 +75,9 @@ mcp_registryเทียบserver.json namespace/version/packageURL/schema const
     },
     {
       "path": "tests/mcp_registry.rs",
-      "hash": "87d5f29d98f5675d0dc1851c102460f6b1737292c8bdc640c670ee63b99ea8a5",
+      "hash": "a04417a534c06273bb1845ca55248060564b1b4f2c7d7b7956792048ec055cde",
       "start_line": 1,
-      "end_line": 155
+      "end_line": 170
     }
   ]
 }

@@ -24,6 +24,8 @@ fail() {
   exit 1
 }
 
+[ -s "$stage/MIGRATION.md" ] || fail "the offline migration and rollback guide is missing or empty"
+
 for name in samong samong-server samong-mcp samong-app; do
   [ -f "$stage/$name$ext" ] || fail "$name$ext is missing from the archive"
 done

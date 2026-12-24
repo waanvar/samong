@@ -41,7 +41,7 @@
 | tests/eval.rs | 260 | 7f36e03e89b62c085f06344ecb09630bd1fcef168288cede7b58e10a096f9a94 | [[samong-tests-search]] |
 | tests/explain.rs | 128 | 8aa66fbb7324bb698d6e974884e9130a06b193228a8b385e353d19fb05134970 | [[samong-tests-search]] |
 | tests/integration.rs | 96 | 348e0c3d4739275fee234428aeaf08cc718fc3b782ac88447a9044dfc41301f7 | [[samong-tests-data]] |
-| tests/mcp_registry.rs | 155 | 87d5f29d98f5675d0dc1851c102460f6b1737292c8bdc640c670ee63b99ea8a5 | [[samong-tests-design]] |
+| tests/mcp_registry.rs | 170 | a04417a534c06273bb1845ca55248060564b1b4f2c7d7b7956792048ec055cde | [[samong-tests-design]] |
 | tests/msrv.rs | 122 | 23e16dea14cb61352c35717b9c866c38d70f2ada047ebce36ceed5bbbb372c29 | [[samong-tests-design]] |
 | tests/phase1.rs | 212 | 801f95495da6d0cfed019f2ed2ab0fb411906957c7c0be067368b09697edfdad | [[samong-tests-data]] |
 | tests/phase10.rs | 249 | 0fbb9ee89d2d12b8103520747537fc5316ba11a56b9ef839dd9d7a11b53bc420 | [[samong-tests-data]] |
@@ -62,8 +62,8 @@
 | tests/save_note_preconditions.rs | 216 | 99e25b069548081e381c2dc5957546117ede5efe7713e60d155e188b6107968a | [[samong-tests-mcp]] |
 | vercel.json | 34 | ee89bd18a630545f9a1d1c4d11b074380298d571bce248452c57db0747845660 | [[samong-site-brand]] |
 | web/index.html | 32 | 9e67615975f35598fafc5a94ee1f2d6d4bf6de6c96ea9730b94e2809c7a6fbbd | [[samong-ui-design-build]] |
-| web/package-lock.json | 1933 | a812059679f794ab40fa55251af21f0c294eb9c64286864dff4f5a4cdb257182 | [[samong-data-manifests]] |
-| web/package.json | 30 | 606ab517a28f1bf271cf99c2d43d20ef60ac65052da8875d8ebd7fd6298b3384 | [[samong-ui-design-build]] |
+| web/package-lock.json | 1933 | b9ca3dd61b53fbe16df00eea7e4fef8ebf2cbf13d511fb099dd07be11f36f763 | [[samong-data-manifests]] |
+| web/package.json | 30 | 23829bab9a543d5baa8b4dca6f7386b73f48795f2519e1f9efbd14b4e091ff9b | [[samong-ui-design-build]] |
 | web/src/App.tsx | 526 | acd0fc444a250efb120bb1023ba74bd723be5c70259a77d2820c7168b2d3d1e8 | [[samong-live-mcp-validation]], [[samong-note-opening-responsive]], [[samong-ui-app]] |
 | web/src/api.ts | 195 | 0fb94d37c88a7a913ffdfaa49fedf70076efc69d0b3fbe9716425e14f9563d71 | [[samong-live-mcp-validation]], [[samong-web-search-flow]] |
 | web/src/components/DetailPanel.tsx | 157 | 855d21c47ce9d1ec7a3e2ff23f5651938b5d5abddc702d88c921155740617bf9 | [[samong-ui-editor]] |
@@ -128,7 +128,7 @@
 - tests/eval.rs — บรรทัด 1–260
 - tests/explain.rs — บรรทัด 1–128
 - tests/integration.rs — บรรทัด 1–96
-- tests/mcp_registry.rs — บรรทัด 1–155
+- tests/mcp_registry.rs — บรรทัด 1–170
 - tests/msrv.rs — บรรทัด 1–122
 - tests/phase1.rs — บรรทัด 1–212
 - tests/phase10.rs — บรรทัด 1–249
@@ -405,9 +405,9 @@
     },
     {
       "path": "tests/mcp_registry.rs",
-      "hash": "87d5f29d98f5675d0dc1851c102460f6b1737292c8bdc640c670ee63b99ea8a5",
+      "hash": "a04417a534c06273bb1845ca55248060564b1b4f2c7d7b7956792048ec055cde",
       "start_line": 1,
-      "end_line": 155
+      "end_line": 170
     },
     {
       "path": "tests/msrv.rs",
@@ -531,13 +531,13 @@
     },
     {
       "path": "web/package-lock.json",
-      "hash": "a812059679f794ab40fa55251af21f0c294eb9c64286864dff4f5a4cdb257182",
+      "hash": "b9ca3dd61b53fbe16df00eea7e4fef8ebf2cbf13d511fb099dd07be11f36f763",
       "start_line": 1,
       "end_line": 1933
     },
     {
       "path": "web/package.json",
-      "hash": "606ab517a28f1bf271cf99c2d43d20ef60ac65052da8875d8ebd7fd6298b3384",
+      "hash": "23829bab9a543d5baa8b4dca6f7386b73f48795f2519e1f9efbd14b4e091ff9b",
       "start_line": 1,
       "end_line": 30
     },
