@@ -91,13 +91,13 @@ phase3ตรวจคำไทยกลางประโยค,snippets,mixedEn
   "sources": [
     {
       "path": "tests/eval.rs",
-      "hash": "7f36e03e89b62c085f06344ecb09630bd1fcef168288cede7b58e10a096f9a94",
+      "hash": "d8f9a66995407deb8140f3f9f621fb2201e141bba20c5447f79b86718ee5a92e",
       "start_line": 1,
       "end_line": 260
     },
     {
       "path": "tests/explain.rs",
-      "hash": "8aa66fbb7324bb698d6e974884e9130a06b193228a8b385e353d19fb05134970",
+      "hash": "4767ccaa80c3ba9375e0f2bc4dff650c3d21c9386f279bdd50294e0eaf332566",
       "start_line": 1,
       "end_line": 128
     },
@@ -115,13 +115,13 @@ phase3ตรวจคำไทยกลางประโยค,snippets,mixedEn
     },
     {
       "path": "tests/phase24.rs",
-      "hash": "0035278fe84a18693e54ff89f0cbe71b490cf0f3808323ad474d67ea2454133d",
+      "hash": "a9ba8a9a6920ca0b27e2ef3ce42e3c99c3f2269280da43a48f4b7a209a722b61",
       "start_line": 1,
       "end_line": 118
     },
     {
       "path": "tests/phase25.rs",
-      "hash": "6333d9810c7a914fe6caa79fa3860a4045d8b6321c9b6e5c8de0eec374a39849",
+      "hash": "cd44a99a8244680487cbce4369fc43af9da6da7bc7e23c2c7c59b95fae96b0b0",
       "start_line": 1,
       "end_line": 94
     }

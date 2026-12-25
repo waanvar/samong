@@ -84,13 +84,13 @@ MCP session เก่าที่เปิดค้างยังมีชุ�
     },
     {
       "path": "web/src/styles.css",
-      "hash": "4155d4964760926c4cd973bbf7a2f96e46e24c172945d86d3816b2e70539935b",
+      "hash": "b35cd36e1b4ed6ccf1d0f50304f1be36eca52922c9b484e23471be6cbbc4a50c",
       "start_line": 1416,
       "end_line": 1460
     },
     {
       "path": "docs/DESIGN.md",
-      "hash": "ddf9598d805bbf89b434ebd5af578a2b458bde95ff91d90773c651d25f154926",
+      "hash": "e165bec56df47b71767e14120ccc7cf353cd7d3e38bb5b1e4cf5179cb9cdb677",
       "start_line": 163,
       "end_line": 180
     },

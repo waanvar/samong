@@ -44,7 +44,7 @@ AUR generator ดึง tag/digest แล้วแก้ pkgver/archive/checksum
   "sources": [
     {
       "path": "packaging/aur/generate.py",
-      "hash": "17f2a2e613f2fbc0e5a5b871027a8ab2ce75f1e4d9e5476240ab4807494b610f",
+      "hash": "c9e87e321c081cd06e7d65370a0d9d9aa26e6578e80bd40c1723a79cf26dae66",
       "start_line": 1,
       "end_line": 116
     },
@@ -62,43 +62,43 @@ AUR generator ดึง tag/digest แล้วแก้ pkgver/archive/checksum
     },
     {
       "path": "packaging/winget/generate.py",
-      "hash": "22138bbc673a822ec0a9544875735d44958147ae11be2738c71a73d14b8047ea",
+      "hash": "5d42958d656ba90f714017e1eff85816c8016a20860ca99d835f762a0f769f05",
       "start_line": 1,
       "end_line": 223
     },
     {
       "path": "packaging/winget/manifests/Waanvar.Samong.installer.yaml",
-      "hash": "f4f17f4a3240859f3cabfee4161c8d7a30a69b3dfb331e6c3c2d13cb401d832c",
+      "hash": "5857056f24dea2d87b3fe9b375898f3a9a57cff6a2c2a8aa818096722739def4",
       "start_line": 1,
       "end_line": 26
     },
     {
       "path": "packaging/winget/manifests/Waanvar.Samong.locale.en-US.yaml",
-      "hash": "a7f5d9195bd0415dc5db4018bd0de5f959cf4605c08b3fdd7e5c3c96aa554738",
+      "hash": "d7642e5cf1657fd6593a138e8b9b77ef20a9c47917f4478b596038b725cb7a5c",
       "start_line": 1,
       "end_line": 35
     },
     {
       "path": "packaging/winget/manifests/Waanvar.Samong.yaml",
-      "hash": "12aeb450df72896ed2fc70f233ec37fd99fcd735f535eb493c018a030913bc17",
+      "hash": "fd2b7437e3fd43cc42c59b87dc01297e4595d0cfb95b6b0f8cc6c8bfa91d2cea",
       "start_line": 1,
       "end_line": 6
     },
     {
       "path": "packaging/README.md",
-      "hash": "7b843bbfa238b97b8b943e603c5edcedadafcda43cd677e156de5c9239d297a7",
+      "hash": "96abbbc97a01fe62fc679d0a7349e2c5ee27ca015c7098a99c5bd355e98ff1e3",
       "start_line": 1,
       "end_line": 101
     },
     {
       "path": "packaging/aur/README.md",
-      "hash": "4cfaaa6cbcae05084fde1a46fbea69102c063db03ec1fe8ebcd07cd2398c145d",
+      "hash": "2f1ec940e63986a7e61527c10fd81701ed246a527bdf18a89f13f6e6e53f36a3",
       "start_line": 1,
       "end_line": 78
     },
     {
       "path": "packaging/winget/README.md",
-      "hash": "8a179cce5a0ff98c837e9d6980bdb7b4b771d45f17038089a9dc3c872c521a4f",
+      "hash": "3cb1a1a4d4bf02bb418d47b6623e72fa5b43a478f6ea01dbbeacbd38073418eb",
       "start_line": 1,
       "end_line": 74
     },
@@ -116,7 +116,7 @@ AUR generator ดึง tag/digest แล้วแก้ pkgver/archive/checksum
     },
     {
       "path": "packaging/mcpb/README.md",
-      "hash": "4e47675a79dda29f02c864e4414412c76cef85736a00b16524b7f30f73a0bcc7",
+      "hash": "556acb95e484d02975a4ceb932b701614a76885800fb02bc508c0404e9d13ab5",
       "start_line": 1,
       "end_line": 66
     }

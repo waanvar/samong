@@ -82,7 +82,7 @@ phase30spawnsamong-appจริง ใช้fakehomeและconfig/portชั�
   "sources": [
     {
       "path": "tests/phase27.rs",
-      "hash": "3377325320dae807f0a4034b75b9f116f9ed6ee72e50890fcb5fb51e30f400f6",
+      "hash": "87c56d36f292d2874ca7037310e9cf489fca8486b2bfcb80924fe3318377aa06",
       "start_line": 1,
       "end_line": 271
     },
@@ -94,19 +94,19 @@ phase30spawnsamong-appจริง ใช้fakehomeและconfig/portชั�
     },
     {
       "path": "tests/phase29.rs",
-      "hash": "8234aacef2a38da3d8dfa9a45643329be3d286c57e15e1e315a56947925077df",
+      "hash": "e7a264a609d88a095a90b71b51cae815db2a9b45bb6b6a6714eb96b4e931691e",
       "start_line": 1,
       "end_line": 367
     },
     {
       "path": "tests/phase30.rs",
-      "hash": "b4b124c07f926a5d7e35d9a520b048e1b2413aae9901a4de5d8ca96839b53552",
+      "hash": "b28c3ac005eaa0162911e8141c4b4b6b245ef9e3c0d19c36198e7c80e41bf37b",
       "start_line": 1,
       "end_line": 199
     },
     {
       "path": "tests/phase5.rs",
-      "hash": "ed308e5a8d12905903a4b511ed7cd7266efc73110c4fa2fbf27fe93cb8673d88",
+      "hash": "f30ecf5c1848c56d6788755b9d75f4bb1346f6a3ee35041790ac5d58ba5adb93",
       "start_line": 1,
       "end_line": 59
     }

@@ -67,13 +67,13 @@ package.json ใช้tsc-b +vitebuildแล้วสร้างdist/.gitkeep t
     },
     {
       "path": "web/src/styles.css",
-      "hash": "4155d4964760926c4cd973bbf7a2f96e46e24c172945d86d3816b2e70539935b",
+      "hash": "b35cd36e1b4ed6ccf1d0f50304f1be36eca52922c9b484e23471be6cbbc4a50c",
       "start_line": 1,
       "end_line": 1467
     },
     {
       "path": "web/index.html",
-      "hash": "9e67615975f35598fafc5a94ee1f2d6d4bf6de6c96ea9730b94e2809c7a6fbbd",
+      "hash": "1b92ae84780fef88381467240c932a7a8628d5a3658768a199b9091735ffb84b",
       "start_line": 1,
       "end_line": 32
     },
@@ -85,13 +85,13 @@ package.json ใช้tsc-b +vitebuildแล้วสร้างdist/.gitkeep t
     },
     {
       "path": "web/tsconfig.json",
-      "hash": "ae581aa6cf65763effb3060cb2c7bfddc7e1506a652ec783de7fcf4aa2f21caf",
+      "hash": "da799df5b5c04370bf5b1f2db0e9f522779492db323540be8e1c33ca6fcf060a",
       "start_line": 1,
       "end_line": 20
     },
     {
       "path": "web/vite.config.ts",
-      "hash": "ce658b7a4b0d5ad8838bbdc6c404d5c72d545ae0e22d4fdf273e49c74c209ae3",
+      "hash": "58fc2128f572e181cca40d70701b66536759deb23f97ff93add656fc6f571897",
       "start_line": 1,
       "end_line": 13
     }

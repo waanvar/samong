@@ -33,7 +33,7 @@ probe เป็นheuristicไม่ใช่authentication; ไม่ควร�
   "sources": [
     {
       "path": "src/app.rs",
-      "hash": "86291563788f07e08eda1bdc7c81c034bd0bb5dc80c8ce302bd36ce7d1e7eb1f",
+      "hash": "77ac3496f77a29a4074dfb0c8b0c0b84ff8085bec3c50251c0b0601bf24b7cbc",
       "start_line": 1,
       "end_line": 294
     }

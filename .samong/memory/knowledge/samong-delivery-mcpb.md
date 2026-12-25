@@ -39,31 +39,31 @@ build.sh รับ released archives ของ Linux x86_64, Windows และ M
     },
     {
       "path": "packaging/mcpb/manifest.json",
-      "hash": "05577d4a871f570a10913af1201ef8f183336f2e774123a0a22ee4b21b83677a",
+      "hash": "4c961320b81595ec36a78aeb6459a5cd28519a3873e51aa229a8bdbbec871a84",
       "start_line": 1,
       "end_line": 89
     },
     {
       "path": "packaging/mcpb/pack.py",
-      "hash": "44bb527351c15940bb9f6d9d201b9bd0821f11d1f054d7eba18e6e391966f7f3",
+      "hash": "bf3b0c32fa167ac93960a3641548e8edf2326729293c7dd89b53d89c127a0877",
       "start_line": 1,
       "end_line": 92
     },
     {
       "path": "packaging/mcpb/point-server-json.py",
-      "hash": "7136942394e4aedb44f8e6ad59ca04aa669abe619e22be344f1ecc2eae110fec",
+      "hash": "da0f98d2ac2398ba063a974ce01417820d66fe9275b052ab359d7b839a21ab87",
       "start_line": 1,
       "end_line": 57
     },
     {
       "path": "packaging/mcpb/validate-server-json.py",
-      "hash": "e90ea8d4abb90b52eb78697c45ad9c8b3a3712a300461c3565b47f2e7b572a20",
+      "hash": "9e56785180c7f8e5c1ee9db6bbaa69845f03cb5d06db4a51b3c42d76dc6768a7",
       "start_line": 1,
       "end_line": 163
     },
     {
       "path": "server.json",
-      "hash": "28317b68334248bf70241e63213b9e71fc55b041c116cd4ee74a45774b10887c",
+      "hash": "11f8352fed4088645160918939d034efc4a4b9e0c74e3b942a02ca1791a84cf3",
       "start_line": 1,
       "end_line": 22
     }

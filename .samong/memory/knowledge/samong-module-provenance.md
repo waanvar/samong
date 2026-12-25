@@ -34,7 +34,7 @@ Inline tests ตรวจ attribution, โน้ตเจ้าของไม�
   "sources": [
     {
       "path": "src/provenance.rs",
-      "hash": "d5cb552752b9e07b00201e40e22c4da9bc0b44ab65a8bb26902d33b279b9b9d3",
+      "hash": "a44e130b85e1d30df186407a85c2a6952b5257aa3f32d86333c2b7e303e60d48",
       "start_line": 1,
       "end_line": 181
     }

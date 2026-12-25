@@ -38,7 +38,7 @@ notes/START.md เป็นจุดเริ่มสำหรับagentทุ
 
 ## ไฟล์ที่อ่าน
 
-- notes/START.md — บรรทัด 1–74
+- notes/START.md — บรรทัด 1–77
 
 ## ความเชื่อมโยง
 
@@ -58,9 +58,9 @@ notes/START.md เป็นจุดเริ่มสำหรับagentทุ
   "sources": [
     {
       "path": "notes/START.md",
-      "hash": "eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc",
+      "hash": "7e5b27cf2b1cf6016b2d5dfed889da3af417a4782e41708f064880e3c2d75e9b",
       "start_line": 1,
-      "end_line": 74
+      "end_line": 77
     }
   ]
 }

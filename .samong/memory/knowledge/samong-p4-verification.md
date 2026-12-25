@@ -48,17 +48,17 @@ PR #17 รวมเข้า main แล้ว CI และ Audit หลัง m
 
 ## ไฟล์ที่เปลี่ยน
 
-- .github/workflows/ci.yml — บรรทัด 1–460
+- .github/workflows/ci.yml — บรรทัด 1–466
 - CHANGELOG.md — บรรทัด 1–844
 - Cargo.lock — บรรทัด 1–4445
 - Cargo.toml — บรรทัด 1–134
 - README.md — บรรทัด 1–760
 - THIRD-PARTY.md — บรรทัด 1–79
-- notes/START.md — บรรทัด 1–74
+- notes/START.md — บรรทัด 1–77
 - notes/handoff/open-prs.md — บรรทัด 1–70
 - src/update.rs — บรรทัด 1–278
 - web/package-lock.json — บรรทัด 1–1933
-- .gitattributes — บรรทัด 1–22
+- .gitattributes — บรรทัด 1–44
 - packaging/linux/samong.desktop — บรรทัด 1–16
 
 ## Source evidence
@@ -69,9 +69,9 @@ PR #17 รวมเข้า main แล้ว CI และ Audit หลัง m
   "sources": [
     {
       "path": ".github/workflows/ci.yml",
-      "hash": "438ffdfad7f4614b4e35bb6517fede1dcb2fdfead044d49bff5708e971cf6567",
+      "hash": "ecf2749eb656cd5fdafaae61df0262aabadb9fe059b48f402c887c57eaf6c636",
       "start_line": 1,
-      "end_line": 460
+      "end_line": 466
     },
     {
       "path": "CHANGELOG.md",
@@ -105,13 +105,13 @@ PR #17 รวมเข้า main แล้ว CI และ Audit หลัง m
     },
     {
       "path": "notes/START.md",
-      "hash": "eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc",
+      "hash": "7e5b27cf2b1cf6016b2d5dfed889da3af417a4782e41708f064880e3c2d75e9b",
       "start_line": 1,
-      "end_line": 74
+      "end_line": 77
     },
     {
       "path": "notes/handoff/open-prs.md",
-      "hash": "c968e6bd2f9feb99d8a721960cfeba5133a6f564f03906635675ec8614946464",
+      "hash": "7e99c4e9f291fb4f7d1e55e52e09a5ef1bdf2ceb5f751f3d191f534ed417f14c",
       "start_line": 1,
       "end_line": 70
     },
@@ -129,9 +129,9 @@ PR #17 รวมเข้า main แล้ว CI และ Audit หลัง m
     },
     {
       "path": ".gitattributes",
-      "hash": "6698d6e908f4ca6d323a093e6bae29f0e8545eb6ea26c347898c78fdd069e1f0",
+      "hash": "7137ce9e6b0a98e5e466941e9229e2f27f301258962ad91a7b8950ac1303ed2d",
       "start_line": 1,
-      "end_line": 22
+      "end_line": 44
     },
     {
       "path": "packaging/linux/samong.desktop",

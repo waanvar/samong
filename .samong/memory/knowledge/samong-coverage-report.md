@@ -1,5 +1,9 @@
 # รายงานสำรวจครบและตรวจ checkpoint ข้าม session
 
+## P9.1 หลังย้ายข้อมูล
+
+หลักฐานของโปรเจกต์นี้ใช้ LF ตาม Git เพื่อให้ checkout บน Windows และ Unix ตรงกัน เปลี่ยน hash เฉพาะเมื่อยืนยันเนื้อหาเดิมหลังแปลงตัวจบบรรทัด หรือทบทวนการเปลี่ยนกฎ Git, CI และ notes/START.md แล้ว เก็บช่วงหลักฐานบางส่วนตามเดิม
+
 ## 24 ธ.ค. 2026 · เตรียม 0.8.0
 
 เพิ่ม MIGRATION.md ในบัญชีส่วนแรก และทบทวนหลักฐานของไฟล์ที่แก้ใน P7 ดู [[samong-module-storage]] สำหรับผลซ้อม
@@ -133,9 +137,9 @@ Vault root; UTF-8 text up to 1 MiB. Gitignore and .samongignore apply. Dependenc
     },
     {
       "path": "notes/START.md",
-      "hash": "eae9a26432a135fe23aa531f30ce0188737665b5fb903e0282c0d804fc0079fc",
+      "hash": "7e5b27cf2b1cf6016b2d5dfed889da3af417a4782e41708f064880e3c2d75e9b",
       "start_line": 1,
-      "end_line": 74
+      "end_line": 77
     }
   ]
 }

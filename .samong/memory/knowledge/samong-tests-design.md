@@ -63,13 +63,13 @@ mcp_registryเทียบserver.json namespace/version/packageURL/schema const
   "sources": [
     {
       "path": "tests/design_system.rs",
-      "hash": "499c9f6ffe679464b1554c2c15bb832f2df7530bd790d72065f9b9e7d8956f5d",
+      "hash": "5cced36dd44bf988f6eb4cce7ef52b0075c92968f239eb3bc4f1a9e3710bf08b",
       "start_line": 1,
       "end_line": 341
     },
     {
       "path": "tests/msrv.rs",
-      "hash": "23e16dea14cb61352c35717b9c866c38d70f2ada047ebce36ceed5bbbb372c29",
+      "hash": "aeb3ddd4c49594a217e20a5d8a97fadafc83ff3c0f8d3a8db07b0a2c4306c72b",
       "start_line": 1,
       "end_line": 122
     },

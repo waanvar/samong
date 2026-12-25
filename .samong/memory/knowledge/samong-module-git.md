@@ -32,7 +32,7 @@ git.run ส่ง args เป็นรายการให้ Command ไม่
   "sources": [
     {
       "path": "src/git.rs",
-      "hash": "918e9aac8210825c01e3a7b63927be96d5b3d18d142a21884cd1bd951c42d080",
+      "hash": "462fafca3b1e77b4c79f16bb7440dcc61b52de7ba3e5770aee4b0f6122af7cc6",
       "start_line": 1,
       "end_line": 65
     }

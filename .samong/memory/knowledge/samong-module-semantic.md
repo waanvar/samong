@@ -40,7 +40,7 @@ rank_by_similarityโหลดallentries,query_vectorใช้Mutex singletonmod
   "sources": [
     {
       "path": "src/semantic.rs",
-      "hash": "1159272bf16ba34e377ff5de61f8d53f852af45e6888b2cfb8b507f34cbd9db4",
+      "hash": "a02db8b72ce8efd757379bdff83212475169bf15677b9f2e87558c5d13cd0ff7",
       "start_line": 1,
       "end_line": 523
     }

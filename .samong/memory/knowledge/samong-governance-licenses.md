@@ -43,25 +43,25 @@ CODE_OF_CONDUCT ครอบคลุมพื้นที่โครงกา�
   "sources": [
     {
       "path": "CODE_OF_CONDUCT.md",
-      "hash": "8ccaa8dafefb590110f1e5d53c30dc032fee3a5f98e1608789a6f11ee908b019",
+      "hash": "dc28d5df5b03a2ea0057f75bd68c3e55e2f3421143900827de166a869d32900b",
       "start_line": 1,
       "end_line": 59
     },
     {
       "path": "SECURITY.md",
-      "hash": "b2fb0d3db2df638f767487b6983e76f196ddf55ed7a9d6e97d93e7155d981610",
+      "hash": "d978d9cc7d28cd6f44de442b191064043156940f7931cece3206f160d0df1395",
       "start_line": 1,
       "end_line": 60
     },
     {
       "path": "LICENSE",
-      "hash": "56d01dbc3e7fd656bee3aa33048b76cf49097b326a0b1831dce9af5b9d1ce709",
+      "hash": "83cb3a2fcf829b6138e095b083016c34ddcdfa07b68d38782722c14fcf85ace6",
       "start_line": 1,
       "end_line": 202
     },
     {
       "path": "NOTICE",
-      "hash": "db95d2ecbe404a04770208175ca22b365aefb8647a89b64bbf239741bb7553ed",
+      "hash": "8501fcf7bef4db3a45dd50dc5e76b369660963d9a91aed5be0749db94157a86e",
       "start_line": 1,
       "end_line": 19
     },
@@ -73,25 +73,25 @@ CODE_OF_CONDUCT ครอบคลุมพื้นที่โครงกา�
     },
     {
       "path": "site/brand/LICENSE",
-      "hash": "0bc3da886a666f9219b359ff5f18a766a9f27fba16f10f11d412855e378efaa6",
+      "hash": "d532b371bd7f704b2623f6dc20a0707ede98315f1cf675edfd994e91978f9319",
       "start_line": 1,
       "end_line": 59
     },
     {
       "path": "site/fonts/LICENSE-Bai-Jamjuree.txt",
-      "hash": "687ea362320dc17897e5f2d91f58f43614c64a57de392014c336a457f8cffb43",
+      "hash": "f502919bf81764c6713c090fe2a4d7c024dfde875fea7c5eca4037cbc136de6c",
       "start_line": 1,
       "end_line": 93
     },
     {
       "path": "site/fonts/LICENSE-IBM-Plex-Mono.txt",
-      "hash": "b4ae5c1d099ad76b8689b058d3698e46ab37f3a19a15b52a2998ea86004bdfce",
+      "hash": "1accbdf877458fabdbc99a74d4b2cdfdd1e999bdf9606e83e80fa5d627d580c8",
       "start_line": 1,
       "end_line": 93
     },
     {
       "path": "site/fonts/LICENSE-IBM-Plex-Sans-Thai.txt",
-      "hash": "cb4a29e20cfc7cda3c3e5f347152d6b041d7424d45908824e3e515b4a11cbd56",
+      "hash": "1d9678544d765235ba4c1a61030ac636c7f2462274ce8ac46b5f817e2cedd0e7",
       "start_line": 1,
       "end_line": 93
     }

@@ -60,7 +60,7 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
   "sources": [
     {
       "path": "CONTRIBUTING.md",
-      "hash": "3a5c8d4ff0b88a3cc4bc4a38281d727da9d58224b70618f59c914f0396fa9ee3",
+      "hash": "72906de61b14d7616713af5b93d04b0832bf04c2b03292a13fdb2344192a956f",
       "start_line": 1,
       "end_line": 83
     },
@@ -78,7 +78,7 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
     },
     {
       "path": "PLAN.md",
-      "hash": "789ecf6d63c56c37f38532a4cd29c6cad7548d85710f23f2cd4a1eb93e25336f",
+      "hash": "79c15677abda7120993f657c526231abc4ff82936d7b0c0757a36826f7d76925",
       "start_line": 1,
       "end_line": 1339
     },
@@ -90,7 +90,7 @@ README เป็นคู่มือ product/install/CLI/API/architecture แ�
     },
     {
       "path": "docs/RELEASE-LESSONS.md",
-      "hash": "5a23a117beb9af0c9a24ae7e8744660cfb952884fa3ee07e2d76560b7e6d4ebf",
+      "hash": "c21797d407ddffd7290ef36777737f38c9dcc01b335561964893ad98f108374c",
       "start_line": 1,
       "end_line": 243
     }

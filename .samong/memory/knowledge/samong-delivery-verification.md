@@ -35,7 +35,7 @@ changelog-section แยก released ## semver หยุดที่หัวข
   "sources": [
     {
       "path": "packaging/changelog-section.py",
-      "hash": "86700485ee51d29d684eea70924c8f71b466dd40cc47a60bceceb5f95d50322b",
+      "hash": "dfe1ecb88102de9df4d4645917758d55a415fb2a9ca8405e947224e2b604fbe4",
       "start_line": 1,
       "end_line": 117
     },
@@ -53,19 +53,19 @@ changelog-section แยก released ## semver หยุดที่หัวข
     },
     {
       "path": "packaging/icons/make-icons.py",
-      "hash": "5ea37f66ce20beac11a1de8c586e356d79293b486706e7a62a21f79aa17771bd",
+      "hash": "65d56185c50c5dd1e4d549e452ca2f11738bed2887a00bb994925f37770f8c1a",
       "start_line": 1,
       "end_line": 350
     },
     {
       "path": "packaging/icons/check-exe-icon.py",
-      "hash": "38e68c82ee48a914ea1b057fae0c73fbbdd3afe1b44555c6f16ca4aa1e2c6adb",
+      "hash": "8d4374a7ec970fdf7c131aa70015655c3971444c7403a31f2ee8847265faa5e6",
       "start_line": 1,
       "end_line": 148
     },
     {
       "path": "packaging/site/make-social-card.py",
-      "hash": "e53d21aa2d82196ee7ba8588537357319c0707348081e78d5432b519ef53f5bb",
+      "hash": "ba2a863abe99c4769064ce2bd26db4eac7635f5de7bc8aa5fc03fdf12ca0028e",
       "start_line": 1,
       "end_line": 240
     },
@@ -77,7 +77,7 @@ changelog-section แยก released ## semver หยุดที่หัวข
     },
     {
       "path": "docs/screenshots.ps1",
-      "hash": "a89c5fc030d9adb11b2b8f35607494fafcbb52983818f19a5eb84b2f28c44b32",
+      "hash": "91e0bc765d40ffb5049579a4f9d5468a6ddccab193a0d76872677904025918bc",
       "start_line": 1,
       "end_line": 48
     }

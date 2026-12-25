@@ -41,13 +41,13 @@ renderMarkdownผ่านdangerouslySetInnerHTML แต่sanitizationอยู
   "sources": [
     {
       "path": "web/src/components/Editor.tsx",
-      "hash": "d1d7f528d2946c78a5d893e4bb26611b941c1daf9aab5e62e5f9153537a06d29",
+      "hash": "38538a7571991a66078739b0ff7a9a643638a699cd7fe54a513e6920392695ef",
       "start_line": 1,
       "end_line": 204
     },
     {
       "path": "web/src/components/DetailPanel.tsx",
-      "hash": "855d21c47ce9d1ec7a3e2ff23f5651938b5d5abddc702d88c921155740617bf9",
+      "hash": "2533c2d3f11fe5d91efb9625b87961e3bf4025dc88a21687896953bed6fe9672",
       "start_line": 1,
       "end_line": 157
     }

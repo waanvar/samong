@@ -51,7 +51,7 @@ Inline tests ตรวจ replace edges, removal ที่ยังเก็บ 
   "sources": [
     {
       "path": "src/graph.rs",
-      "hash": "c028d47e99e9f87f18334e7c741c522ec942a627d9f73b50661ab3e81cae5e65",
+      "hash": "7f054bd3d1b8e394f8b73bd80cff77a94a4d09c199b5c7cc8fdbf3f515d20d01",
       "start_line": 1,
       "end_line": 609
     }

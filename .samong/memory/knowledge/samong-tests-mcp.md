@@ -83,7 +83,7 @@ project_explorationเปิดMCPใหม่ต่อcall ตรวจmultilan
     },
     {
       "path": "tests/phase7.rs",
-      "hash": "f791fb87b465fd2c3a1aeec524819343035e42b3ba7396ee776058a026d678f2",
+      "hash": "c84818e49fa0435aaa869570793c09c9a0c7ca0b9163ff06309ebb5467fdaf78",
       "start_line": 1,
       "end_line": 150
     },

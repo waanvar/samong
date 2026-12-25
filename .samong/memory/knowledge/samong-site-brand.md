@@ -44,61 +44,61 @@ site/index.html เป็น landing static แยกจาก web React/REST: �
   "sources": [
     {
       "path": "assets/icon/samong-icon-small.svg",
-      "hash": "bba4fb61c5ed66d33cf6c58bcefe7e037eb1dc144c8e08b407e00f210b9b679d",
+      "hash": "3ee746575b9806d7dae3728a83abc06fdf0e052717024ce8ce89a44ab0989693",
       "start_line": 1,
       "end_line": 34
     },
     {
       "path": "assets/icon/samong-icon.svg",
-      "hash": "db32a07445a833f7a7fda15e598ce60bd20adf16d862a11c42ed7b9cc6688351",
+      "hash": "0f6df6054b53f0504c6f5bb4e11802f74213a6e3122183c1c16c3acafacb2f10",
       "start_line": 1,
       "end_line": 70
     },
     {
       "path": "site/brand.html",
-      "hash": "ae7366757349e78b348354f7c4f36a7b9af5652cca56cb7e92f44fe189147cfa",
+      "hash": "06a17618db044d63ad4a23f79bf7aaad0dbfd92626f853472f66798c13133c5c",
       "start_line": 1,
       "end_line": 290
     },
     {
       "path": "site/brand/samong-lockup-mono.svg",
-      "hash": "88900f8152e4f46581ec3bb0a011012e78c5b3f1cf2f11963cb2454422688f1b",
+      "hash": "4cc7440ce6acf6500bfd4ed727bed97e3cfe70e9540deb7b5efa5d568844f032",
       "start_line": 1,
       "end_line": 33
     },
     {
       "path": "site/brand/samong-lockup.svg",
-      "hash": "959798c5db40e0666dd31c33afdf315ba81d5c33a77e103c3cb06719d395e548",
+      "hash": "3811508ef69fb186a963c04fd649c0b2dcbb454bc054afed37416f1c19772f0c",
       "start_line": 1,
       "end_line": 33
     },
     {
       "path": "site/brand/samong-mark-mono.svg",
-      "hash": "3f4bcc81e729af9110bc72a44842752c123621a737d10cf0e5dfdfa62f4e578d",
+      "hash": "eed77c97ecff5edb9f75862a0a5d4186a7d965cb44d4e5e360c9bb4ccfb11b40",
       "start_line": 1,
       "end_line": 23
     },
     {
       "path": "site/brand/samong-mark.svg",
-      "hash": "f5f2623adf0c4df70afbd96d9e6ad390e4bfeae8d2daad3c785f71a2207226e9",
+      "hash": "3b2be4bbf6b17339746e89b77f819d3164d117d6cc9042a5780acabd1b278d0e",
       "start_line": 1,
       "end_line": 24
     },
     {
       "path": "site/brand/samong-wordmark-mono.svg",
-      "hash": "318596b9a80ad4c9dffa6d5582a4723bf453f4ae476a3a657d87b19e02b2ca11",
+      "hash": "a86ed948d4f78d61aae81fc99073a114421ad0b2173c91de121b608290aab846",
       "start_line": 1,
       "end_line": 28
     },
     {
       "path": "site/brand/samong-wordmark.svg",
-      "hash": "d4bdba8ef5a4593fbbe13d2bcd09173f36f8c14af0d7a0a6d297eb1a879b9f2a",
+      "hash": "60a280baa771a3ee7e73b8606bb847613dbdf2663a36b3d72db59c90fbb872c3",
       "start_line": 1,
       "end_line": 28
     },
     {
       "path": "site/brand/social-preview.svg",
-      "hash": "97d6c9be0b2d47b4d15b105e626021e2e5e2d1fea9fe1fca310482ffc150b5fd",
+      "hash": "39e61b0eef7f644e3b65d04ebaa39bc366ca072f160753462a6030c6a7857138",
       "start_line": 1,
       "end_line": 153
     },
@@ -110,7 +110,7 @@ site/index.html เป็น landing static แยกจาก web React/REST: �
     },
     {
       "path": "vercel.json",
-      "hash": "ee89bd18a630545f9a1d1c4d11b074380298d571bce248452c57db0747845660",
+      "hash": "d60e09f03330862623abb8fd80b4ff122086dfdf0941ab282ca6fb1a08a1a784",
       "start_line": 1,
       "end_line": 34
     }

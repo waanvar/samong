@@ -1,5 +1,9 @@
 # CI และเส้นทาง release
 
+## P9.1
+
+CI ตรวจไฟล์ข้อความต้นทางใน Git หลัง checkout ทั้งสามระบบ ต้องได้ LF และมี attribute กำหนด LF เพื่อให้ hash ของหลักฐานตรงกัน
+
 ## 24 ธ.ค. 2026 · เตรียม 0.8.0
 
 CI ตรวจ MIGRATION.md ใน crate และ workflow ออกเวอร์ชันคัดลอกคู่มือเข้า archive ทุกระบบ ยังไม่ได้สร้าง tag
@@ -22,7 +26,7 @@ CI แยก stable test/clippy/fmt, MSRV จาก Cargo.toml, semantic feature
 
 ## ไฟล์ที่อ่าน
 
-- .github/workflows/ci.yml — บรรทัด 1–460
+- .github/workflows/ci.yml — บรรทัด 1–466
 - .github/workflows/release.yml — บรรทัด 1–538
 - .github/workflows/audit.yml — บรรทัด 1–103
 - .github/workflows/tag-release.yml — บรรทัด 1–76
@@ -46,31 +50,31 @@ CI แยก stable test/clippy/fmt, MSRV จาก Cargo.toml, semantic feature
   "sources": [
     {
       "path": ".github/workflows/ci.yml",
-      "hash": "438ffdfad7f4614b4e35bb6517fede1dcb2fdfead044d49bff5708e971cf6567",
+      "hash": "ecf2749eb656cd5fdafaae61df0262aabadb9fe059b48f402c887c57eaf6c636",
       "start_line": 1,
-      "end_line": 460
+      "end_line": 466
     },
     {
       "path": ".github/workflows/release.yml",
-      "hash": "cbd2e13fcccebb2436bfdb7deec495d8ee7ea976a3e5dfd5dbf23a24d32078e0",
+      "hash": "a745c301c8ffd8e1438ec0fea1e62ed9c263b01e30e200ed25c01f89d05f7113",
       "start_line": 1,
       "end_line": 538
     },
     {
       "path": ".github/workflows/audit.yml",
-      "hash": "4ac214fd70d821c0d5707572b5602bb463f8de8e0eab7ca69862a7ea015c9d9c",
+      "hash": "29c6577674002d0707ab1f823847b79075e5de7b9c421d8cf21824040c0a7d81",
       "start_line": 1,
       "end_line": 103
     },
     {
       "path": ".github/workflows/tag-release.yml",
-      "hash": "548b3882f7951929c7fd0981ce42e9e65c67bda3f68f53eaa85b512df34e69fd",
+      "hash": "8c4ddddfa6a9ae5b0c7bed9dd47c7d87b941a3f4ae88c9b37a8d81f81ecaf0ac",
       "start_line": 1,
       "end_line": 76
     },
     {
       "path": ".cargo/audit.toml",
-      "hash": "06bd0f982c55a6d754cce032a61f3f2f019c9e278b98e64c08ab7cfc13cf49d2",
+      "hash": "0f251b09161914ecef8b085e3dbdfd1d05ef2c826a8164b3859b2307d7750285",
       "start_line": 1,
       "end_line": 17
     }

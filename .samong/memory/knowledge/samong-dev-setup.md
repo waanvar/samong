@@ -12,7 +12,7 @@
 
 ## บันทึกเดิมวันที่ 28 พ.ย. 2026
 
-AGENTS เป็นกฎกลางและ CLAUDE import กฎเดียวกัน. .mcp.json เรียก samong-mcp ผ่าน PATH. Devcontainer Ubuntu 24.04 ใช้ Node 22/Rust สร้าง web ก่อน debug binaries และ register vault ใน container; session hook ทำเฉพาะ CLAUDE_CODE_REMOTE=true. ห้ามนำขั้น setup ที่แตะ registry ไปใช้ทดสอบเครื่องจริงโดยไม่มี isolation. gitignore กัน target/.brain/dist/node_modules และ state ส่วนตัว; gitattributes กำหนด LF เฉพาะไฟล์ shell/AUR และ binary assets. แบบฟอร์ม bug ขอ version/install/OS/expected/actual/fresh vault และแยก security; proposal ขอปัญหา ผลกระทบ ข้อจำกัด; PR ขอ regression test และสี่ checks. permissions ใน .claude เป็น config ของเครื่องมือนั้น ไม่ใช่คำสั่งให้เรียก publish.
+AGENTS เป็นกฎกลางและ CLAUDE import กฎเดียวกัน. .mcp.json เรียก samong-mcp ผ่าน PATH. Devcontainer Ubuntu 24.04 ใช้ Node 22/Rust สร้าง web ก่อน debug binaries และ register vault ใน container; session hook ทำเฉพาะ CLAUDE_CODE_REMOTE=true. ห้ามนำขั้น setup ที่แตะ registry ไปใช้ทดสอบเครื่องจริงโดยไม่มี isolation. gitignore กัน target/.brain/dist/node_modules และ state ส่วนตัว; gitattributes กำหนด LF สำหรับต้นทางที่สำรวจข้ามระบบและแยก binary assets. แบบฟอร์ม bug ขอ version/install/OS/expected/actual/fresh vault และแยก security; proposal ขอปัญหา ผลกระทบ ข้อจำกัด; PR ขอ regression test และสี่ checks. permissions ใน .claude เป็น config ของเครื่องมือนั้น ไม่ใช่คำสั่งให้เรียก publish.
 
 ## ไฟล์ที่อ่าน
 
@@ -20,7 +20,7 @@ AGENTS เป็นกฎกลางและ CLAUDE import กฎเดีย�
 - .claude/settings.json — บรรทัด 1–43
 - .devcontainer/devcontainer.json — บรรทัด 1–23
 - .devcontainer/setup.sh — บรรทัด 1–62
-- .gitattributes — บรรทัด 1–22
+- .gitattributes — บรรทัด 1–44
 - .gitignore — บรรทัด 1–23
 - .mcp.json — บรรทัด 1–7
 - AGENTS.md — บรรทัด 1–86
@@ -53,13 +53,13 @@ AGENTS เป็นกฎกลางและ CLAUDE import กฎเดีย�
     },
     {
       "path": ".claude/settings.json",
-      "hash": "231e7afff5aeac72f144bc65ef47f3d6ae92ca49d0751c0dd0585561f418f95d",
+      "hash": "20f0e860f796bb6c1663aec0c21cc5c934118fb8056beb0e0a8521d51aa19571",
       "start_line": 1,
       "end_line": 43
     },
     {
       "path": ".devcontainer/devcontainer.json",
-      "hash": "c7d7c748fb2786b07ea2f28792c736b645957d472ce1ef10dab90f8bb7f12bdb",
+      "hash": "e27444b5638dfba6cf1b62406c2179185013a14cbd3ca634e4219656b6062ff9",
       "start_line": 1,
       "end_line": 23
     },
@@ -71,55 +71,55 @@ AGENTS เป็นกฎกลางและ CLAUDE import กฎเดีย�
     },
     {
       "path": ".gitattributes",
-      "hash": "6698d6e908f4ca6d323a093e6bae29f0e8545eb6ea26c347898c78fdd069e1f0",
+      "hash": "7137ce9e6b0a98e5e466941e9229e2f27f301258962ad91a7b8950ac1303ed2d",
       "start_line": 1,
-      "end_line": 22
+      "end_line": 44
     },
     {
       "path": ".gitignore",
-      "hash": "2ffbc7d275495f0c7eca19e54e1673fdf290fd6c9f91568dddbee31afac8173f",
+      "hash": "81d667ead0a285760d3255fee44518a92b271bb3c42c15029dbfa69a3b419441",
       "start_line": 1,
       "end_line": 23
     },
     {
       "path": ".mcp.json",
-      "hash": "d6798220886704dd29ee9fc403ab2dad7a7ad7cc9ba3e61ab6ed17607362e45b",
+      "hash": "75cdeada8bbb68565f4b56a42f0c9aa7661721cda3e48551869cca215d05bfc6",
       "start_line": 1,
       "end_line": 7
     },
     {
       "path": "AGENTS.md",
-      "hash": "a0a2e216aa520fd310eeef32d061599e80e99ca465ecf07804701ae405bb7ffd",
+      "hash": "f5aea84883c8bfb3fa9c326b5b95c4f760dfbf600662868d0030aa74bb6b1147",
       "start_line": 1,
       "end_line": 86
     },
     {
       "path": "CLAUDE.md",
-      "hash": "0f993f44f016458af94f0d0df23cf7aa08c287e0e0d677569746b4ba3f43d71e",
+      "hash": "2b31727502261fb1078622fe9ce56df13fb07ce8818eda31d97a3b1dfc5d328b",
       "start_line": 1,
       "end_line": 7
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
-      "hash": "2c86a0c2616b8578a2442672e1f9bbb111503b83e8e18de209f93f1fd5998340",
+      "hash": "afe8548b0c1e4c4d82f5f5ce238d9707a1fcf9dfd8dca2448195a9a4a2d7ae37",
       "start_line": 1,
       "end_line": 101
     },
     {
       "path": ".github/ISSUE_TEMPLATE/change_proposal.yml",
-      "hash": "d0b4c4a3dfac27f8cca8869035ff7a961ace8bedfaa3af51bc74897dc24042f0",
+      "hash": "dc74fd2c09198de6f35c3c1c04bdb3e011265c859372004f3fd0bada4e575b3e",
       "start_line": 1,
       "end_line": 80
     },
     {
       "path": ".github/ISSUE_TEMPLATE/config.yml",
-      "hash": "9e5a5d84aadddc5723396cbef35c48d0fa36a98c9c4efda4000e24d8180ca10b",
+      "hash": "6d8f498306671ff166d6794ac756f1ddbf6eecc095eb6d9a26ba10e1807882a2",
       "start_line": 1,
       "end_line": 15
     },
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
-      "hash": "0f73c30be0690c114c24ddecd0aa9561a56ad808b794f8b9902a7622a18c2340",
+      "hash": "e4858253a9c275eca7dccf1c84adcfdb6145036cce6527884cd4fa47f8bca714",
       "start_line": 1,
       "end_line": 39
     }

@@ -58,25 +58,25 @@ SAMONG_CONFIG_DIRแยกregistry/model/log, SAMONG_PORTเปลี่ยน�
   "sources": [
     {
       "path": "src/main.rs",
-      "hash": "08dc429964f10a601e38f9ec0476cfd3c2f5f7da0555210ed95cd3dd0570e56f",
+      "hash": "f4426b0e66d583424067c9bb28f13f6609c7b4aa766bd8c4a3b6dab1639898df",
       "start_line": 1,
       "end_line": 3
     },
     {
       "path": "src/bin/samong-mcp.rs",
-      "hash": "086615532bed5e2a9c9444d9bb5bacdb4f5b4e0dcd993fb5372bdd7980cdc95b",
+      "hash": "d340ea4f17cd06bd9bec4b248ad924f6e9d187c898b5f000b329c5ec98cc46af",
       "start_line": 1,
       "end_line": 23
     },
     {
       "path": "src/bin/samong-server.rs",
-      "hash": "81cf4249c169eafc4af79ccad3b53425a45e23132f5cb1105445295d62c575ab",
+      "hash": "b259c15a9eb8ec558badbddf7add8af921021f1bbf9e9dc26563756e42d0c66b",
       "start_line": 1,
       "end_line": 91
     },
     {
       "path": "src/bin/samong-app.rs",
-      "hash": "e267bec72b41626406ff11bfc6c3d2ebb9239610b1cac7168a4b9244f356c89d",
+      "hash": "16ae348ed7a14326475130e1dbcdaa83c94b82e8ef0bff835923e1b21a25c7dd",
       "start_line": 1,
       "end_line": 120
     },
@@ -88,7 +88,7 @@ SAMONG_CONFIG_DIRแยกregistry/model/log, SAMONG_PORTเปลี่ยน�
     },
     {
       "path": "build.rs",
-      "hash": "786fd621eb0d25d81e908630b7b8b1959a236657c90915b3bb054ffe444516a3",
+      "hash": "a2e9105dc5f4fe0db8553109f1781dfc7bc4ab13f94126ad391ccdebdf4de10f",
       "start_line": 1,
       "end_line": 66
     }

@@ -106,13 +106,13 @@
     },
     {
       "path": "web/src/components/NoteTree.tsx",
-      "hash": "614337ede5e733475f019444152ce9a54454b91494bdbf5a44760566a8f5d04f",
+      "hash": "b564b375672d781b524bbfbb916a139defd26abad7fe16e5bd0a2d455e94a863",
       "start_line": 1,
       "end_line": 187
     },
     {
       "path": "web/src/components/DetailPanel.tsx",
-      "hash": "855d21c47ce9d1ec7a3e2ff23f5651938b5d5abddc702d88c921155740617bf9",
+      "hash": "2533c2d3f11fe5d91efb9625b87961e3bf4025dc88a21687896953bed6fe9672",
       "start_line": 1,
       "end_line": 157
     },
@@ -124,7 +124,7 @@
     },
     {
       "path": "web/src/markdown.ts",
-      "hash": "6f780051a12887ce6e88ffde02ea02c6e80a1123308dff2dacbd2bfaf4c0542c",
+      "hash": "0180cb7a3302ee3aeec428afedb9105455de35c2e2c05f97fce719a56a9b0ddb",
       "start_line": 1,
       "end_line": 32
     },
@@ -166,7 +166,7 @@
     },
     {
       "path": "src/semantic.rs",
-      "hash": "1159272bf16ba34e377ff5de61f8d53f852af45e6888b2cfb8b507f34cbd9db4",
+      "hash": "a02db8b72ce8efd757379bdff83212475169bf15677b9f2e87558c5d13cd0ff7",
       "start_line": 1,
       "end_line": 523
     },
