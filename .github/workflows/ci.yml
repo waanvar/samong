@@ -40,6 +40,12 @@ jobs:
           # dispatched for a specific SHA would silently check out the branch.
           ref: ${{ inputs.ref }}
 
+      - name: Keep source evidence stable across Git checkout settings
+        shell: bash
+        run: |
+          git ls-files --eol -- . ':!.samong/**' > "$RUNNER_TEMP/source-eol.txt"
+          awk '/^i\/lf / && !/w\/lf +attr\/text eol=lf/ { print; bad=1 } END { exit bad }' "$RUNNER_TEMP/source-eol.txt"
+
       # Test the UI the binary actually embeds, including on case-insensitive
       # filesystems. A separate web job does not populate this checkout.
       - uses: actions/setup-node@v5

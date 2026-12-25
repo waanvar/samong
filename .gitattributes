@@ -1,8 +1,30 @@
-# Files that break, rather than merely look odd, if they arrive with CRLF.
-#
-# Deliberately narrow: no `* text=auto`, because that would renormalise the whole
-# repository in one commit and bury real changes. Only the paths where a carriage
-# return changes behaviour are pinned.
+# Project evidence hashes the bytes read from disk. Keep the surveyed text
+# identical on Windows and Unix without changing how Samong hashes user files.
+# Knowledge notes are outside the survey and keep their existing checkout rules.
+.gitattributes text eol=lf
+.gitignore text eol=lf
+LICENSE text eol=lf
+NOTICE text eol=lf
+Cargo.lock text eol=lf
+/*.md text eol=lf
+.github/**/*.md text eol=lf
+docs/**/*.md text eol=lf
+notes/**/*.md text eol=lf
+packaging/**/*.md text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+*.ps1 text eol=lf
+*.py text eol=lf
+*.rs text eol=lf
+*.svg text eol=lf
+*.toml text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.txt text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
 #
 # The AUR is the sharp case. `.SRCINFO` is compared byte-for-byte against a fresh
 # `makepkg --printsrcinfo` in CI, and a PKGBUILD with CRLF fails on Arch in ways

@@ -25,6 +25,9 @@ Samong: knowledge base แบบ local-first สำหรับโน้ต Mark
 
 ## งานค้าง (handoff)
 
+- **25 ธ.ค. 2026 · P8–P9.1** — [PR #18](https://github.com/waanvar/samong/pull/18) เข้า main ที่ `16f9df9` แล้ว ย้าย vault ของโปรเจกต์นี้ไปใช้ `.samong/` แล้ว อ่านความรู้ที่ `.samong/memory/knowledge/` และใช้โปรแกรม 0.8.0 ทั้งชุด รวม MCP ยังไม่ได้ release
+- ตรวจไฟล์ต้นทางด้วย LF ตาม `.gitattributes` เพราะ MCP คำนวณ hash จากไบต์จริง ดู [[samong-coverage-report]] ก่อนแก้หลักฐานที่เปลี่ยน
+
 - **24 ธ.ค. 2026 · P6–P7** — ซ้อมย้ายและกู้คืนในสำเนาแยกแล้ว เนื้อหาโน้ต 87 รายการตรงกัน รวมโน้ตความรู้ที่ย้าย 62 รายการ รายการลิงก์ที่ไม่พบปลายทาง 27 รายการเท่าเดิม ดู [[samong-module-storage]] และ [คู่มือ](../MIGRATION.md) กำลังเตรียม 0.8.0 ยังไม่มี tag หรือ release ใหม่ ยังไม่ได้ย้ายข้อมูลจริง
 - **24 ธ.ค. 2026 · P5** — [PR #17](https://github.com/waanvar/samong/pull/17) รวม P0–P4 เข้า main ที่ `a133fc0` แล้ว [CI](https://github.com/waanvar/samong/actions/runs/50470259093) และ [Audit](https://github.com/waanvar/samong/actions/runs/50470259013) หลัง merge ผ่านครบ 11 งาน รวม macOS
 - อ่าน [[samong-memory-entry]] สำหรับผลตรวจเครื่องใหม่ ตรวจพาธโปรแกรมก่อนใช้ เพราะเลขรุ่น 0.7.0 อย่างเดียวระบุ commit ไม่ได้
